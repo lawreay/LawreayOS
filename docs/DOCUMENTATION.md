@@ -13,9 +13,12 @@ This policy keeps project documentation useful throughout the life of LawreayOS.
 
 ## 1. Canonical sources
 
+Every first-party project document must begin with the standard ownership notice identifying Lawrence Phuka Chikapa, the GitHub profile, portfolio and repository, independent ownership, absence of institutional affiliation, and a link to COPYRIGHT.md. Keep the notice consistent; maintain the full policy only in COPYRIGHT.md.
+
 Use each document for one primary purpose:
 
 - README.md: public project overview, current status, high-level requirements and links.
+- COPYRIGHT.md: project ownership, permissions, public-repository limitations, contribution-rights boundaries and third-party licence qualifications.
 - AGENTS.md: repository-wide working rules for automated agents and contributors.
 - docs/DECISIONS.md: index of confirmed decisions and unresolved questions.
 - docs/ARCHITECTURE.md: current architecture, boundaries, dependencies and constraints.
