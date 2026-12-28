@@ -77,7 +77,7 @@ Do not claim tests passed unless they were actually run and their results inspec
 - Record the date and evidence for validation claims where practical.
 - Do not duplicate long specifications across documents; link to the canonical document.
 
-## 7. Scope control
+- Follow docs/DOCUMENTATION.md for document ownership, status labels, update triggers and review cadence.\n- Use Architecture Decision Records under docs/adr/ for significant technical choices.\n- Use docs/RELEASE-CHECKLIST.md for release readiness; never mark checks complete without evidence.\n\n## 7. Scope control
 
 The current project is in planning. Do not begin distribution builds, installer customization, desktop implementation or runtime integration merely because these appear in the roadmap. First establish and approve the technical design and a feasible first-release scope.
 
