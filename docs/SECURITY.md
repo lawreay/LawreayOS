@@ -83,14 +83,14 @@ The installer engine and exact safety controls are not yet selected.
 
 ## 7. Privacy and diagnostics
 
-Telemetry and diagnostic-reporting policy is unresolved.
+**Confirmed policy: no telemetry by default.** LawreayOS must not automatically collect or transmit usage analytics, hardware inventories, crash reports or diagnostic logs. No background diagnostic upload is permitted.
 
-Until a decision is made:
-- Do not implement or advertise automatic telemetry.
-- Do not silently upload logs, crash dumps, hardware inventories or usage data.
-- Keep diagnostic export user-initiated.
-- Document any network communication introduced by custom components.
-- Minimize collected data and remove secrets or personal content from diagnostic bundles.
+- Diagnostic logs may be exported and submitted manually by the user when requesting support.
+- Manual diagnostic bundles must be reviewed for secrets and personal content before submission.
+- Custom components must document their network communication and must not introduce undisclosed tracking.
+- Any future change to this policy requires explicit owner approval and an update to the decision register and privacy documentation.
+
+This is a confirmed product requirement, not proof that a built image has been audited. Network activity and diagnostic behaviour must be tested before claiming that a release enforces the policy.
 
 ## 8. Security review checklist
 
