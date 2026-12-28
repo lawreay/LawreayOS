@@ -11,7 +11,7 @@
 
 LawreayOS is an independently developed personal project. The project owner retains copyright in original materials authored for LawreayOS, including original source code, documentation, project-specific designs, artwork, branding, build configuration and other original contributions, to the extent those materials qualify for protection under applicable law.
 
-The project is not a product, initiative, or official representation of Malawi Adventist University, any other educational institution, employer, organisation, company, association, or group. References to upstream projects or technologies do not imply affiliation or endorsement.
+The project is not a product, initiative, or official representation of Malawi Adventist University, any other educational institution, employer, organisation, company, association, or group. References to upstream projects or technologies do not imply affiliation or endorsement. This statement records the project owner's ownership position; it does not override any pre-existing employment agreement, assigned-work arrangement, funding condition, grant, or institutional intellectual-property policy that may legally affect ownership. The owner should verify that no such agreement applies before relying on an exclusive ownership claim.
 
 ## 2. Rights reserved and permission
 
@@ -22,6 +22,8 @@ Requests for additional permission must be made in writing and must identify the
 Nothing in this policy removes rights that cannot lawfully be restricted, or permissions granted by an applicable third-party licence or the hosting platform's terms.
 
 ## 3. Public GitHub repository
+
+At the time of this policy, the repository does not publish a general open-source licence file. This is intentional: the project owner has not granted a blanket open-source licence to original LawreayOS materials. Do not add a licence file or describe the project as open source without the owner's explicit approval.
 
 The LawreayOS repository is intentionally public. Public visibility does not mean that the project owner has issued a general open-source licence.
 
