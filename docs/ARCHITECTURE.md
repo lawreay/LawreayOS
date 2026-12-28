@@ -84,7 +84,7 @@ The 4 GB RAM minimum creates a real resource constraint. Android integration mus
 
 ## 4. Installer and boot architecture
 
-The project has confirmed a hybrid installer approach: customize an established installer engine rather than writing partitioning and bootloader management from scratch.
+The first release will use Ubuntu's existing installer. The project will configure and integrate the Ubuntu-supported installer rather than building a custom installer or introducing a separate installer engine.
 
 The installer must eventually support:
 - UEFI and Legacy BIOS where supported by the chosen engine.
@@ -96,7 +96,7 @@ The installer must eventually support:
 - Clear warnings and explicit confirmation before destructive disk operations.
 - Offline completion of the core installation.
 
-**Installer engine selection is unresolved.** Do not implement disk operations until the engine, supported modes and recovery strategy are reviewed.
+**Installer engine selected:** Ubuntu's existing installer. The exact configuration and supported workflows must be validated on the customized Ubuntu 26.04 LTS image before release.
 
 BitLocker, device encryption, firmware quirks and unusual partition layouts require explicit detection or clear limitations. Never promise safe dual-boot behaviour without testing.
 
@@ -130,7 +130,7 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 ## 7. Open architecture decisions
 
 - Exact package sources and repository configuration for the Ubuntu 26.04 LTS base.
-- Installer engine.
+- Detailed Ubuntu installer configuration and workflow validation.
 - Desktop component selection and replacement strategy.
 - LawreayOS application framework and implementation language.
 - APT frontend privilege boundary.
