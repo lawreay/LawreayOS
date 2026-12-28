@@ -87,7 +87,9 @@ The installer engine and exact safety controls are not yet selected.
 
 - Diagnostic logs may be exported and submitted manually by the user when requesting support.
 - Manual diagnostic bundles must be reviewed for secrets and personal content before submission.
+- Audit the Ubuntu base and included packages for automatic crash reporting, usage analytics and diagnostic-upload services; disable or exclude them unless a separately approved exception is documented.
 - Custom components must document their network communication and must not introduce undisclosed tracking.
+- Normal network requests required for user-requested browsing, package downloads and the agreed update-check function are not telemetry by themselves; they must not carry usage analytics or diagnostic payloads.
 - Any future change to this policy requires explicit owner approval and an update to the decision register and privacy documentation.
 
 This is a confirmed product requirement, not proof that a built image has been audited. Network activity and diagnostic behaviour must be tested before claiming that a release enforces the policy.
