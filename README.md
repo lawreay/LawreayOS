@@ -366,21 +366,79 @@ LawreayOS will follow these principles:
 - Document known compatibility limitations.
 - Prepare the first stable release.
 
-## 16. Important Architectural Decisions Still Pending
+## 16. Confirmed Architecture and Product Decisions
 
-The following items require further research and agreement before implementation:
+The following decisions have been confirmed during project planning. This section is the source of truth for agreed requirements. Items not listed here must not be treated as finalized.
 
-- Final Linux base distribution and release.
-- Supported 32-bit versus 64-bit architecture.
-- Bootloader and firmware compatibility.
-- Filesystem defaults.
-- Secure Boot support.
-- Partitioning and dual-boot behaviour.
-- System recovery and backup strategy.
-- Update repository and package signing.
-- Android runtime compatibility requirements.
-- ISO size and offline package strategy.
-- Long-term release and maintenance policy.
+### Platform and release model
+
+- Base distribution: Ubuntu LTS.
+- Desktop environment: heavily customized XFCE.
+- Major LawreayOS releases will be based on Ubuntu LTS releases.
+- Upgrades between Ubuntu LTS bases must be tested before being supported.
+- Support lifetime will align with the corresponding Ubuntu LTS support period.
+- LawreayOS-specific components remain the project's responsibility and require their own maintenance and security updates.
+- Official release channel: stable only. No public testing or development channel is planned.
+- Branding: independent LawreayOS identity, while retaining required Ubuntu and upstream attribution, trademarks and licensing notices.
+
+### Hardware, boot and installation
+
+- Architecture: 64-bit x86_64 only, for compatible Intel and AMD systems. No 32-bit or ARM build is planned.
+- Target graphics: primarily Intel integrated graphics / Intel HD Graphics.
+- Minimum RAM: 4 GB. Recommended RAM: 8 GB or more.
+- Minimum storage: 30 GB. Recommended: 64 GB or more. Preferred: 128 GB SSD or higher.
+- Boot support: UEFI and Legacy BIOS.
+- Secure Boot: supported using established, appropriately signed boot components rather than a custom signing infrastructure.
+- Filesystem choice during installation: EXT4 (recommended default) or Btrfs.
+- Partitioning: both automatic and manual modes.
+- Installation choices: install alongside Windows (dual boot) or replace the existing operating system.
+- Destructive disk operations require clear explanations and explicit confirmation.
+- Swap configuration: automatic, based on system needs; avoid blindly allocating a large fixed swap partition.
+- Power management: automatic adaptive behaviour for AC power and battery, with user controls.
+- Graphics, Wi-Fi and Bluetooth: automatic hardware detection and configuration using supported Linux drivers and services. Hardware requiring unavailable firmware must be reported clearly.
+- Multimedia: broad support for audio, microphones, Bluetooth audio and common media formats, subject to licensing and distribution requirements.
+- Recovery: basic recovery mode, Live USB repair guidance, logs and common troubleshooting. Automatic snapshot/rollback functionality is not committed for the first release.
+
+### Desktop and applications
+
+- The desktop will have an independent LawreayOS visual identity and a lightweight, macOS-inspired appearance with practical productivity conventions.
+- Dark and light themes, accent customization, a simple fixed dock and restrained animations are planned.
+- A custom LawreayOS Settings application will provide a unified interface while relying on existing Linux services for system operations.
+- The file manager will be based on an existing lightweight Linux file manager, not a new file-management engine.
+- The application launcher will provide searchable applications, categories, favourites and recent applications. No application store is planned for the initial release.
+- The application manager will be a custom LawreayOS interface backed by APT. It will not implement a separate package-management engine.
+- APT is the selected Linux package-management format for initial application installation. Flatpak is not included in the initial scope.
+- Browser selection will happen during installation; users may skip it and install one later. Offline installation must still complete.
+- Default applications: browser (if selected), file manager, media player, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor. No office suite by default.
+- The Developer Pack is optional, not part of the default installation.
+- Planned application formats include .exe/.msi through Wine, .deb through APT, .AppImage through its runtime, .jar through OpenJDK, .zip through the archive manager, .apk through an Android runtime, and .sh with explicit confirmation. File extensions alone do not establish trust.
+- Wine is not a security sandbox and Windows applications run with the logged-in user's permissions.
+- Android integration is proposed around Waydroid, subject to hardware, kernel, graphics and memory compatibility testing. It must not be advertised as universally compatible.
+
+### Security, accounts and updates
+
+- Firewall enabled by default, using established Ubuntu-compatible firewall tooling; incoming connections blocked by default and outgoing connections allowed unless configured otherwise.
+- Standard Linux user permissions. Applications run as the logged-in user; privileged operations require authentication. This does not provide full application sandboxing.
+- The first created account is an administrator. Additional accounts are standard users by default.
+- Full multi-user support with separate home directories, preferences and login sessions.
+- Password login by default, with optional automatic login.
+- Update checks and notifications are automatic; installation remains user-controlled. Update descriptions, sizes, progress and restart requirements should be shown.
+- LawreayOS-specific updates must be distinguishable from underlying Ubuntu updates.
+- Offline-first operation is a goal for the desktop, settings, file manager, launcher and installed applications. Internet access is required for online repositories and downloads.
+- The live USB will provide a full temporary desktop with an **Install LawreayOS** shortcut so users can test supported hardware before installation.
+
+### Still requiring decisions or technical validation
+
+- Official update repository design, package signing, key rotation and release metadata.
+- Exact Ubuntu LTS base version for the first release.
+- Installer engine selection and detailed Secure Boot / dual-boot test matrix.
+- ISO size and the precise set of packages included for offline installation.
+- Exact XFCE components and applications to retain or replace.
+- Whether Android runtime integration is feasible within the 4 GB minimum hardware target; this may need to be deferred or hardware-gated.
+- Final recovery tooling and whether snapshots are appropriate for a later release.
+- Telemetry and diagnostic-reporting policy (not yet decided).
+- Supported hardware list and real-device compatibility test matrix.
+- Detailed release engineering, quality gates and upgrade validation process.
 
 ## 17. Project Philosophy
 
