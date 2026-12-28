@@ -50,6 +50,23 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-031 | Live USB | Full temporary live desktop with an Install LawreayOS shortcut | Confirmed |
 | D-032 | Offline-first | Desktop and installed local functionality should work offline; repositories and downloads require connectivity | Confirmed |
 
+## Additional confirmed product behaviour
+
+| ID | Area | Decision | Status |
+|---|---|---|---|
+| D-033 | Windows compatibility | Balanced Windows application compatibility target using Wine as the primary compatibility layer, with app-specific prefixes and configuration, Winetricks support, compatibility checks and removal support where practical; no universal compatibility guarantee | Confirmed |
+| D-034 | Android integration | Built-in Android integration and management experience is a product requirement; Waydroid is only the proposed runtime and remains subject to feasibility validation | Confirmed requirement; implementation unresolved |
+| D-035 | File formats | Plan handlers for EXE, MSI, DEB, AppImage, JAR, ZIP, APK and SH files using appropriate runtimes/tools and explicit execution safeguards | Confirmed |
+| D-036 | Application launcher | Unified searchable launcher with categories, icons, favourites, recent applications and recognition of supported Linux, Windows, Java and Android applications | Confirmed |
+| D-037 | File manager | Use an existing lightweight file manager as the base for a macOS-inspired experience; do not build a new filesystem engine | Confirmed |
+| D-038 | Settings | Provide a custom LawreayOS Settings interface that delegates operations to existing Linux services | Confirmed |
+| D-039 | Browser | Let users select a browser during installation or skip it; offline installation must still complete | Confirmed |
+| D-040 | Default software | Include core desktop utilities; no office suite by default | Confirmed |
+| D-041 | Developer Pack | Provide an optional Developer Pack rather than installing the development toolchain by default | Confirmed |
+| D-042 | Updates | Check for updates and notify automatically, while leaving installation under user control; show descriptions, sizes, progress and restart requirements | Confirmed |
+| D-043 | Live environment | Provide a full temporary live desktop with an Install LawreayOS shortcut and allow users to test supported hardware before installation | Confirmed |
+| D-044 | Offline use | Core desktop and already-installed local applications should remain usable offline; online repositories and downloads require connectivity | Confirmed |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:
