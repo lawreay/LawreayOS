@@ -1,0 +1,99 @@
+> **Project ownership:** LawreayOS is an independent personal project owned by **Lawrence Phuka Chikapa**.  
+> **Owner:** [Lawrence Phuka Chikapa](https://github.com/lawreay) · **GitHub:** [github.com/lawreay](https://github.com/lawreay) · **Portfolio:** [lawreay.github.io/portfolio](https://lawreay.github.io/portfolio/)  
+> **Project repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS)  
+> LawreayOS is not owned, sponsored, endorsed, or governed by any school, university, employer, organisation, company, association, or external group. Rights in original project materials are reserved; no separate reuse or distribution licence is granted unless expressly published by the owner. Public GitHub access remains subject to GitHub's applicable terms and permissions. Third-party components remain subject to their respective owners' licences. See [COPYRIGHT.md](../COPYRIGHT.md) for the full policy.
+
+# LawreayOS Decision Register
+
+This document records decisions explicitly confirmed by the project owner. It is not a list of implemented features.
+
+**Project status:** Planning and requirements definition  
+**Last decision recorded:** 2026-12-28  
+**Canonical overview:** [README.md](../README.md)
+
+## Status vocabulary
+
+- **Confirmed:** accepted direction or requirement.
+- **Proposed:** suggested design, not yet approved.
+- **Unresolved:** requires a decision or validation.
+- **Validated:** implementation or behaviour verified with recorded evidence.
+
+## Confirmed decisions
+
+| ID | Area | Decision | Status |
+|---|---|---|---|
+| D-001 | Base platform | Ubuntu LTS base with heavily customized XFCE | Confirmed |
+| D-002 | Architecture | 64-bit x86_64 only; compatible Intel and AMD systems; no 32-bit or ARM build | Confirmed |
+| D-003 | Boot | Support UEFI and Legacy BIOS | Confirmed |
+| D-004 | Secure Boot | Support Secure Boot using established signed boot components; no custom signing chain | Confirmed |
+| D-005 | Filesystems | Installer offers EXT4 and Btrfs; EXT4 is the recommended default | Confirmed |
+| D-006 | Partitioning | Offer automatic and manual partitioning | Confirmed |
+| D-007 | Installation target | Support installing alongside Windows and replacing the existing operating system | Confirmed |
+| D-008 | Swap | Configure swap automatically based on system needs; do not blindly allocate a large fixed partition | Confirmed |
+| D-009 | Power | Adaptive power management for AC and battery, with user controls | Confirmed |
+| D-010 | Graphics | Automatic graphics detection and configuration using supported Linux drivers and services | Confirmed |
+| D-011 | Connectivity | Automatic Wi-Fi and Bluetooth detection/configuration; report missing firmware clearly | Confirmed |
+| D-012 | Multimedia | Broad audio, microphone, Bluetooth audio and common media-format support, subject to licensing and distribution requirements | Confirmed |
+| D-013 | Recovery | Basic recovery mode, Live USB repair guidance, logs and troubleshooting; automatic snapshots/rollback are not committed for the first release | Confirmed |
+| D-014 | Firewall | Firewall enabled by default; block unsolicited incoming connections by default and allow outgoing connections unless configured otherwise | Confirmed |
+| D-015 | Permissions | Standard Linux permissions; applications run as the logged-in user; privileged operations require authentication; this is not full application sandboxing | Confirmed |
+| D-016 | Account roles | First created account is administrator; additional accounts are standard users by default | Confirmed |
+| D-017 | Multi-user | Separate user accounts, home directories, preferences and login sessions | Confirmed |
+| D-018 | Package management | APT is the initial Linux package-management system; Flatpak is out of initial scope | Confirmed |
+| D-019 | Application manager | Custom LawreayOS application-management interface backed by APT, not a new package engine | Confirmed |
+| D-020 | Release base | Major releases based on Ubuntu LTS versions; upgrades between LTS bases must be tested before support | Confirmed |
+| D-021 | Support lifetime | Align the LawreayOS release support period with the corresponding Ubuntu LTS support period; LawreayOS-specific components need separate maintenance | Confirmed |
+| D-022 | Branding | Independent LawreayOS identity, retaining required upstream attribution, trademark and licensing notices | Confirmed |
+| D-023 | Release channel | Stable releases only; no public testing or development channel planned | Confirmed |
+| D-024 | Login | Password login by default; optional automatic login, which users can disable | Confirmed |
+| D-025 | Hardware floor | 4 GB RAM minimum; 8 GB or more recommended | Confirmed |
+| D-026 | Storage floor | 30 GB minimum; 64 GB or more recommended; 128 GB SSD or higher preferred | Confirmed |
+| D-027 | Target graphics | Primarily Intel integrated graphics / Intel HD Graphics | Confirmed |
+| D-028 | Browser | User chooses a browser during installation or skips it; offline installation must still complete | Confirmed |
+| D-029 | Default applications | File manager, media player, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor; browser if selected; no office suite by default | Confirmed |
+| D-030 | Developer Pack | Optional, not installed by default | Confirmed |
+| D-031 | Live USB | Full temporary live desktop with an Install LawreayOS shortcut | Confirmed |
+| D-032 | Offline-first | Desktop and installed local functionality should work offline; repositories and downloads require connectivity | Confirmed |
+
+## Additional confirmed product behaviour
+
+| ID | Area | Decision | Status |
+|---|---|---|---|
+| D-033 | Windows compatibility | Balanced Windows application compatibility target using Wine as the primary compatibility layer, with app-specific prefixes and configuration, Winetricks support, compatibility checks and removal support where practical; no universal compatibility guarantee | Confirmed |
+| D-034 | Android integration | Built-in Android integration and management experience is a product requirement; Waydroid is only the proposed runtime and remains subject to feasibility validation | Confirmed requirement; implementation unresolved |
+| D-035 | File formats | Plan handlers for EXE, MSI, DEB, AppImage, JAR, ZIP, APK and SH files using appropriate runtimes/tools and explicit execution safeguards | Confirmed |
+| D-036 | Application launcher | Unified searchable launcher with categories, icons, favourites, recent applications and recognition of supported Linux, Windows, Java and Android applications | Confirmed |
+| D-037 | File manager | Use an existing lightweight file manager as the base for a macOS-inspired experience; do not build a new filesystem engine | Confirmed |
+| D-038 | Settings | Provide a custom LawreayOS Settings interface that delegates operations to existing Linux services | Confirmed |
+| D-039 | Browser | Let users select a browser during installation or skip it; offline installation must still complete | Confirmed |
+| D-040 | Default software | Include core desktop utilities; no office suite by default | Confirmed |
+| D-041 | Developer Pack | Provide an optional Developer Pack rather than installing the development toolchain by default | Confirmed |
+| D-042 | Updates | Check for updates and notify automatically, while leaving installation under user control; show descriptions, sizes, progress and restart requirements | Confirmed |
+| D-043 | Live environment | Provide a full temporary live desktop with an Install LawreayOS shortcut and allow users to test supported hardware before installation | Confirmed |
+| D-044 | Offline use | Core desktop and already-installed local applications should remain usable offline; online repositories and downloads require connectivity | Confirmed |
+| D-045 | Ownership and permissions | LawreayOS is declared by its owner, Lawrence Phuka Chikapa, as an independent personal project, not owned or affiliated with an institution or organisation. The GitHub repository remains public. No blanket open-source licence is granted to original LawreayOS materials; public GitHub platform permissions and third-party licences remain applicable. | Confirmed; subject to verification of any pre-existing employment, funding or institutional IP obligations |
+
+## Proposed or unresolved items
+
+The following are not approved decisions:
+
+- Exact Ubuntu LTS base version for the first release.
+- Installer engine selection and final installation workflow details.
+- Official LawreayOS package repository, signing, key rotation and metadata design.
+- Telemetry and diagnostic-reporting policy.
+- Exact ISO size and offline package contents.
+- Exact XFCE components and default application selections.
+- Whether Waydroid can be supported reliably within the 4 GB minimum; Android support may need to be deferred or hardware-gated.
+- Windows application compatibility scope and validation matrix.
+- Final file manager, launcher, settings and dock implementation choices.
+- Supported hardware list and test matrix.
+- Release engineering, quality gates and upgrade validation details.
+
+## Change procedure
+
+When a decision changes:
+1. Preserve the previous decision in a short history note or mark it superseded.
+2. Record the new decision and the date it was confirmed.
+3. Update README.md and any affected design documents.
+4. Identify compatibility, migration and maintenance consequences.
+5. Do not silently rewrite a confirmed decision based on an unapproved suggestion.

@@ -1,0 +1,146 @@
+> **Project ownership:** LawreayOS is an independent personal project owned by **Lawrence Phuka Chikapa**.  
+> **Owner:** [Lawrence Phuka Chikapa](https://github.com/lawreay) · **GitHub:** [github.com/lawreay](https://github.com/lawreay) · **Portfolio:** [lawreay.github.io/portfolio](https://lawreay.github.io/portfolio/)  
+> **Project repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS)  
+> LawreayOS is not owned, sponsored, endorsed, or governed by any school, university, employer, organisation, company, association, or external group. Rights in original project materials are reserved; no separate reuse or distribution licence is granted unless expressly published by the owner. Public GitHub access remains subject to GitHub's applicable terms and permissions. Third-party components remain subject to their respective owners' licences. See [COPYRIGHT.md](../COPYRIGHT.md) for the full policy.
+
+# LawreayOS Architecture
+
+**Status:** Preliminary architecture constraints, not a final component specification.
+
+This document separates confirmed platform choices from technologies that still require evaluation.
+
+## 1. Architectural direction
+
+LawreayOS is a customized Ubuntu LTS distribution using XFCE. The project should integrate and configure existing Linux components rather than fork or recreate core operating-system infrastructure.
+
+The intended architecture has four broad layers:
+
+1. **Ubuntu foundation:** Linux kernel, system services, package infrastructure, drivers, security updates and boot components.
+2. **Desktop layer:** XFCE and selected existing desktop utilities, configured and themed for LawreayOS.
+3. **LawreayOS experience layer:** branding, settings interface, application launcher, APT-backed application manager, first-run experience and integration glue.
+4. **Optional compatibility layer:** Wine and, subject to feasibility, an Android runtime and optional developer tools.
+
+This is a conceptual boundary model. Exact packages and process boundaries remain unresolved.
+
+## 2. Confirmed platform constraints
+
+- Ubuntu LTS base.
+- Customized XFCE desktop.
+- x86_64 architecture only.
+- UEFI and Legacy BIOS boot support.
+- Secure Boot support using established signed components.
+- EXT4 and Btrfs installation choices.
+- Automatic and manual partitioning.
+- Windows dual-boot and erase-and-install paths.
+- APT for initial Linux package management.
+- Stable-only public release channel.
+- Release support aligned with the corresponding Ubuntu LTS support period.
+
+See [DECISIONS.md](DECISIONS.md) for the complete confirmed register.
+
+## 3. Component boundaries
+
+### Base operating system
+
+Use Ubuntu-supported packages and services for:
+- Kernel and hardware enablement.
+- Boot and init.
+- User and group management.
+- NetworkManager and supported networking.
+- BlueZ for Bluetooth.
+- Audio infrastructure supplied by the selected Ubuntu base.
+- Mesa and supported graphics drivers.
+- Firewall tooling.
+- APT and package verification.
+- System authorization and privileged operations.
+
+Do not create replacements for these services without a documented, compelling requirement.
+
+### Desktop environment
+
+XFCE is the confirmed desktop foundation. The project may configure panels, themes, icons, session behaviour and existing applications.
+
+Do not assume every XFCE component must be replaced. Prefer the smallest set of customizations that delivers the desired user experience without creating a permanent fork.
+
+### LawreayOS experience applications
+
+Custom desktop applications should be thin clients over established system services.
+
+For example, the application manager should request APT operations through a safe privileged boundary. It must not implement dependency resolution, package downloads or package database management independently.
+
+A custom settings interface should delegate to supported system services and tools. It must not directly modify privileged system files without validation, authorization and error handling.
+
+### Windows compatibility
+
+Wine is the proposed compatibility foundation. Wine applications run with the permissions of the logged-in user and can access files available to that user. Wine must not be described as a sandbox.
+
+The project must evaluate the maintenance cost of prefixes, file associations, dependency helpers, uninstall behaviour and application-specific workarounds before promising a broad compatibility experience.
+
+### Android compatibility
+
+Waydroid is a proposed runtime, not a confirmed implementation choice. Its kernel, graphics, session, hardware and memory requirements must be validated against the supported hardware matrix.
+
+The 4 GB RAM minimum creates a real resource constraint. Android integration must not compromise the core desktop. Deferral or hardware gating is acceptable.
+
+## 4. Installer and boot architecture
+
+The project has confirmed a hybrid installer approach: customize an established installer engine rather than writing partitioning and bootloader management from scratch.
+
+The installer must eventually support:
+- UEFI and Legacy BIOS where supported by the chosen engine.
+- Secure Boot.
+- EXT4 and Btrfs.
+- Automatic and manual partitioning.
+- Windows dual-boot and erase-and-install.
+- Safe handling of EFI System Partitions and existing boot entries.
+- Clear warnings and explicit confirmation before destructive disk operations.
+- Offline completion of the core installation.
+
+**Installer engine selection is unresolved.** Do not implement disk operations until the engine, supported modes and recovery strategy are reviewed.
+
+BitLocker, device encryption, firmware quirks and unusual partition layouts require explicit detection or clear limitations. Never promise safe dual-boot behaviour without testing.
+
+## 5. Updates and package trust
+
+APT is the confirmed package-management foundation. A custom application manager may present a user-friendly interface, but package trust and dependency handling remain the responsibility of established package infrastructure.
+
+An official LawreayOS repository is a likely design, not yet approved. Before production, define:
+- Repository hosting and availability.
+- Signed repository metadata and package verification.
+- Signing-key custody, rotation and revocation.
+- Release metadata and supported upgrade paths.
+- Rollback or recovery when an update fails.
+- Separation of Ubuntu upstream updates from LawreayOS-specific updates.
+
+Do not ship a custom update mechanism that bypasses APT trust or signature verification.
+
+## 6. Resource and reliability constraints
+
+The minimum target is 4 GB RAM, with 8 GB or more recommended. The default system must remain useful on the minimum target.
+
+Avoid:
+- Always-running compatibility runtimes when not needed.
+- Heavy animation and compositing requirements.
+- Duplicate background services.
+- Installing the full developer toolchain by default.
+- Loading large application indexes or previews unnecessarily.
+
+Measure idle RAM, boot time, storage footprint, application launch performance and memory pressure on real target devices. Do not infer performance from visual design or virtual-machine results.
+
+## 7. Open architecture decisions
+
+- Exact Ubuntu LTS release and package sources.
+- Installer engine.
+- Desktop component selection and replacement strategy.
+- LawreayOS application framework and implementation language.
+- APT frontend privilege boundary.
+- Official repository and signing operations.
+- Wine packaging and prefix lifecycle.
+- Android runtime feasibility and release scope.
+- ISO composition and offline package set.
+- Diagnostics and telemetry policy.
+- Supported hardware and firmware matrix.
+
+## 8. Architecture decision rule
+
+Choose the option that minimizes long-term maintenance while meeting a confirmed user requirement. Custom code must have a clear owner, tests, update path and failure strategy. If an established component solves the problem adequately, prefer integrating it over rebuilding it.
