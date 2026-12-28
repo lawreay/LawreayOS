@@ -71,6 +71,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-042 | Updates | Check for updates and notify automatically, while leaving installation under user control; show descriptions, sizes, progress and restart requirements | Confirmed |
 | D-043 | Live environment | Provide a full temporary live desktop with an Install LawreayOS shortcut and allow users to test supported hardware before installation | Confirmed |
 | D-044 | Offline use | Core desktop and already-installed local applications should remain usable offline; online repositories and downloads require connectivity | Confirmed |
+| D-045 | Ownership and permissions | LawreayOS is declared by its owner, Lawrence Phuka Chikapa, as an independent personal project, not owned or affiliated with an institution or organisation. The GitHub repository remains public. No blanket open-source licence is granted to original LawreayOS materials; public GitHub platform permissions and third-party licences remain applicable. | Confirmed; subject to verification of any pre-existing employment, funding or institutional IP obligations |
 
 ## Proposed or unresolved items
 
