@@ -75,13 +75,14 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-046 | Privacy and telemetry | No telemetry by default. LawreayOS must not automatically collect or transmit usage analytics, hardware inventories, crash reports or diagnostic logs. Users may manually export and submit diagnostic logs when requesting support. | Confirmed |
 | D-047 | First-release base | The first LawreayOS release will be based on Ubuntu 26.04 LTS. The project must validate its customized XFCE image against the 4 GB minimum RAM target before making that hardware requirement a release claim. | Confirmed; performance validation required |
 | D-048 | Installer engine | Use Ubuntu's existing installer for the first release rather than Calamares or a custom installer. Validate all required installation workflows against the customized Ubuntu 26.04 LTS image. | Confirmed; workflow validation required |
+| D-049 | LawreayOS package distribution | Maintain an official LawreayOS APT repository for LawreayOS-specific packages. Continue using Ubuntu repositories for the Ubuntu base and upstream packages. Repository metadata and packages must be authenticated and verified through APT. | Confirmed; operational design required |
 
 ## Proposed or unresolved items
 
 The following are not approved decisions:
 
 - Detailed configuration and validation of Ubuntu's existing installer, including supported installation workflows.
-- Official LawreayOS package repository, signing, key rotation and metadata design.
+- Detailed official repository operations, including hosting, signing-key custody, rotation/revocation, metadata publication and recovery.
 
 - Exact ISO size and offline package contents.
 - Exact XFCE components and default application selections.
