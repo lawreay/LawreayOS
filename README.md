@@ -4,7 +4,7 @@
 
 > Project status: Planning and requirements definition
 > Project name: LawreayOS
-> Target architecture: Intel-based PCs, particularly systems with integrated Intel HD Graphics.
+> Target architecture: 64-bit x86_64 PCs with Intel or AMD processors; initial hardware focus is Intel integrated graphics, particularly Intel HD Graphics.
 
 ## 1. Overview
 
@@ -32,7 +32,7 @@ LawreayOS will prioritize:
 | ------------ | ------------------------------------------------------ |
 | RAM          | 4 GB                                                   |
 | Storage      | 30 GB                                                  |
-| Processor    | Target Intel 4th–6th generation and compatible systems |
+| Processor    | Target Intel 4th–6th generation and compatible x86_64 systems |
 | Graphics     | Intel integrated graphics                              |
 | Storage type | HDD or SSD                                             |
 
@@ -42,7 +42,7 @@ LawreayOS will prioritize:
 | ------------ | ----------------------------------------------------- |
 | RAM          | 8 GB or more                                          |
 | Storage      | 64 GB or more                                         |
-| Processor    | Intel 4th–6th generation or newer compatible hardware |
+| Processor    | Intel 4th–6th generation or newer compatible x86_64 hardware |
 | Graphics     | Intel HD Graphics or better                           |
 | Storage type | SSD                                                   |
 
@@ -149,7 +149,7 @@ Not every Windows application will work. Compatibility will depend on the applic
 
 ### Android Application Support
 
-LawreayOS will include built-in Android integration, with Waydroid as the proposed runtime.
+Android application integration is a product goal. Waydroid is the proposed runtime, but its feasibility and release scope remain subject to hardware, kernel, graphics, memory and maintenance validation. Do not treat Waydroid as an approved implementation choice.
 
 Planned capabilities:
 
@@ -318,55 +318,7 @@ LawreayOS will follow these principles:
 9. Separate system components to simplify maintenance.
 10. Build in manageable phases.
 
-## 15. Proposed Development Phases
-
-### Phase 1: Foundation
-
-- Select and validate the Linux base distribution.
-- Establish the build environment.
-- Configure XFCE.
-- Establish hardware requirements.
-- Produce a bootable development ISO.
-
-### Phase 2: Desktop Experience
-
-- Implement the desktop theme.
-- Customize the dock.
-- Customize the file manager.
-- Implement the application launcher.
-- Build the LawreayOS Settings interface.
-
-### Phase 3: Application Compatibility
-
-- Integrate Wine.
-- Configure Linux package handling.
-- Integrate AppImage support.
-- Configure Java application handling.
-- Implement safe file associations.
-
-### Phase 4: Installation and Live Environment
-
-- Customize the installer.
-- Build the full live USB environment.
-- Implement hardware checks.
-- Test disk installation and first boot.
-
-### Phase 5: Additional Integrations
-
-- Implement Android integration.
-- Build the optional Developer Pack.
-- Improve application management.
-- Complete offline installation support.
-
-### Phase 6: Testing and Release
-
-- Test on supported Intel hardware.
-- Conduct security and performance testing.
-- Verify update functionality.
-- Document known compatibility limitations.
-- Prepare the first stable release.
-
-## 16. Confirmed Architecture and Product Decisions
+## 15. Development Roadmap\n\nThe maintained phase plan, milestone exit gates and scope guardrails are in [docs/ROADMAP.md](docs/ROADMAP.md). That document is the canonical roadmap; this README does not duplicate its phase list.\n\n## 16. Confirmed Architecture and Product Decisions
 
 The following decisions have been confirmed during project planning. This section is the source of truth for agreed requirements. Items not listed here must not be treated as finalized.
 
@@ -462,7 +414,7 @@ The repository maintains detailed engineering and governance documents:
 - [Phased roadmap and exit gates](docs/ROADMAP.md).
 - [Security principles and open risks](docs/SECURITY.md).
 - [Stable release and support policy](docs/RELEASE.md).
-- [Testing and hardware validation strategy](docs/TESTING.md).
+- [Testing and hardware validation strategy](docs/TESTING.md).\n- [Documentation maintenance policy](docs/DOCUMENTATION.md).\n- [Stable release readiness checklist](docs/RELEASE-CHECKLIST.md).\n- [Architecture Decision Records](docs/adr/README.md).
 - [Contribution workflow](CONTRIBUTING.md).
 
 The decision register is the canonical record of confirmed planning decisions. Proposed designs and roadmap items are not approved requirements, and documentation does not imply that a feature has been implemented or tested.
