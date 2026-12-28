@@ -379,6 +379,7 @@ The following decisions have been confirmed during project planning. This sectio
 - The first created account is an administrator. Additional accounts are standard users by default.
 - Full multi-user support with separate home directories, preferences and login sessions.
 - Password login by default, with optional automatic login.
+- No telemetry by default: no automatic usage analytics, hardware inventory collection, crash-report transmission or diagnostic uploads. Users may manually export and submit logs when seeking support.
 - Update checks and notifications are automatic; installation remains user-controlled. Update descriptions, sizes, progress and restart requirements should be shown.
 - LawreayOS-specific updates must be distinguishable from underlying Ubuntu updates.
 - Offline-first operation is a goal for the desktop, settings, file manager, launcher and installed applications. Internet access is required for online repositories and downloads.
@@ -393,7 +394,6 @@ The following decisions have been confirmed during project planning. This sectio
 - Exact XFCE components and applications to retain or replace.
 - Whether Android runtime integration is feasible within the 4 GB minimum hardware target; this may need to be deferred or hardware-gated.
 - Final recovery tooling and whether snapshots are appropriate for a later release.
-- Telemetry and diagnostic-reporting policy (not yet decided).
 - Supported hardware list and real-device compatibility test matrix.
 - Detailed release engineering, quality gates and upgrade validation process.
 
