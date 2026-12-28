@@ -72,6 +72,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-043 | Live environment | Provide a full temporary live desktop with an Install LawreayOS shortcut and allow users to test supported hardware before installation | Confirmed |
 | D-044 | Offline use | Core desktop and already-installed local applications should remain usable offline; online repositories and downloads require connectivity | Confirmed |
 | D-045 | Ownership and permissions | LawreayOS is declared by its owner, Lawrence Phuka Chikapa, as an independent personal project, not owned or affiliated with an institution or organisation. The GitHub repository remains public. No blanket open-source licence is granted to original LawreayOS materials; public GitHub platform permissions and third-party licences remain applicable. | Confirmed; subject to verification of any pre-existing employment, funding or institutional IP obligations |
+| D-046 | Privacy and telemetry | No telemetry by default. LawreayOS must not automatically collect or transmit usage analytics, hardware inventories, crash reports or diagnostic logs. Users may manually export and submit diagnostic logs when requesting support. | Confirmed |
 
 ## Proposed or unresolved items
 
@@ -80,7 +81,7 @@ The following are not approved decisions:
 - Exact Ubuntu LTS base version for the first release.
 - Installer engine selection and final installation workflow details.
 - Official LawreayOS package repository, signing, key rotation and metadata design.
-- Telemetry and diagnostic-reporting policy.
+
 - Exact ISO size and offline package contents.
 - Exact XFCE components and default application selections.
 - Whether Waydroid can be supported reliably within the 4 GB minimum; Android support may need to be deferred or hardware-gated.
