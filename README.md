@@ -449,3 +449,20 @@ It aims to provide a coherent, lightweight desktop operating system with its own
 The priority is to build something stable, useful, maintainable, and genuinely suitable for older computers.
 
 **LawreayOS: Lightweight by design. Built for everyday computing.**
+
+
+## 18. Project Documentation
+
+The repository maintains detailed engineering and governance documents:
+
+- [Agent and contributor instructions](AGENTS.md).
+- [Documentation index](docs/README.md).
+- [Confirmed decision register and unresolved questions](docs/DECISIONS.md).
+- [Preliminary architecture and component boundaries](docs/ARCHITECTURE.md).
+- [Phased roadmap and exit gates](docs/ROADMAP.md).
+- [Security principles and open risks](docs/SECURITY.md).
+- [Stable release and support policy](docs/RELEASE.md).
+- [Testing and hardware validation strategy](docs/TESTING.md).
+- [Contribution workflow](CONTRIBUTING.md).
+
+The decision register is the canonical record of confirmed planning decisions. Proposed designs and roadmap items are not approved requirements, and documentation does not imply that a feature has been implemented or tested.
