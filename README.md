@@ -386,7 +386,7 @@ The following decisions have been confirmed during project planning. This sectio
 
 ### Still requiring decisions or technical validation
 
-- Operational design for the official LawreayOS APT repository, including hosting, signing-key custody, rotation/revocation and release metadata.
+- Operational design for the official LawreayOS APT repository, including signing-key custody, rotation/revocation, publication automation and release metadata.
 - Detailed Ubuntu installer configuration and Secure Boot / dual-boot test matrix.
 - ISO size and the precise set of packages included for offline installation.
 - Exact XFCE components and applications to retain or replace.
