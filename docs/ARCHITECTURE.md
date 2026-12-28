@@ -24,7 +24,7 @@ This is a conceptual boundary model. Exact packages and process boundaries remai
 
 ## 2. Confirmed platform constraints
 
-- Ubuntu LTS base.
+- Ubuntu 26.04 LTS base for the first release.
 - Customized XFCE desktop.
 - x86_64 architecture only.
 - UEFI and Legacy BIOS boot support.
@@ -129,7 +129,7 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 
 ## 7. Open architecture decisions
 
-- Exact Ubuntu LTS release and package sources.
+- Exact package sources and repository configuration for the Ubuntu 26.04 LTS base.
 - Installer engine.
 - Desktop component selection and replacement strategy.
 - LawreayOS application framework and implementation language.
