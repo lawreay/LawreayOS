@@ -329,7 +329,7 @@ The following decisions have been confirmed during project planning. This sectio
 
 ### Platform and release model
 
-- Base distribution: Ubuntu LTS.
+- First-release base distribution: Ubuntu 26.04 LTS.
 - Desktop environment: heavily customized XFCE.
 - Major LawreayOS releases will be based on Ubuntu LTS releases.
 - Upgrades between Ubuntu LTS bases must be tested before being supported.
@@ -388,7 +388,6 @@ The following decisions have been confirmed during project planning. This sectio
 ### Still requiring decisions or technical validation
 
 - Official update repository design, package signing, key rotation and release metadata.
-- Exact Ubuntu LTS base version for the first release.
 - Installer engine selection and detailed Secure Boot / dual-boot test matrix.
 - ISO size and the precise set of packages included for offline installation.
 - Exact XFCE components and applications to retain or replace.
