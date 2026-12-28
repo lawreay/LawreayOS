@@ -73,12 +73,12 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-044 | Offline use | Core desktop and already-installed local applications should remain usable offline; online repositories and downloads require connectivity | Confirmed |
 | D-045 | Ownership and permissions | LawreayOS is declared by its owner, Lawrence Phuka Chikapa, as an independent personal project, not owned or affiliated with an institution or organisation. The GitHub repository remains public. No blanket open-source licence is granted to original LawreayOS materials; public GitHub platform permissions and third-party licences remain applicable. | Confirmed; subject to verification of any pre-existing employment, funding or institutional IP obligations |
 | D-046 | Privacy and telemetry | No telemetry by default. LawreayOS must not automatically collect or transmit usage analytics, hardware inventories, crash reports or diagnostic logs. Users may manually export and submit diagnostic logs when requesting support. | Confirmed |
+| D-047 | First-release base | The first LawreayOS release will be based on Ubuntu 26.04 LTS. The project must validate its customized XFCE image against the 4 GB minimum RAM target before making that hardware requirement a release claim. | Confirmed; performance validation required |
 
 ## Proposed or unresolved items
 
 The following are not approved decisions:
 
-- Exact Ubuntu LTS base version for the first release.
 - Installer engine selection and final installation workflow details.
 - Official LawreayOS package repository, signing, key rotation and metadata design.
 
