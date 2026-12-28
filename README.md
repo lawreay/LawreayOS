@@ -246,9 +246,7 @@ Where practical, the installation media should include essential packages so use
 
 ## 10. Installer
 
-LawreayOS will use a hybrid installer approach.
-
-The project will customize an established Linux installation engine rather than building disk partitioning and bootloader management from scratch.
+LawreayOS will use Ubuntu's existing installer for the first release. The project will configure and integrate the Ubuntu-supported installer rather than building a custom installer or maintaining a separate installer engine.
 
 The proposed installation experience includes:
 
@@ -330,6 +328,7 @@ The following decisions have been confirmed during project planning. This sectio
 ### Platform and release model
 
 - First-release base distribution: Ubuntu 26.04 LTS.
+- Installer: Ubuntu's existing installer, configured and validated for the LawreayOS image.
 - Desktop environment: heavily customized XFCE.
 - Major LawreayOS releases will be based on Ubuntu LTS releases.
 - Upgrades between Ubuntu LTS bases must be tested before being supported.
@@ -388,7 +387,7 @@ The following decisions have been confirmed during project planning. This sectio
 ### Still requiring decisions or technical validation
 
 - Official update repository design, package signing, key rotation and release metadata.
-- Installer engine selection and detailed Secure Boot / dual-boot test matrix.
+- Detailed Ubuntu installer configuration and Secure Boot / dual-boot test matrix.
 - ISO size and the precise set of packages included for offline installation.
 - Exact XFCE components and applications to retain or replace.
 - Whether Android runtime integration is feasible within the 4 GB minimum hardware target; this may need to be deferred or hardware-gated.
