@@ -10,7 +10,6 @@ Start with the repository [README](../README.md) for the product overview and co
 | Document | Purpose |
 |---|---|
 | [Copyright and Ownership Policy](../COPYRIGHT.md) | Project ownership, permissions, public-repository limits and third-party licence boundaries |
-|---|---|
 | [Decision Register](DECISIONS.md) | Confirmed decisions, unresolved questions and change procedure |
 | [Architecture](ARCHITECTURE.md) | Platform layers, component boundaries and technical constraints |
 | [Roadmap](ROADMAP.md) | Phases, sequencing and exit gates |
