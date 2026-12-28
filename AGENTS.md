@@ -57,7 +57,8 @@ Do not invent answers to open planning questions. Update docs/DECISIONS.md when 
 - Treat file extensions and filenames as untrusted input.
 - Do not disable Secure Boot, firewall protections, signature verification, or system security controls as a convenience workaround.
 - Any update repository design must include authenticated metadata, package signature verification, key rotation/revocation planning and a recovery strategy before production use.
-- Do not claim telemetry is disabled or enabled until the privacy decision is confirmed and implementation verified.
+- Do not add automatic usage tracking, hardware inventory collection or diagnostic uploads. The confirmed default is no telemetry; any future policy change requires an explicit decision and documentation update.
+- Do not claim the no-telemetry policy is technically enforced until network activity and relevant components have been tested.
 
 ## 5. Implementation workflow
 
