@@ -104,8 +104,8 @@ BitLocker, device encryption, firmware quirks and unusual partition layouts requ
 
 APT is the confirmed package-management foundation. A custom application manager may present a user-friendly interface, but package trust and dependency handling remain the responsibility of established package infrastructure.
 
-The official LawreayOS APT repository is confirmed for LawreayOS-specific packages. Ubuntu repositories remain the source for the Ubuntu base and upstream packages. Before production, define:
-- Repository hosting and availability.
+The official LawreayOS APT repository is confirmed for LawreayOS-specific packages. GitHub Pages is the selected static HTTPS host for its repository tree; GitHub Releases will publish versioned release artifacts such as ISO images, checksums, signatures and release notes. Ubuntu repositories remain the source for the Ubuntu base and upstream packages. Before production, define:
+- GitHub Pages availability and the operational limits of Pages and Releases.
 - Signed repository metadata and package verification.
 - Signing-key custody, rotation and revocation.
 - Release metadata and supported upgrade paths.
