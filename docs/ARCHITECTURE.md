@@ -104,7 +104,7 @@ BitLocker, device encryption, firmware quirks and unusual partition layouts requ
 
 APT is the confirmed package-management foundation. A custom application manager may present a user-friendly interface, but package trust and dependency handling remain the responsibility of established package infrastructure.
 
-An official LawreayOS repository is a likely design, not yet approved. Before production, define:
+The official LawreayOS APT repository is confirmed for LawreayOS-specific packages. Ubuntu repositories remain the source for the Ubuntu base and upstream packages. Before production, define:
 - Repository hosting and availability.
 - Signed repository metadata and package verification.
 - Signing-key custody, rotation and revocation.
@@ -134,7 +134,7 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 - Desktop component selection and replacement strategy.
 - LawreayOS application framework and implementation language.
 - APT frontend privilege boundary.
-- Official repository and signing operations.
+- Repository hosting, availability, signing-key custody, rotation/revocation, metadata publication and recovery operations.
 - Wine packaging and prefix lifecycle.
 - Android runtime feasibility and release scope.
 - ISO composition and offline package set.
