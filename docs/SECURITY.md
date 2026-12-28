@@ -1,0 +1,104 @@
+# LawreayOS Security Principles
+
+**Status:** Product security requirements and design constraints. Implementation is not yet validated.
+
+## 1. Security objectives
+
+- Preserve the security properties of the Ubuntu LTS foundation.
+- Minimize privileged custom code.
+- Make system changes explicit and understandable.
+- Keep package verification enabled.
+- Avoid unnecessary network-facing services.
+- Provide a safe recovery path for supported failures.
+- Be honest about the limits of compatibility layers and standard Linux permissions.
+
+## 2. Accounts and privilege
+
+Confirmed account policy:
+- The first created account is an administrator.
+- Additional accounts are standard users by default.
+- Multiple users have separate accounts, home directories and sessions.
+- Ordinary applications run as the logged-in user.
+- Administrative actions require authentication.
+
+Use established Linux authorization mechanisms. Do not run desktop applications, file managers, Wine or general user processes as root.
+
+## 3. Firewall and network services
+
+The firewall is intended to be enabled by default:
+- Block unsolicited incoming connections by default.
+- Allow outgoing connections by default unless the user changes policy.
+- Explain application/network rules and require authorization for privileged changes.
+- Avoid exposing remote administration or development services by default.
+
+The final firewall backend and user interface remain to be selected and tested.
+
+## 4. Files and application execution
+
+- Unknown files must not execute automatically.
+- Shell scripts require explicit confirmation before execution.
+- Package installation requires appropriate authentication.
+- File extensions and MIME labels are not proof of trust.
+- Archive extraction must guard against path traversal and unsafe overwrite behaviour.
+- Downloads should not receive elevated privileges merely because a user double-clicks them.
+
+### Wine limitation
+
+Wine is a compatibility layer, not a security sandbox. Windows applications generally execute with the logged-in user's permissions and may access files and resources available to that user. Do not claim otherwise.
+
+### Android limitation
+
+Android runtime isolation and permission behaviour depend on the selected runtime and configuration. No security guarantee should be published until the implementation is selected and reviewed.
+
+## 5. Updates and software supply chain
+
+Before distributing LawreayOS packages:
+- Use authenticated repository metadata and package signature verification.
+- Protect signing keys and restrict signing access.
+- Define key rotation and revocation procedures.
+- Keep build inputs and release artifacts traceable.
+- Verify downloaded images and publish checksums.
+- Test update failures and supported upgrade paths.
+- Do not bypass upstream package verification for convenience.
+
+Repository hosting, signing infrastructure and key custody are unresolved design decisions.
+
+## 6. Installer safety
+
+Disk installation is a high-impact operation. The installer must:
+- Identify the target disk clearly.
+- Explain the selected operation and data-loss consequences.
+- Require explicit confirmation before destructive changes.
+- Avoid ambiguous default disk selection.
+- Detect relevant encryption or unsupported layouts and stop or warn safely.
+- Preserve existing boot configuration where the selected install mode requires it.
+- Provide clear failure and recovery guidance.
+
+The installer engine and exact safety controls are not yet selected.
+
+## 7. Privacy and diagnostics
+
+Telemetry and diagnostic-reporting policy is unresolved.
+
+Until a decision is made:
+- Do not implement or advertise automatic telemetry.
+- Do not silently upload logs, crash dumps, hardware inventories or usage data.
+- Keep diagnostic export user-initiated.
+- Document any network communication introduced by custom components.
+- Minimize collected data and remove secrets or personal content from diagnostic bundles.
+
+## 8. Security review checklist
+
+Before a stable release, review:
+- Privilege boundaries and authorization prompts.
+- Package signatures and repository trust.
+- Secure Boot behaviour.
+- Firewall defaults and listening services.
+- Installer destructive paths.
+- File associations and execution prompts.
+- Wine and Android compatibility risks.
+- Secrets in source, build logs and release artifacts.
+- Update and recovery failure modes.
+- Privacy disclosures and network activity.
+
+A checklist is not evidence of security. Record the tests and review evidence for each release.
