@@ -381,12 +381,14 @@ The following decisions have been confirmed during project planning. This sectio
 - No telemetry by default: no automatic usage analytics, hardware inventory collection, crash-report transmission or diagnostic uploads. Users may manually export and submit logs when seeking support.
 - Update checks and notifications are automatic; installation remains user-controlled. Update descriptions, sizes, progress and restart requirements should be shown.
 - LawreayOS-specific updates must be distinguishable from underlying Ubuntu updates.
+- The static LawreayOS APT repository will be hosted on GitHub Pages; GitHub Releases will distribute versioned release artifacts.
 - Offline-first operation is a goal for the desktop, settings, file manager, launcher and installed applications. Internet access is required for online repositories and downloads.
 - The live USB will provide a full temporary desktop with an **Install LawreayOS** shortcut so users can test supported hardware before installation.
 
 ### Still requiring decisions or technical validation
 
 - Operational design for the official LawreayOS APT repository, including signing-key custody, rotation/revocation, publication automation and release metadata.
+- Validation of GitHub Pages and GitHub Releases limits, repository size and expected download traffic.
 - Detailed Ubuntu installer configuration and Secure Boot / dual-boot test matrix.
 - ISO size and the precise set of packages included for offline installation.
 - Exact XFCE components and applications to retain or replace.
