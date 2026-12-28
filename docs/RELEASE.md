@@ -16,7 +16,7 @@ Confirmed:
 - LawreayOS will publish stable releases only.
 - There is no planned public testing or development channel.
 
-The exact Ubuntu LTS base for the first release has not been selected.
+The first-release base is Ubuntu 26.04 LTS.
 
 ## 2. Support responsibility
 
@@ -48,7 +48,7 @@ The intended user experience is:
 - Restart notice when required.
 - Clear distinction between Ubuntu updates and LawreayOS-specific updates.
 
-The update transport, repository hosting, signing-key lifecycle and release metadata remain unresolved.
+The repository hosting direction is confirmed: GitHub Pages will serve the static LawreayOS APT repository, while GitHub Releases will distribute versioned release artifacts. Signing-key lifecycle, repository metadata, publishing automation and hosting-capacity validation remain unresolved.
 
 ## 5. LTS upgrades
 
@@ -76,4 +76,4 @@ The release process should eventually publish:
 - Supported hardware and installation limitations.
 - Support lifecycle information.
 
-Exact artifact signing and hosting processes are still to be designed.
+Artifact signing and publishing automation are still to be designed. GitHub Pages and GitHub Releases capacity and workflow limits must be validated before relying on them for production distribution.
