@@ -143,3 +143,8 @@ When a decision changes:
 3. Update README.md and any affected design documents.
 4. Identify compatibility, migration and maintenance consequences.
 5. Do not silently rewrite a confirmed decision based on an unapproved suggestion.
+
+
+| D-087 | Default appearance | Use dark mode as the default appearance on first boot. Do not add a first-boot appearance questionnaire; appearance changes remain available in Settings. | Confirmed; theme consistency and readability require validation |
+| D-088 | Accent colour customization | Allow fully customizable desktop accent colours, including user-entered HEX values, and apply them consistently across supported desktop components. | Confirmed; contrast, persistence and component coverage require validation |
+| D-089 | Themes and wallpapers | Provide multiple built-in themes and support user-imported wallpapers. Defer imported third-party theme packs, icon packs, cursor themes and sound themes from the first release. | Confirmed; theme switching, wallpaper handling and resource use require validation |
