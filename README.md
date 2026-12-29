@@ -482,3 +482,12 @@ LawreayOS collects no automatic telemetry, usage analytics, hardware inventories
 ## Account Protection and Disk Encryption
 
 The installer will recommend full-disk encryption while allowing users to decline. It must explain the role of the encryption passphrase and recovery key, and warn that losing both may make encrypted data unrecoverable. Encryption and recovery workflows must be validated for the supported boot modes, filesystem choices and dual-boot configurations before release. Recovery secrets must not be exposed in logs or transmitted externally.
+
+
+## Accessibility and Input
+
+The first release will provide accessibility support through established Linux and XFCE technologies, including screen magnification, high-contrast options, adjustable text size, screen-reader support, keyboard navigation, visual alerts and accessibility shortcuts. Validate the selected desktop components and applications; document limitations rather than claiming unsupported capabilities.
+
+Use familiar standard Linux/XFCE keyboard shortcuts. Preserve the separately confirmed Super-key launcher shortcut, and avoid adding a broad custom LawreayOS shortcut scheme or shortcut-remapping interface in the first release.
+
+Provide standard touchscreen input where supported by XFCE, Linux input drivers and individual applications. Do not add a separate tablet interface, automatic desktop-mode switching, touch-specific gesture system, enlarged touch controls or a bundled on-screen keyboard in the first release.
