@@ -49,7 +49,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-025 | Hardware floor | 4 GB RAM minimum; 8 GB or more recommended | Confirmed |
 | D-026 | Storage floor | 30 GB minimum; 64 GB or more recommended; 128 GB SSD or higher preferred | Confirmed |
 | D-027 | Target graphics | Primarily Intel integrated graphics / Intel HD Graphics | Confirmed |
-| D-028 | Browser | Firefox is preinstalled by default; during setup users may keep Firefox, choose another supported browser or skip browser installation | Confirmed |
+| D-028 | Browser | Firefox is preinstalled by default; during setup users may keep Firefox, choose another supported browser or skip browser installation | Superseded by D-090 |
 | D-029 | Default applications | Firefox browser and VLC media player, plus file manager, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor; no office suite by default | Confirmed |
 | D-030 | Developer Pack | Optional, not installed by default | Confirmed |
 | D-031 | Live USB | Full temporary live desktop with an Install LawreayOS shortcut | Confirmed |
@@ -65,7 +65,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-036 | Application launcher | Unified searchable launcher with categories, icons, favourites, recent applications and recognition of supported Linux, Windows, Java and Android applications | Confirmed |
 | D-037 | File manager | Use an existing lightweight file manager as the base for a macOS-inspired experience; do not build a new filesystem engine | Confirmed |
 | D-038 | Settings | Provide a custom LawreayOS Settings interface that delegates operations to existing Linux services | Confirmed |
-| D-039 | Browser | Preinstall Firefox by default while allowing users to choose another supported browser or skip browser installation during setup | Confirmed |
+| D-039 | Browser | Preinstall Firefox by default while allowing users to choose another supported browser or skip browser installation during setup | Superseded by D-090 |
 | D-040 | Default software | Include core desktop utilities; no office suite by default | Confirmed |
 | D-041 | Developer Pack | Provide an optional Developer Pack rather than installing the development toolchain by default | Confirmed |
 | D-042 | Updates | Check for updates and notify automatically, while leaving installation under user control; show descriptions, sizes, progress and restart requirements | Confirmed |
@@ -102,7 +102,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-072 | Window control placement | Let users choose whether window controls appear on the left or right side of window title bars. | Confirmed; configuration implementation and theme consistency require validation |
 | D-073 | Window switching | Use the traditional `Alt + Tab` task switcher with window previews. A separate visual overview of all windows and workspaces is not required for the first release. | Confirmed; shortcut behaviour and preview usability require validation |
 
-| D-074 | Default browser | Firefox is preinstalled and ready to use by default. During installation, users may keep Firefox, choose another supported browser, or skip browser installation. | Confirmed; offline availability and installer choices require validation |
+| D-074 | Default browser | Firefox is preinstalled and ready to use by default. During installation, users may keep Firefox, choose another supported browser, or skip browser installation. | Superseded by D-090 |
 | D-075 | Default media player | VLC Media Player is the preinstalled default media player, prioritizing broad media-format support and ease of use. | Confirmed; offline codec availability and resource use require validation |
 
 | D-076 | File manager foundation | Use Thunar, the lightweight XFCE file manager, as the base and customize its appearance and workflow rather than building a new filesystem engine. | Confirmed; customization scope and compatibility require validation |
@@ -122,6 +122,9 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-087 | Default appearance | Use dark mode as the default appearance on first boot. Do not add a first-boot appearance questionnaire; appearance changes remain available in Settings. | Confirmed; theme consistency and readability require validation |
 | D-088 | Accent colour customization | Allow fully customizable desktop accent colours, including user-entered HEX values, and apply them consistently across supported desktop components. | Confirmed; contrast, persistence and component coverage require validation |
 | D-089 | Themes and wallpapers | Provide multiple built-in themes and support user-imported wallpapers. Defer imported third-party theme packs, icon packs, cursor themes and sound themes from the first release. | Confirmed; theme switching, wallpaper handling and resource use require validation |
+| D-090 | Browser installation policy | Preinstall Firefox as the default browser. Do not offer browser selection or browser omission during installation; users may install alternative browsers later through the APT-based application manager. This supersedes D-028, D-039 and D-074. | Confirmed; package availability and post-install browser installation require validation |
+| D-091 | Office applications | Do not preinstall an office suite in the first release. Users may install LibreOffice or alternatives later through the package manager. This reaffirms the existing default-applications policy in D-029. | Confirmed; package availability requires validation |
+| D-092 | Everyday multimedia applications | Include a media player, music player, image viewer, screenshot tool, audio recorder and webcam utility in the default installation. Keep professional video editing, audio production, image-editing suites and streaming tools out of the default installation. | Confirmed; package selection, offline availability, licensing and resource use require validation |
 
 ## Proposed or unresolved items
 
