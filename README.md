@@ -458,3 +458,12 @@ The first release will provide a detailed system-monitoring experience covering 
 The screenshot utility will support full-screen, active-window and selected-area capture. Screen recording, annotation, editing and sharing workflows are excluded from the first release.
 
 System maintenance will include user-controlled temporary-file and trash cleanup, APT package-cache cleanup, old-kernel cleanup and disk-usage analysis. Explain what will be removed before privileged cleanup, preserve the currently running and required fallback kernels, and avoid aggressive automatic deletion or generic one-click optimization.
+
+
+## Security Defaults
+
+The host firewall will be enabled by default using Ubuntu's UFW infrastructure. Its default policy blocks unsolicited incoming connections while allowing normal outgoing connections. Firewall controls must remain understandable and use established system services.
+
+Applications use standard Linux user and group permissions. Privileged operations require clear administrator authorization; LawreayOS will not introduce a custom permission engine or promise that ordinary Linux permissions provide application sandboxing. Sandboxing may be used selectively where supported.
+
+LawreayOS collects no automatic telemetry, usage analytics, hardware inventories or diagnostic uploads. Essential logs remain local. Any future external diagnostic sharing must require explicit user action and consent. The no-telemetry policy must be verified against the built image before it is claimed as technically enforced.
