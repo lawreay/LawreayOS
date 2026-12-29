@@ -380,7 +380,7 @@ The following decisions have been confirmed during project planning. This sectio
 - A custom LawreayOS Settings application will provide a unified interface while relying on existing Linux services for system operations.
 - The file manager will use Thunar as its foundation, with LawreayOS appearance and workflow customizations rather than a new filesystem engine.
 - Folders will open in Icon/Grid view by default; users can switch views. The navigation sidebar will be visible by default and collapsible.
-- The application launcher will provide searchable applications, categories, favourites and recent applications. No application store is planned for the initial release.
+- The application launcher opens centered on screen. Search covers installed applications, system settings and relevant system actions. Its empty-search view prioritizes favourites and recently used applications, with access to all installed applications. File-content indexing and universal search are excluded from the initial release. No application store is planned.
 - The application manager will be a custom LawreayOS interface backed by APT. It will not implement a separate package-management engine.
 - APT is the selected Linux package-management format for initial application installation. Flatpak is not included in the initial scope.
 - Firefox is the default preinstalled browser; users may choose another supported browser or skip browser installation during setup.
