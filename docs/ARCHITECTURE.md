@@ -107,7 +107,8 @@ APT is the confirmed package-management foundation. A custom application manager
 The official LawreayOS APT repository is confirmed for LawreayOS-specific packages. GitHub Pages is the selected static HTTPS host for its repository tree; GitHub Releases will publish versioned release artifacts such as ISO images, checksums, signatures and release notes. Ubuntu repositories remain the source for the Ubuntu base and upstream packages. Before production, define:
 - GitHub Pages availability and the operational limits of Pages and Releases.
 - Signed repository metadata and package verification.
-- Signing-key custody, rotation and revocation.
+- Keep the master repository-signing private key offline; use a separate restricted key for routine publication.
+- Define provisioning, custody roles, rotation, revocation, backup and recovery for both key tiers.
 - Release metadata and supported upgrade paths.
 - Rollback or recovery when an update fails.
 - Separation of Ubuntu upstream updates from LawreayOS-specific updates.
@@ -134,7 +135,7 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 - Desktop component selection and replacement strategy.
 - LawreayOS application framework and implementation language.
 - APT frontend privilege boundary.
-- Repository hosting, availability, signing-key custody, rotation/revocation, metadata publication and recovery operations.
+- Repository hosting and availability, detailed signing-key operations (provisioning, custody roles, rotation/revocation, backup and recovery), metadata publication and recovery operations.
 - Wine packaging and prefix lifecycle.
 - Android runtime feasibility and release scope.
 - ISO composition and offline package set.
