@@ -255,9 +255,9 @@ Selected Windows and Android compatibility packages should also be available on 
 
 ## 10. Installer
 
-LawreayOS will use Ubuntu's existing installer for the first release. The project will configure and integrate the Ubuntu-supported installer rather than building a custom installer or maintaining a separate installer engine.
+LawreayOS will use Ubuntu's existing installer engine for the first release, with LawreayOS branding, customized wording, visual presentation and user-facing flow. The underlying installer engine will not be replaced or rebuilt.
 
-The proposed installation experience includes:
+The installation experience includes:
 
 1. Welcome screen.
 2. Language and accessibility settings.
@@ -267,10 +267,10 @@ The proposed installation experience includes:
 6. Optional full-disk encryption recommendation and recovery-key explanation.
 7. User account creation, with the first account as administrator and optional additional standard or administrator accounts.
 8. Optional Developer Pack selection.
-9. Installation progress.
-10. First-boot welcome experience.
+9. Installation progress with a progress indicator, the current task, concise explanatory messages and access to installation logs.
+10. An installation-completion screen with a clear restart action, instructions to remove the installation USB/media, and concise first-boot guidance.
 
-Disk operations must be clearly explained and require confirmation before destructive changes.
+Customize the installer presentation without forking or replacing its engine. Keep installation completion predictable: do not automatically download or install updates, drivers or additional applications at this stage. Disk operations must be clearly explained and require confirmation before destructive changes.
 
 ## 11. Live USB Experience
 
