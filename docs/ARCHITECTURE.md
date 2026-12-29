@@ -109,6 +109,8 @@ The official LawreayOS APT repository is confirmed for LawreayOS-specific packag
 - Signed repository metadata and package verification.
 - Keep the master repository-signing private key offline; use a separate restricted key for routine publication.
 - Define provisioning, custody roles, rotation, revocation, backup and recovery for both key tiers.
+- Routine package publication may use a protected CI workflow with tightly scoped access to the restricted key; untrusted pull requests and arbitrary workflows must not receive signing credentials.
+- Require manual approval before official release publication. The offline master key must never be exposed to CI.
 - Release metadata and supported upgrade paths.
 - Rollback or recovery when an update fails.
 - Separation of Ubuntu upstream updates from LawreayOS-specific updates.
@@ -135,7 +137,7 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 - Desktop component selection and replacement strategy.
 - LawreayOS application framework and implementation language.
 - APT frontend privilege boundary.
-- Repository hosting and availability, detailed signing-key operations (provisioning, custody roles, rotation/revocation, backup and recovery), metadata publication and recovery operations.
+- Repository hosting and availability, detailed signing-key operations (provisioning, custody roles, rotation/revocation, backup and recovery), CI environment protections and permissions, release approval workflow, metadata publication and recovery operations.
 - Wine packaging and prefix lifecycle.
 - Android runtime feasibility and release scope.
 - ISO composition and offline package set.
