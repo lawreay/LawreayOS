@@ -68,7 +68,7 @@ Before distributing LawreayOS packages:
 - Test update failures and supported upgrade paths.
 - Do not bypass upstream package verification for convenience.
 
-The offline master-key model and separate restricted routine-publishing key are confirmed. Exact key formats, storage media, custody roles, signing workflow, rotation schedule, revocation process and recovery procedure remain unresolved and must be documented before production.
+The offline master-key model, restricted routine-publishing key and protected CI publishing direction are confirmed. CI may access only the restricted routine key through tightly scoped protected environments; signing credentials must not be available to untrusted pull requests or arbitrary workflows. Official releases require a separate manual approval gate. Exact key formats, storage media, custody roles, workflow permissions, rotation schedule, revocation process and recovery procedure remain unresolved and must be documented before production.
 
 ## 6. Installer safety
 
