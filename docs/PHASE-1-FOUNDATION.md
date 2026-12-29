@@ -1,13 +1,14 @@
-> **Project ownership:** Lawreay Desktop is an independent personal project owned by **Lawrence Phuka Chikapa**.  
+> **Project:** Lawreay Desktop — an independent personal project owned by **Lawrence Phuka Chikapa**.  
 > **Owner:** [Lawrence Phuka Chikapa](https://github.com/lawreay) · **GitHub:** [github.com/lawreay](https://github.com/lawreay) · **Portfolio:** [lawreay.github.io/portfolio](https://lawreay.github.io/portfolio/)  
-> **Project repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS)  
-> LawreayOS is not owned, sponsored, endorsed, or governed by any school, university, employer, organisation, company, association, or external group. Rights in original project materials are reserved; no separate reuse or distribution licence is granted unless expressly published by the owner. Public GitHub access remains subject to GitHub's applicable terms and permissions. Third-party components remain subject to their respective owners' licences. See [COPYRIGHT.md](COPYRIGHT.md) for the full policy.
+> **Repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS) (repository name retained for history)  
+> Lawreay Desktop is not affiliated with or endorsed by any school, university, employer, organisation, company, association, Ubuntu, Canonical, Xubuntu or XFCE. Original project materials remain subject to the project's ownership and permission policy; third-party components remain subject to their respective licences. See [COPYRIGHT.md](COPYRIGHT.md) for details.
 
 # LawreayOS
 
 # Phase 1 — Foundation
 
-**Status:** In progress (documentation and architecture baseline).
+**Status:** In progress — documentation baseline and repository scaffold prepared; reference VM and automated validation remain outstanding.
+**Last updated:** 2026-12-29
 **Objective:** Establish a safe, maintainable configuration-layer project before implementing desktop customizations.
 
 ## 1. Phase boundary
@@ -19,10 +20,12 @@ Phase 1 does not build an ISO, install a new Linux distribution, modify the kern
 1. Product identity and visual specification approved.
 2. Architecture and platform boundary documented.
 3. Repository instructions aligned with the new product.
-4. Configuration ownership and backup/restore strategy documented.
-5. Supported Xubuntu LTS reference environment identified.
+4. Configuration ownership and backup/restore requirements documented.
+5. Supported Xubuntu LTS reference environment identified and recorded.
 6. Minimal project scaffold for themes, XFCE configuration, scripts and tests.
 7. Validation plan for clean install, existing-user backup, repeat installation and restoration.
+
+The current repository scaffold contains documentation contracts only. It does not yet contain production XFCE configuration, installer/restore scripts or automated tests.
 
 ## 3. Reference platform
 
@@ -50,9 +53,9 @@ The exact Xubuntu point release and package versions must be recorded from the a
 |---|---|---|
 | P1.1 | Confirm product boundary and visual specification | Complete |
 | P1.2 | Align README, decisions, roadmap and agent instructions | Complete |
-| P1.3 | Define configuration and backup boundaries | Complete (design documented) |
+| P1.3 | Define configuration and backup boundaries | Design documented; implementation pending |
 | P1.4 | Record reference VM OS and XFCE package versions | Blocked on VM access |
-| P1.5 | Create minimal repository scaffold | Complete (structure and contracts only) |
+| P1.5 | Create minimal repository scaffold | Structure and contributor contracts created; implementation assets pending |
 | P1.6 | Add static checks for configuration and scripts | Planned |
 | P1.7 | Review security, idempotency and restore behaviour | Planned |
 
