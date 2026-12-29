@@ -17,7 +17,8 @@ This roadmap describes sequencing and decision gates. A listed feature is not im
 - Evaluate installer engines and boot support.
 - Define the target hardware and firmware test matrix.
 - Validate the 4 GB RAM baseline against the proposed desktop.
-- Decide the first-release scope, including Wine and Android.
+- Freeze the first-release package and feature scope; keep Android runtime integration deferred under D-114.
+- Validate whether optional Wine packages fit the offline ISO budget without harming the 4 GB baseline.
 - Define repository, package signing and update operations.
 - Decide privacy and diagnostic policy.
 
@@ -71,7 +72,7 @@ This roadmap describes sequencing and decision gates. A listed feature is not im
 Evaluate each item independently:
 - Wine integration and a deliberately bounded Windows compatibility scope.
 - Optional Developer Pack.
-- Android runtime integration, only if hardware and maintenance feasibility are demonstrated.
+- Future Android runtime feasibility study after 1.0; no implementation work in the first-release critical path.
 
 **Exit gate:** Each integration has a clear user need, resource budget, security review, test coverage and maintenance owner. Features that fail this gate are deferred.
 
