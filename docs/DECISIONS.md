@@ -145,11 +145,15 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-106 | Printer and scanner support | Provide automatic printer and scanner detection and configuration through established Linux infrastructure, primarily CUPS for printing and SANE-compatible tooling for scanning. Report unsupported devices clearly; do not promise universal compatibility. | Confirmed; device discovery, driver availability and supported hardware require validation |
 | D-107 | Adaptive laptop power management | Provide automatic AC/battery power profiles, screen dimming and configurable idle behaviour, with manual override. Use established Linux power-management services rather than custom CPU or thermal tuning. | Confirmed; profile transitions, battery behaviour and hardware coverage require validation |
 
+| D-108 | Installer presentation | Retain Ubuntu's existing installer engine while customizing LawreayOS branding, wording, visual presentation and user-facing installation flow. Do not build a custom installer engine. | Confirmed; customization scope and supported workflows require validation |
+| D-109 | Installation progress feedback | Show a progress indicator, current installation task, explanatory messages and access to installation logs. | Confirmed; progress accuracy, log access and usability require validation |
+| D-110 | Installation completion experience | Show successful completion, a clear restart option, instructions to remove installation media and concise first-boot guidance. Do not automatically download or install updates, drivers or additional applications during completion. | Confirmed; restart, media-removal guidance and first-boot handoff require validation |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:
 
-- Detailed configuration and validation of Ubuntu's existing installer, including supported installation workflows.
+- Detailed configuration, branding implementation and validation of Ubuntu's existing installer, including supported installation workflows and offline installation.
 - Detailed official repository operations, including GitHub Actions Environment protections, annual rotation, revocation, encrypted offline backup/recovery, metadata publication and operational runbooks. Signing-key custody, key-transition policy, APT key isolation, expired-metadata rejection, restricted-key recovery and master-key emergency trust reset are decided, but their procedures and client behaviour remain to be implemented and tested.
 - Validation of GitHub Pages and GitHub Releases limits, publication automation, repository size and expected download traffic.
 

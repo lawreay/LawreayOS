@@ -82,6 +82,12 @@ Before publishing a stable ISO, validate the boot experience on supported firmwa
 
 A successful virtual-machine boot is not sufficient evidence for firmware, graphics or hardware compatibility.
 
+## 6A. Installer experience validation
+
+Before publishing a stable ISO, verify that the Ubuntu installer engine is retained and that LawreayOS branding, wording, visual presentation and user-facing flow are applied without an unsupported fork or replacement engine. Validate the customized flow across supported UEFI and Legacy BIOS, Secure Boot, offline installation, filesystem choices, encryption, dual-boot and destructive-install paths.
+
+During installation, verify that the progress indicator reflects the actual current task, explanatory messages remain accurate, and users can access useful installation logs. On successful completion, verify that the screen clearly offers restart, explains when and how to remove the installation media, and provides concise first-boot guidance. Confirm that completion does not silently download or install updates, drivers or additional applications. Test failed and interrupted installations so the UI does not report success prematurely.
+
 ## 7. Offline installation and ISO size validation
 
 The standard installation must complete without an internet connection. The release ISO must include every package required to complete the standard installation; optional downloads and update retrieval may require connectivity.
