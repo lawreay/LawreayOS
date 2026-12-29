@@ -5,6 +5,8 @@
 
 # Documentation Maintenance Policy
 
+> **Current direction (2026-12-29):** LawreayOS is a personal-use, learning-oriented system based on **Tiny Core Linux x86_64**. Keep the base, ISO, installed software, background services and RAM use as small as practical. Add only hardware support, networking, desktop utilities and applications the owner actually needs. Use one matching Tiny Core 64-bit extension ecosystem; never mix packages from Debian, Ubuntu, Fedora or Arch. Native Linux applications come first. Windows applications through Wine and Android applications through a suitable runtime are separate experiments, not guaranteed features. macOS application compatibility is out of scope. Former Ubuntu/Xubuntu, APT, Ubuntu installer and Ubuntu LTS plans are historical, not active build instructions. Nothing is validated until tests are recorded. See [Tiny Core evaluation](https://github.com/lawreay/LawreayOS/blob/main/docs/TINY-CORE-EVALUATION.md).
+
 **Owner:** LawreayOS project maintainers  
 **Applies to:** All project contributors, maintainers and AI agents  
 **Review point:** Every material product, architecture, implementation or release change
@@ -15,14 +17,14 @@ This policy keeps project documentation useful throughout the life of LawreayOS.
 
 Every first-party project document must begin with the standard ownership notice identifying Lawrence Phuka Chikapa, the GitHub profile, portfolio and repository, independent ownership, absence of institutional affiliation, and a link to COPYRIGHT.md. Keep the notice consistent; maintain the full policy only in COPYRIGHT.md.
 
-Use each document for one primary purpose:
+Use each document for one primary purpose. The canonical active implementation plan is docs/TINY-CORE-EVALUATION.md; former Ubuntu-specific plans are historical and must not be followed for active implementation:
 
-- README.md: public project overview, current status, high-level requirements and links.
+- README.md: personal-use project overview, current Tiny Core direction, high-level goals and links.
 - COPYRIGHT.md: project ownership, permissions, public-repository limitations, contribution-rights boundaries and third-party licence qualifications.
 - AGENTS.md: repository-wide working rules for automated agents and contributors.
-- docs/DECISIONS.md: index of confirmed decisions and unresolved questions.
-- docs/ARCHITECTURE.md: current architecture, boundaries, dependencies and constraints.
-- docs/ROADMAP.md: approved work sequence, milestones and exit criteria.
+- docs/DECISIONS.md: current Tiny Core decisions and historical decisions from the former Ubuntu plan.
+- docs/ARCHITECTURE.md: Tiny Core architecture, extension ecosystem, system boundaries and resource constraints.
+- docs/ROADMAP.md: TC-0 through TC-4 personal prototype sequence and exit criteria.
 - docs/SECURITY.md: security requirements, threat considerations and review obligations.
 - docs/RELEASE.md: release, support and upgrade policy.
 - docs/TESTING.md: validation strategy and test evidence expectations.

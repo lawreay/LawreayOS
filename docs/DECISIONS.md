@@ -5,9 +5,11 @@
 
 # LawreayOS Decision Register
 
+> **Current direction (2026-12-29):** LawreayOS is a personal-use, learning-oriented system based on **Tiny Core Linux x86_64**. Keep the base, ISO, installed software, background services and RAM use as small as practical. Add only hardware support, networking, desktop utilities and applications the owner actually needs. Use one matching Tiny Core 64-bit extension ecosystem; never mix packages from Debian, Ubuntu, Fedora or Arch. Native Linux applications come first. Windows applications through Wine and Android applications through a suitable runtime are separate experiments, not guaranteed features. macOS application compatibility is out of scope. Former Ubuntu/Xubuntu, APT, Ubuntu installer and Ubuntu LTS plans are historical, not active build instructions. Nothing is validated until tests are recorded. See [Tiny Core evaluation](https://github.com/lawreay/LawreayOS/blob/main/docs/TINY-CORE-EVALUATION.md).
+
 This document records decisions explicitly confirmed by the project owner. It is not a list of implemented features.
 
-**Project status:** Planning and requirements definition  
+**Project status:** Tiny Core x86_64 personal-use prototype; validation pending  
 **Last decision recorded:** 2026-12-29  
 **Canonical overview:** [README.md](../README.md)
 
@@ -18,7 +20,11 @@ This document records decisions explicitly confirmed by the project owner. It is
 - **Unresolved:** requires a decision or validation.
 - **Validated:** implementation or behaviour verified with recorded evidence.
 
-## Confirmed decisions
+## Historical decisions from the former Ubuntu-based plan
+
+> The entries below preserve decisions made before the project changed direction. They are retained for traceability only and do not govern the active Tiny Core build. Ubuntu base, APT, Ubuntu installer, Ubuntu LTS lifecycle and APT repository decisions are superseded for active work. Reassess hardware, desktop and security requirements against Tiny Core before implementation.
+
+## Former confirmed decisions (historical; not active requirements)
 
 | ID | Area | Decision | Status |
 |---|---|---|---|
@@ -155,6 +161,19 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-113 | Touchscreen support | Provide standard touchscreen input where supported by XFCE, Linux input drivers and individual applications. Defer touch-specific gestures, enlarged controls, an on-screen keyboard, tablet mode and automatic interface switching from the first release. | Confirmed; representative touchscreen compatibility requires validation |
 | D-114 | Android runtime scope | Defer Android runtime implementation from LawreayOS 1.0. Do not include APK execution, Android app management or Android launcher integration in the first release. Preserve Android compatibility as a future feature for separate feasibility evaluation covering kernel, graphics, security, hardware, memory and ongoing maintenance. Android integration must not delay the first working ISO. | Confirmed; 1.0 exclusion |
 | D-115 | First image build prototype | Approve Option A only as a bounded prototype: use the official Xubuntu Minimal 26.04.1 AMD64 image and a reviewed, pinned livefs-editor revision. The first gate is a no-op/round-trip integrity test; only if it passes may a minimal harmless customization be attempted. If desktop ISO compatibility or integrity fails, stop and evaluate Option B (Canonical livecd-rootfs). This does not approve a permanent production build toolchain, full LawreayOS image customization or stable release build. | Confirmed; prototype authorization only; validation pending |
+
+## Current confirmed direction (2026-12-29)
+
+| ID | Area | Decision | Status |
+|---|---|---|---|
+| D-116 | Foundation | Use Tiny Core Linux as the active LawreayOS foundation direction, targeting a fully 64-bit x86_64 userspace and matching Tiny Core extensions. Verify exact release and image variant before use. | Confirmed direction; validation pending |
+| D-117 | Purpose | Prioritize a personal-use system for the owner's hardware and learning. Public general-purpose distribution support is not a current goal. | Confirmed |
+| D-118 | Resource policy | Minimize ISO size, installed storage, idle RAM, background services and package count. Add only software required by the owner's workflows and measure its cost. | Confirmed |
+| D-119 | Package ecosystem | Use Tiny Core's native x86_64 extension ecosystem and matching kernel modules. Do not mix foreign distribution packages. | Confirmed |
+| D-120 | Compatibility | Native Linux applications first. Windows via Wine and Android via a suitable runtime are separate feasibility experiments. macOS application compatibility is out of scope. No universal compatibility guarantee. | Confirmed direction; validation pending |
+| D-121 | Networking | Ethernet and Wi-Fi on the owner's reference hardware are core usability requirements. Select matching drivers, firmware and tools after hardware inspection. | Confirmed requirement; implementation pending |
+| D-122 | Desktop | Start with the desktop supplied by the selected Tiny Core image. Do not install XFCE or another heavier desktop unless measured usability justifies its resource cost. | Confirmed direction; validation pending |
+| D-123 | Sequence | Complete baseline boot, branded remaster, persistence and networking before Wine or Android experiments. | Confirmed |
 
 ## Proposed or unresolved items
 

@@ -5,6 +5,8 @@
 
 # LawreayOS Copyright and Ownership Policy
 
+> **Current direction (2026-12-29):** LawreayOS is a personal-use, learning-oriented system based on **Tiny Core Linux x86_64**. Keep the base, ISO, installed software, background services and RAM use as small as practical. Add only hardware support, networking, desktop utilities and applications the owner actually needs. Use one matching Tiny Core 64-bit extension ecosystem; never mix packages from Debian, Ubuntu, Fedora or Arch. Native Linux applications come first. Windows applications through Wine and Android applications through a suitable runtime are separate experiments, not guaranteed features. macOS application compatibility is out of scope. Former Ubuntu/Xubuntu, APT, Ubuntu installer and Ubuntu LTS plans are historical, not active build instructions. Nothing is validated until tests are recorded. See [Tiny Core evaluation](https://github.com/lawreay/LawreayOS/blob/main/docs/TINY-CORE-EVALUATION.md).
+
 **Copyright © 2026 Lawrence Phuka Chikapa. All rights reserved in original LawreayOS materials, subject to the qualifications below.**
 
 ## 1. Ownership
@@ -33,11 +35,11 @@ A GitHub fork or clone does not, by itself, grant a separate permission from the
 
 ## 4. Third-party components and upstream licences
 
-LawreayOS is intended to build on Ubuntu and other upstream software. Linux, Ubuntu, XFCE, Wine, application packages, libraries, fonts, icons, artwork and other third-party materials remain owned by their respective copyright holders.
+LawreayOS is intended to build on Tiny Core Linux and selected upstream software. Tiny Core, its kernel, BusyBox, desktop components and each extension remain governed by their respective licences. Verify the exact notices and redistribution obligations for every included component. Linux, Ubuntu, XFCE, Wine, application packages, libraries, fonts, icons, artwork and other third-party materials remain owned by their respective copyright holders.
 
 Those components are governed by their own licences and notices. This policy does not override, replace or restrict those licences. Any distribution of third-party components must comply with their applicable licence obligations, including source availability, attribution, notice preservation and redistribution permissions where required.
 
-The project must maintain a third-party notices and licence inventory before publishing distributable release images.
+The project must maintain a third-party notices and licence inventory before sharing or distributing any remastered image. Do not assume an extension is redistributable merely because it is available in an extension repository.
 
 ## 5. Contributions
 
