@@ -180,3 +180,11 @@ Test the full-disk encryption offer in the installer. Confirm encryption is reco
 Before publishing a stable ISO, select a maintained backup application and document its supported destinations, scheduling, encryption and restore capabilities. Verify manual and scheduled backups to supported external drives and network locations. Confirm that backup jobs report failures clearly, do not silently overwrite unrelated destinations and do not delete source files. Test the graphical restore workflow, including backup-date selection, file previews and selective restoration where supported. Perform actual restore tests after normal completion, interrupted jobs, unavailable destinations and corrupted or incomplete backup data. Measure idle and active resource use on the 4 GB minimum target and verify offline usability for local backup and restore operations.
 
 Validate system recovery separately: recovery mode, established repair tools, troubleshooting guidance, local logs and terminal access. Confirm that the first release does not claim automatic snapshots, restore points or system rollback. Do not treat successful personal-file backup testing as evidence that operating-system recovery works, or vice versa.
+
+## Hardware compatibility, peripherals and power validation
+
+Before publishing a stable ISO, test the supported hardware matrix on real systems. Confirm that unsupported or partially supported devices are identified accurately, that diagnostic information and troubleshooting guidance are useful, and that driver installation or replacement never occurs without user authorization.
+
+Validate printer and scanner discovery and configuration using CUPS and SANE-compatible tooling across representative USB and network devices. Record unsupported models and missing firmware or drivers; do not claim universal peripheral compatibility.
+
+On supported laptops, test automatic AC-to-battery and battery-to-AC profile transitions, screen dimming, configurable idle behaviour and manual profile override. Confirm that power-management behaviour uses established system services, does not interfere with suspend/resume or thermal safety, and does not introduce unnecessary background load. Record hardware-specific limitations.
