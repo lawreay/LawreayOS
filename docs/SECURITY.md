@@ -126,7 +126,7 @@ Use standard Linux user and group permissions. Privileged operations must go thr
 
 This is a confirmed product requirement, not proof that a built image has been audited. Network activity and diagnostic behaviour must be tested before claiming that a release enforces the policy.
 
-## 8. Security review checklist
+## 9. Security review checklist
 
 Before a stable release, review:
 - Privilege boundaries and authorization prompts.
