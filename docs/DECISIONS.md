@@ -130,6 +130,10 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-094 | Screenshot utility | Support full-screen, active-window and selected-area screenshots. Defer screen recording, annotation, editing and sharing workflows from the first release. | Confirmed; capture modes, shortcuts and output handling require validation |
 | D-095 | System cleanup | Provide user-controlled cleanup for temporary files, trash and APT package cache, plus old-kernel cleanup and disk-usage analysis. Do not add aggressive automatic deletion or deep optimization. | Confirmed; safe deletion rules, privilege boundaries and recovery safeguards require validation |
 
+| D-096 | Default firewall policy | Enable the host firewall by default using Ubuntu's UFW infrastructure. Block unsolicited incoming connections and allow normal outgoing connections; do not build a custom firewall engine. | Confirmed; firewall defaults, service exposure and usability require validation |
+| D-097 | Application permissions | Use standard Linux user and group permissions, with clear administrator authorization for privileged operations. Do not create a custom permission system; use sandboxing selectively where supported. | Confirmed; authorization flows and any selected sandbox integrations require validation |
+| D-098 | Telemetry and diagnostics | Do not automatically collect or transmit usage analytics, hardware inventories, crash reports or diagnostic data. Keep essential logs local; any external diagnostic sharing requires explicit user action and consent. | Confirmed; base-image services and network activity require audit and validation |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:

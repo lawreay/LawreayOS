@@ -235,3 +235,12 @@ Provide a detailed monitoring interface for CPU, RAM, storage, battery, running 
 The screenshot utility must support full-screen, active-window and selected-area capture. Screen recording, annotation, editing and sharing workflows are outside the first-release scope.
 
 System cleanup must remain explicit and user-controlled. Support temporary-file cleanup, trash management, APT package-cache cleanup, safe old-kernel cleanup and disk-usage analysis. Before deletion, show the categories and expected impact; require authorization where needed. Never remove the running kernel or the required fallback kernel, and use supported package-management mechanisms for kernel and cache cleanup. Do not add aggressive automatic cleanup, speculative registry-style cleaners, or generic deep-optimization actions.
+
+
+## 12. Security and privacy defaults
+
+Enable the host firewall by default using Ubuntu's established UFW infrastructure. The default policy blocks unsolicited incoming connections and allows normal outgoing connections. Expose understandable controls without implementing a separate firewall engine; audit listening services and firewall behaviour on the built image.
+
+Use standard Linux users, groups and established authorization mechanisms for privileged operations. Present clear prompts that identify the requested system change. Do not create a parallel permission model or describe standard Linux permissions as application sandboxing. Where a supported application format provides a maintained sandbox, evaluate it selectively without breaking ordinary package, developer or Wine workflows.
+
+Do not automatically collect or transmit telemetry, usage analytics, hardware inventories, crash reports or diagnostic logs. Keep essential troubleshooting logs locally. If diagnostic sharing is added later, require an explicit user-initiated export and consent. Audit the Ubuntu base, included packages and custom components for background reporting and undisclosed network communication before claiming the policy is enforced.
