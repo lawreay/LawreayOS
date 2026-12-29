@@ -244,3 +244,14 @@ Enable the host firewall by default using Ubuntu's established UFW infrastructur
 Use standard Linux users, groups and established authorization mechanisms for privileged operations. Present clear prompts that identify the requested system change. Do not create a parallel permission model or describe standard Linux permissions as application sandboxing. Where a supported application format provides a maintained sandbox, evaluate it selectively without breaking ordinary package, developer or Wine workflows.
 
 Do not automatically collect or transmit telemetry, usage analytics, hardware inventories, crash reports or diagnostic logs. Keep essential troubleshooting logs locally. If diagnostic sharing is added later, require an explicit user-initiated export and consent. Audit the Ubuntu base, included packages and custom components for background reporting and undisclosed network communication before claiming the policy is enforced.
+
+
+## 13. Account protection, session locking and disk encryption
+
+The first account created during installation receives administrator privileges by default. The installer may also create additional standard or administrator accounts. Users must be able to create and manage accounts after installation through established Linux account-management and authorization services. A separate administrator account is not mandatory for a single-user installation.
+
+Installed user sessions must support configurable automatic screen locking after inactivity, with a five-minute default and a manual lock shortcut. Unlocking an installed session requires authentication. The temporary Live session has a separate policy and must not inherit the installed-session authentication assumptions.
+
+Offer full-disk encryption during installation and recommend it, while allowing the user to decline. Explain what is encrypted, the role of the passphrase and recovery key, and the consequence of losing both: encrypted data may become unrecoverable. Do not store recovery secrets in ordinary logs or transmit them to project services. Use supported Ubuntu/Linux encryption tooling rather than a custom encryption implementation. Validate the selected encryption workflow with the supported boot modes, EXT4 and Btrfs options, dual-boot scenarios and recovery process before claiming support.
+
+Encryption is a user choice, not a substitute for backups. The installer must not imply that LawreayOS can recover data when the required credentials and recovery material are unavailable.
