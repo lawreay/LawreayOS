@@ -173,23 +173,26 @@ Android support must be conditional on hardware and system compatibility. It sho
 
 The initial installation will include:
 
-1. Firefox web browser, preinstalled by default; users may choose another supported browser or skip browser installation during setup.
+1. Firefox web browser, preinstalled as the default browser.
 2. File manager.
-3. VLC Media Player.
-4. PDF reader.
-5. Archive manager.
-6. Terminal.
-7. Screenshot utility.
-8. Image viewer.
-9. Text editor.
+3. VLC Media Player as the default video and general media player.
+4. A music player.
+5. PDF reader.
+6. Archive manager.
+7. Terminal.
+8. Screenshot utility.
+9. Image viewer.
+10. Audio recorder.
+11. Webcam utility.
+12. Text editor.
 
-An office suite will not be installed by default.
+An office suite will not be installed by default. Professional video editing, audio production, image-editing suites and streaming tools are not part of the default installation.
 
-### Browser Selection
+### Browser Policy
 
-Firefox is the default preinstalled browser. During installation, users may keep Firefox, choose another supported browser, or skip browser installation.
+Firefox is preinstalled and ready to use. The installer does not ask users to select or skip a browser. Users may install alternative browsers later through the APT-based application manager. The standard installation must remain completable offline, and Firefox must work with local content without a network connection.
 
-The installation process must support offline completion. Browser alternatives offered by the installer must be available from the installation media or clearly identified as requiring a later download.
+The media player, music player, screenshot tool, audio recorder and webcam utility must be available from the offline installation media. Select lightweight, maintained applications that integrate with XFCE; do not build custom multimedia applications for the first release.
 
 ## 7. Developer Pack
 
@@ -381,9 +384,9 @@ The following decisions have been confirmed during project planning. This sectio
 - The application launcher opens centered on screen. Search covers installed applications, system settings and relevant system actions. Its empty-search view prioritizes favourites and recently used applications, with access to all installed applications. File-content indexing and universal search are excluded from the initial release. No application store is planned.
 - The application manager will be a custom LawreayOS interface backed by APT. It will not implement a separate package-management engine.
 - APT is the selected Linux package-management format for initial application installation. Flatpak is not included in the initial scope.
-- Firefox is the default preinstalled browser; users may choose another supported browser or skip browser installation during setup.
-- VLC is the default preinstalled media player.
-- Other default applications: file manager, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor. No office suite by default.
+- Firefox is preinstalled as the default browser; alternative browsers can be installed later through the APT-based application manager.
+- VLC is the default preinstalled media player; include a separate music player, audio recorder and webcam utility.
+- Other default applications include the file manager, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor. No office suite or professional multimedia suite by default.
 - The Developer Pack is optional, not part of the default installation.
 - Planned application formats include .exe/.msi through Wine, .deb through APT, .AppImage through its runtime, .jar through OpenJDK, .zip through the archive manager, .apk through an Android runtime, and .sh with explicit confirmation. File extensions alone do not establish trust.
 - Wine is not a security sandbox and Windows applications run with the logged-in user's permissions.

@@ -204,9 +204,13 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 - Diagnostics and telemetry policy.
 - Supported hardware and firmware matrix.
 
-### Default browser and media player
+### Default applications and multimedia
 
-Firefox is the default preinstalled browser. The installation experience may retain Firefox, select another supported browser, or skip browser installation. The standard offline installation must remain completable without network access; any browser alternative presented as immediately installable must be available from the installation media. VLC Media Player is the default preinstalled media player. Validate codec availability, licensing/distribution constraints, playback of common formats, and resource use on the minimum hardware target.
+Firefox is preinstalled as the default browser. The installer does not offer browser selection or omission; users may install alternative browsers later through the APT-based application manager.
+
+The default installation includes VLC Media Player, a separate music player, an image viewer, screenshot tool, audio recorder and webcam utility, alongside the file manager, PDF reader, archive manager, terminal and text editor. No office suite is installed by default. Professional video editing, audio production, image-editing suites and streaming tools remain outside the first-release default installation.
+
+Prefer maintained, lightweight applications that integrate with XFCE rather than custom multimedia implementations. The standard installation must complete offline, so the selected default applications and their required dependencies must be available on the installation media. Validate common local media formats, codec licensing and redistribution constraints, microphone and webcam access, device permissions, and resource use on the 4 GB minimum hardware target.
 
 ## 9. Architecture decision rule
 
