@@ -48,11 +48,11 @@ The exact Xubuntu point release and package versions must be recorded from the a
 
 | Task | Deliverable | Status |
 |---|---|---|
-| P1.1 | Confirm product boundary and visual specification | In progress |
-| P1.2 | Align README, decisions, roadmap and agent instructions | In progress |
-| P1.3 | Define configuration and backup boundaries | Planned |
+| P1.1 | Confirm product boundary and visual specification | Complete |
+| P1.2 | Align README, decisions, roadmap and agent instructions | Complete |
+| P1.3 | Define configuration and backup boundaries | Complete (design documented) |
 | P1.4 | Record reference VM OS and XFCE package versions | Blocked on VM access |
-| P1.5 | Create minimal repository scaffold | Planned |
+| P1.5 | Create minimal repository scaffold | Complete (structure and contracts only) |
 | P1.6 | Add static checks for configuration and scripts | Planned |
 | P1.7 | Review security, idempotency and restore behaviour | Planned |
 
