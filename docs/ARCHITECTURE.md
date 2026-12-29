@@ -226,3 +226,12 @@ Choose the option that minimizes long-term maintenance while meeting a confirmed
 - Support user-imported wallpapers alongside the built-in wallpaper collection.
 - Do not include imported third-party theme packs, icon packs, cursor themes or sound themes in the first release.
 - Validate readable contrast, theme consistency, persistence of preferences, accessibility and performance on the 4 GB minimum target. A custom HEX colour must not silently produce unreadable text or controls; provide contrast-aware defaults or warnings where necessary.
+
+
+## 11. System monitoring and maintenance utilities
+
+Provide a detailed monitoring interface for CPU, RAM, storage, battery, running processes, network usage and resource graphs. Temperature monitoring is conditional on supported hardware and reliable sensor access; clearly report unavailable sensors rather than showing fabricated or misleading values. Process-management actions and other privileged operations must use established system authorization mechanisms. Keep polling intervals and graph history bounded so monitoring does not become a persistent resource burden on the 4 GB minimum target.
+
+The screenshot utility must support full-screen, active-window and selected-area capture. Screen recording, annotation, editing and sharing workflows are outside the first-release scope.
+
+System cleanup must remain explicit and user-controlled. Support temporary-file cleanup, trash management, APT package-cache cleanup, safe old-kernel cleanup and disk-usage analysis. Before deletion, show the categories and expected impact; require authorization where needed. Never remove the running kernel or the required fallback kernel, and use supported package-management mechanisms for kernel and cache cleanup. Do not add aggressive automatic cleanup, speculative registry-style cleaners, or generic deep-optimization actions.
