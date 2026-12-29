@@ -112,6 +112,9 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-079 | Application launcher presentation | Open the application launcher centered on screen, with search as its primary interaction. | Confirmed; layout and keyboard/focus behaviour require validation |
 | D-080 | Launcher search scope | Search installed applications, system settings and relevant system actions. Do not include file-content indexing or universal search in the initial release. | Confirmed; search providers, permissions and resource use require validation |
 | D-081 | Launcher empty state | When the search field is empty, prioritize favourite and recently used applications, while keeping the complete installed-application list accessible. | Confirmed; favourites, usage history, privacy and reset behaviour require validation |
+| D-082 | Launcher keyboard shortcut | Pressing the Super key once opens the centered application launcher. Use existing XFCE shortcut/session infrastructure and avoid conflicts rather than introducing a custom keyboard service. | Confirmed; shortcut registration, event handling and conflicts require validation |
+| D-083 | Launcher dismissal | Close the launcher when the user presses `Esc`, clicks outside it, or launches an application. | Confirmed; dismissal, focus restoration and launch behaviour require validation |
+| D-084 | Launcher visual layout | Use a minimal search panel with the search field at the top and favourite and recently used applications below. Do not add application categories or a dense application grid to the initial launcher. | Confirmed; layout, accessibility and 4 GB target performance require validation |
 
 ## Proposed or unresolved items
 
@@ -125,7 +128,7 @@ The following are not approved decisions:
 - Exact XFCE components and default application selections.
 - Whether Waydroid can be supported reliably within the 4 GB minimum; Android support may need to be deferred or hardware-gated.
 - Windows application compatibility scope and validation matrix.
-- Detailed launcher and settings implementation choices; remaining dock integration details.
+- Detailed launcher implementation and XFCE shortcut integration; settings implementation choices and remaining dock integration details.
 - Supported hardware list and test matrix.
 - Release engineering, quality gates and upgrade validation details.
 

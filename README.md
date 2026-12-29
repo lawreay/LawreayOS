@@ -108,14 +108,9 @@ Planned features:
 
 ### Application Launcher
 
-A unified application launcher will provide:
+The initial launcher will be a centered, minimal search panel. Pressing the Super key once opens it. The search field is the primary interaction; when empty, the launcher prioritizes favourite and recently used applications, with access to all installed applications.
 
-- Searchable application library.
-- Application categories.
-- Application icons.
-- Favourite applications.
-- Recently used applications.
-- Recognition of supported Linux, Windows, Java, and Android applications.
+Search covers installed applications, system settings and relevant system actions. The launcher closes when the user presses `Esc`, clicks outside it, or launches an application. File-content indexing and universal search are excluded from the initial release.
 
 The initial release will not include an application store.
 

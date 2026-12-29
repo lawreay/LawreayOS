@@ -120,11 +120,13 @@ BitLocker, device encryption, firmware quirks and unusual partition layouts requ
 
 ### Application launcher
 
-The launcher should be a centered, searchable interface integrated with the XFCE desktop. Search is limited in the first release to installed applications, system settings and relevant system actions. Do not add file-content indexing or a universal-search daemon to the initial system.
+The initial launcher is a centered, minimal search panel integrated with XFCE. The search field sits above favourite and recently used applications. Keep all installed applications accessible without adding categories or a dense application grid. Search is limited to installed applications, system settings and relevant system actions; file-content indexing and a universal-search daemon are out of scope.
 
-When the search field is empty, show favourites and recently used applications prominently, while providing access to the full installed-application list. Prefer existing desktop application metadata and lightweight usage tracking over a new indexing service. Any usage history must have a clear reset path and must not collect or transmit telemetry.
+Pressing the Super key once opens the launcher. Use existing XFCE shortcut/session infrastructure and avoid introducing a custom keyboard service. Close the launcher on `Esc`, an outside click, or application launch. Restore keyboard focus predictably when it closes.
 
-Validate keyboard-first operation, focus handling, accessibility, multi-monitor placement, startup responsiveness and memory use on the 4 GB minimum target. The launcher must remain usable when search providers fail; application browsing should not depend on network access.
+When the search field is empty, prioritize favourites and recently used applications while retaining access to the complete installed-application list. Prefer existing desktop application metadata and lightweight usage tracking over a new indexing service. Usage history must have a clear reset path and must not collect or transmit telemetry.
+
+Validate shortcut conflicts, keyboard-first operation, dismissal, focus restoration, accessibility, multi-monitor placement, startup responsiveness and memory use on the 4 GB minimum target. The launcher must remain usable when search providers fail; application browsing should not depend on network access.
 
 ## 5. Updates and package trust
 
