@@ -62,13 +62,16 @@ Before distributing LawreayOS packages:
 - Keep the master repository-signing private key offline and out of GitHub, CI runners and routine publishing environments.
 - Use a separate, restricted signing key for routine repository publication; grant signing access only to the minimum trusted publishing process and operators required.
 - Never commit private keys or expose them in build logs, artifacts or repository history.
-- Define secure provisioning, rotation, revocation, backup and recovery procedures for both key tiers before production.
+- For routine CI signing, store the restricted key as a GitHub Actions Environment secret. Protect the environment with required reviewers and deployment branch restrictions; scope workflow permissions to the minimum required.
+- Keep an encrypted offline backup of the restricted key separately from the CI environment. Restrict access and document recovery and revocation steps.
+- Rotate the restricted key annually and replace it immediately if compromise is suspected. Define and test the key-transition process so clients can trust repository metadata throughout rotation.
+- Define secure provisioning, custody, rotation, revocation, backup and recovery procedures for both key tiers before production.
 - Keep build inputs and release artifacts traceable.
 - Verify downloaded images and publish checksums and release signatures as appropriate.
 - Test update failures and supported upgrade paths.
 - Do not bypass upstream package verification for convenience.
 
-The offline master-key model, restricted routine-publishing key and protected CI publishing direction are confirmed. CI may access only the restricted routine key through tightly scoped protected environments; signing credentials must not be available to untrusted pull requests or arbitrary workflows. Official releases require a separate manual approval gate. Exact key formats, storage media, custody roles, workflow permissions, rotation schedule, revocation process and recovery procedure remain unresolved and must be documented before production.
+The offline master-key model, restricted routine-publishing key and protected CI publishing direction are confirmed. The restricted key will be stored as a GitHub Actions Environment secret behind required reviewers and deployment branch restrictions. An encrypted offline backup will be kept separately from CI. Rotate the restricted key annually and replace it immediately if compromise is suspected. CI may access only this restricted key through tightly scoped protected environments; signing credentials must not be available to untrusted pull requests or arbitrary workflows. Official releases require a separate manual approval gate. Exact key format, custody assignments, workflow permissions, revocation runbook, recovery test and key-transition procedure remain to be completed before production.
 
 ## 6. Installer safety
 
