@@ -315,7 +315,13 @@ Planned behaviour:
 - Authentication required to unlock an installed user session.
 - The temporary Live session follows its separate automatic-login policy.
 
-## 13. Storage Requirements
+## 13. Personal Backup and System Recovery
+
+The first release will include an established backup application for manual and scheduled personal-file backups to external drives and supported network locations. Provide a graphical restore wizard with backup-date selection and file previews where the selected application supports those capabilities. Select and validate a maintained application rather than building a custom backup engine.
+
+System recovery remains separate from personal-file backup. The first release will provide recovery mode, established repair tools, troubleshooting guidance, local logs and terminal access. Automatic system snapshots, restore points and rollback are not included in the first release.
+
+## 14. Storage Requirements
 
 The agreed installation requirements are:
 
@@ -325,7 +331,7 @@ The agreed installation requirements are:
 
 Additional space may be required for Windows compatibility layers, Android applications, developer tools, updates, and user files.
 
-## 14. Development Principles
+## 15. Development Principles
 
 LawreayOS will follow these principles:
 
@@ -340,7 +346,7 @@ LawreayOS will follow these principles:
 9. Separate system components to simplify maintenance.
 10. Build in manageable phases.
 
-## 15. Development Roadmap\n\nThe maintained phase plan, milestone exit gates and scope guardrails are in [docs/ROADMAP.md](docs/ROADMAP.md). That document is the canonical roadmap; this README does not duplicate its phase list.\n\n## 16. Confirmed Architecture and Product Decisions
+## 16. Development Roadmap\n\nThe maintained phase plan, milestone exit gates and scope guardrails are in [docs/ROADMAP.md](docs/ROADMAP.md). That document is the canonical roadmap; this README does not duplicate its phase list.\n\n## 17. Confirmed Architecture and Product Decisions
 
 The following decisions have been confirmed during project planning. This section is the source of truth for agreed requirements. Items not listed here must not be treated as finalized.
 
