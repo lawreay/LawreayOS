@@ -137,6 +137,10 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-100 | Account creation | The first account created during installation is an administrator by default. Allow additional standard or administrator accounts during setup or later through account management. Do not require a separate administrator account for a single-user installation. This supersedes D-016's default role for additional accounts. | Confirmed; installer and account-management flows require validation |
 | D-101 | Full-disk encryption | Recommend full-disk encryption during installation but allow users to decline. Explain passphrase and recovery-key responsibilities; losing both may make encrypted data unrecoverable. Validate encryption and recovery across supported boot modes and filesystem configurations. | Confirmed; installer integration and recovery workflows require validation |
 
+| D-102 | Personal-file backup application | Include an established, maintained backup application for manual and scheduled personal-file backups to external drives and supported network locations. Do not build a custom backup engine. | Confirmed; application selection, backup/restore reliability and destination support require validation |
+| D-103 | First-release system recovery | Provide recovery mode, established repair tools, troubleshooting guidance, logs and terminal access. Defer automatic snapshots, restore points and system rollback from the first release. Keep personal-file backups separate from operating-system recovery. | Confirmed; recovery paths and documentation require validation |
+| D-104 | Personal-file restore experience | Provide a graphical restore wizard with backup-date selection and file previews, using the selected established backup application where its supported interfaces allow. Do not build a separate custom restore engine or promise unsupported capabilities. | Confirmed; date selection, previews, selective restore and recovery reliability require validation |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:
