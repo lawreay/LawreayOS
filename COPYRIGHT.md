@@ -1,6 +1,6 @@
 > **Project:** Lawreay Desktop — an independent personal project owned by **Lawrence Phuka Chikapa**.  
 > **Owner:** [Lawrence Phuka Chikapa](https://github.com/lawreay) · **GitHub:** [github.com/lawreay](https://github.com/lawreay) · **Portfolio:** [lawreay.github.io/portfolio](https://lawreay.github.io/portfolio/)  
-> **Repository:** [lawreay/Lawreay Desktop](https://github.com/lawreay/Lawreay Desktop) (repository name retained for history)  
+> **Repository:** [lawreay/Lawreay Desktop](https://github.com/lawreay/LawreayOS) (repository name retained for history)  
 > Lawreay Desktop is not affiliated with or endorsed by any school, university, employer, organisation, company, association, Ubuntu, Canonical, Xubuntu or XFCE. Original project materials remain subject to the project's ownership and permission policy; third-party components remain subject to their respective licences. See [COPYRIGHT.md](COPYRIGHT.md) for details.
 
 # Lawreay Desktop Copyright and Ownership Policy
