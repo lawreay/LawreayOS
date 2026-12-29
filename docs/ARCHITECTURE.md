@@ -212,3 +212,13 @@ Firefox is the default preinstalled browser. The installation experience may ret
 
 Choose the option that minimizes long-term maintenance while meeting a confirmed user requirement. Custom code must have a clear owner, tests, update path and failure strategy. If an established component solves the problem adequately, prefer integrating it over rebuilding it.
 
+
+
+## 10. Appearance and customization
+
+- Dark mode is the default appearance on first boot. Do not add a first-boot appearance questionnaire; the project is owner-led and the default should reflect the project's chosen design direction.
+- Provide multiple built-in themes and allow users to change appearance through Settings.
+- Support custom accent colours, including user-entered HEX values. Apply accents consistently across supported desktop components and controls.
+- Support user-imported wallpapers alongside the built-in wallpaper collection.
+- Do not include imported third-party theme packs, icon packs, cursor themes or sound themes in the first release.
+- Validate readable contrast, theme consistency, persistence of preferences, accessibility and performance on the 4 GB minimum target. A custom HEX colour must not silently produce unreadable text or controls; provide contrast-aware defaults or warnings where necessary.
