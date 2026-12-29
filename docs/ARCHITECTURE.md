@@ -62,6 +62,10 @@ XFCE is the confirmed desktop foundation. The project may configure panels, them
 
 Do not assume every XFCE component must be replaced. Prefer the smallest set of customizations that delivers the desired user experience without creating a permanent fork.
 
+### File manager
+
+Use Thunar as the file manager foundation because it is the native lightweight file manager in the selected XFCE desktop. Customize its appearance and user-facing workflow; do not fork it or implement a separate filesystem engine. Icon/Grid view is the default folder view, with other supported views available to the user. The navigation sidebar is visible by default and collapsible. Validate that requested features such as breadcrumbs, previews, search, sorting, archive handling and file associations are supported by Thunar itself or maintained extensions before adding dependencies or custom code. Do not promise a column-browsing mode unless a maintained implementation is identified and tested.
+
 ### Panel, dock and window interaction
 
 The confirmed desktop layout uses a top system panel for system controls, indicators and the clock, paired with a separate bottom application dock. Keep the dock fixed and lightweight, with minimal animation and running-application indicators as already specified. Window control buttons must be configurable for left- or right-side placement. Use the traditional `Alt + Tab` task switcher with window previews; a separate all-windows/workspaces overview is not part of the first-release requirement.

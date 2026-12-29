@@ -122,3 +122,8 @@ The signing-key policy is confirmed, but the GitHub Actions Environment, reviewe
 ## 10. Default browser and media player validation
 
 Before publishing a stable ISO, verify that Firefox is installed and usable by default without network access. Verify that the installer can retain Firefox, select another supported browser when its packages are available offline, or skip browser installation without preventing installation completion. Confirm that VLC Media Player is installed by default, launches correctly, plays the documented common media formats from local files, and complies with applicable codec and redistribution requirements. Measure the resulting package and ISO-size impact.
+
+
+## 11. File manager validation
+
+Before publishing a stable ISO, verify that Thunar is the configured default file manager and launches correctly from the desktop, launcher and common file-opening workflows. Confirm that folders open in Icon/Grid view, that users can switch to other supported views, and that the navigation sidebar is visible by default and can be collapsed and restored. Validate navigation, favourites/bookmarks, breadcrumbs, search, sorting, previews, archive extraction and file associations on the minimum hardware target. Treat column-style browsing as uncommitted unless a maintained Thunar extension or alternative implementation is selected and tested. Avoid a custom filesystem engine or an unmaintained Thunar fork.

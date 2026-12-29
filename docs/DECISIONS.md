@@ -105,6 +105,10 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-074 | Default browser | Firefox is preinstalled and ready to use by default. During installation, users may keep Firefox, choose another supported browser, or skip browser installation. | Confirmed; offline availability and installer choices require validation |
 | D-075 | Default media player | VLC Media Player is the preinstalled default media player, prioritizing broad media-format support and ease of use. | Confirmed; offline codec availability and resource use require validation |
 
+| D-076 | File manager foundation | Use Thunar, the lightweight XFCE file manager, as the base and customize its appearance and workflow rather than building a new filesystem engine. | Confirmed; customization scope and compatibility require validation |
+| D-077 | Default folder view | Use Icon/Grid view as the default folder view, while keeping other supported views available. | Confirmed; view switching and persistence require validation |
+| D-078 | File manager sidebar | Show the navigation sidebar by default and allow users to collapse or restore it. | Confirmed; behaviour and layout require usability validation |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:
@@ -117,7 +121,7 @@ The following are not approved decisions:
 - Exact XFCE components and default application selections.
 - Whether Waydroid can be supported reliably within the 4 GB minimum; Android support may need to be deferred or hardware-gated.
 - Windows application compatibility scope and validation matrix.
-- Final file manager, launcher, settings and dock implementation choices.
+- Detailed launcher and settings implementation choices; remaining dock integration details.
 - Supported hardware list and test matrix.
 - Release engineering, quality gates and upgrade validation details.
 
