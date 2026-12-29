@@ -100,6 +100,14 @@ The installer must eventually support:
 
 BitLocker, device encryption, firmware quirks and unusual partition layouts require explicit detection or clear limitations. Never promise safe dual-boot behaviour without testing.
 
+### Boot menu and Live session
+
+- Retain Ubuntu's existing boot infrastructure; do not create a custom bootloader.
+- Present a simple LawreayOS-branded menu with Start LawreayOS Live, Install LawreayOS, Safe graphics mode and Memory test entries.
+- Start the Live desktop automatically after 10 seconds if no entry is selected. A manual selection cancels the countdown.
+- The Live desktop uses automatic login because it is a temporary demonstration and installation environment. This setting must not weaken the installed system's password and account policy.
+- Validate menu entries, timeout behaviour, keyboard navigation, UEFI, Legacy BIOS and Secure Boot on supported test systems.
+
 ## 5. Updates and package trust
 
 APT is the confirmed package-management foundation. A custom application manager may present a user-friendly interface, but package trust and dependency handling remain the responsibility of established package infrastructure.

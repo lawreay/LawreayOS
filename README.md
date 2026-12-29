@@ -285,7 +285,15 @@ The live environment should allow users to test:
 
 A desktop shortcut labelled **Install LawreayOS** will launch the installer.
 
-The live session will normally be temporary. Changes may disappear after reboot unless persistence is implemented.
+The boot menu will use Ubuntu's existing boot infrastructure with a simple LawreayOS-branded menu containing:
+- Start LawreayOS Live.
+- Install LawreayOS.
+- Safe graphics mode.
+- Memory test.
+
+If the user makes no selection, the Live desktop will start automatically after a 10-second countdown. A manual selection cancels the countdown.
+
+The Live session will log in automatically without requesting credentials. This applies only to the temporary Live session; installation still requires creating a normal user account. The Live session will normally be temporary. Changes may disappear after reboot unless persistence is implemented.
 
 ## 12. User Accounts and Login
 
@@ -347,6 +355,8 @@ The following decisions have been confirmed during project planning. This sectio
 - Minimum RAM: 4 GB. Recommended RAM: 8 GB or more.
 - Minimum storage: 30 GB. Recommended: 64 GB or more. Preferred: 128 GB SSD or higher.
 - Boot support: UEFI and Legacy BIOS.
+- Boot menu: simple LawreayOS-branded menu using Ubuntu's existing boot infrastructure, with Live, Install, Safe graphics and Memory test entries; default to Live after 10 seconds unless the user selects another entry.
+- Live session: automatic login into the temporary Live desktop; this does not change installed-system account or login policy.
 - Secure Boot: supported using established, appropriately signed boot components rather than a custom signing infrastructure.
 - Filesystem choice during installation: EXT4 (recommended default) or Btrfs.
 - Partitioning: both automatic and manual modes.
