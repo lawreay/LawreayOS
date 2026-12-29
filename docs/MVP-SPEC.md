@@ -169,7 +169,7 @@ Capture the same measurements on a clean upstream XFCE reference where practical
 
 These are engineering choices, not reasons to restart the requirements questionnaire. Resolve them through short evaluations and recorded evidence:
 
-- Reproducible ISO build toolchain and clean build host requirements.
+- Reproducible ISO build toolchain and clean build host requirements; see [ADR-0001](adr/0001-first-image-build-approach.md) for the proposed Xubuntu Minimal / livefs-editor prototype.
 - Exact Ubuntu 26.04 package sources and installer integration method.
 - Exact XFCE panel, dock, launcher and theme components.
 - Exact default music player, PDF reader, archive utility, audio recorder and webcam utility.
@@ -184,6 +184,8 @@ These are engineering choices, not reasons to restart the requirements questionn
 This document is a proposed implementation boundary. It does not mark the architecture approved or features validated. Before implementation begins, review this specification against the confirmed decision register, resolve any requirement conflict, and record approval. Material scope changes require a decision-register update and an explicit roadmap impact assessment.
 
 ## 10. Related documents
+
+- [ADR-0001: First bootable image build approach (proposed)](adr/0001-first-image-build-approach.md)
 
 - [Confirmed decisions](DECISIONS.md)
 - [Architecture constraints](ARCHITECTURE.md)
