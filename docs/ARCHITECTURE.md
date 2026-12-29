@@ -102,7 +102,7 @@ The 4 GB RAM minimum creates a real resource constraint. Android integration mus
 
 ## 4. Installer and boot architecture
 
-The first release will use Ubuntu's existing installer. The project will configure and integrate the Ubuntu-supported installer rather than building a custom installer or introducing a separate installer engine.
+The first release will retain Ubuntu's existing installer engine while customizing LawreayOS branding, wording, visual presentation and the user-facing installation flow. Do not build a custom installer engine or maintain a fork of the underlying installer.
 
 The installer must eventually support:
 - UEFI and Legacy BIOS where supported by the chosen engine.
@@ -115,6 +115,8 @@ The installer must eventually support:
 - Offline completion of the core installation.
 
 **Installer engine selected:** Ubuntu's existing installer. The exact configuration and supported workflows must be validated on the customized Ubuntu 26.04 LTS image before release.
+
+The installer must present progress through a progress indicator, current task, explanatory messages and access to installation logs. After successful installation, show a completion screen with a restart action, installation-media removal instructions and concise first-boot guidance. Do not automatically download or install updates, drivers or additional applications during installation completion. The user can choose to perform those actions after reaching the installed desktop.
 
 BitLocker, device encryption, firmware quirks and unusual partition layouts require explicit detection or clear limitations. Never promise safe dual-boot behaviour without testing.
 
