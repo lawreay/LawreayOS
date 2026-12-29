@@ -164,3 +164,12 @@ Before publishing a stable ISO, verify that the host firewall is enabled by defa
 Test privileged operations across package installation, system settings and maintenance utilities. Confirm that authorization prompts identify the requested action, ordinary applications and Wine do not run as root, and standard Linux permissions are not misrepresented as application sandboxing. Test any selectively included sandbox integration for compatibility and failure handling.
 
 Audit the built image for automatic usage analytics, hardware inventory collection, crash reporting and diagnostic uploads. Inspect enabled services, scheduled tasks, package defaults and network activity. Confirm that essential logs remain local and that diagnostic export is user-initiated. Do not claim that no telemetry is technically enforced until this audit and the relevant network tests pass.
+
+
+## 17. Account security, session locking and disk-encryption validation
+
+Before publishing a stable ISO, verify that the first account created during installation is an administrator by default and that the installer can create additional standard or administrator accounts when requested. Confirm that account management supports adding and changing accounts after installation, uses established Linux account and authorization services, and does not require a separate administrator account for a single-user installation.
+
+Verify that installed sessions automatically lock after five minutes of inactivity by default, that users can configure the timeout, and that a manual lock shortcut works. Confirm that unlocking an installed session requires authentication. Test the temporary Live session separately and ensure its automatic-login policy does not weaken installed-session locking.
+
+Test the full-disk encryption offer in the installer. Confirm encryption is recommended but optional, that the passphrase and recovery-key responsibilities are explained before proceeding, and that the installer does not imply recovery is possible after both are lost. Validate encrypted installation, boot and recovery for supported UEFI and Legacy BIOS configurations, EXT4 and Btrfs choices, and supported dual-boot scenarios. Confirm recovery secrets are not exposed in logs or transmitted externally. Record any unsupported combinations clearly and do not advertise them as supported.
