@@ -180,3 +180,29 @@ When a decision changes:
 3. Update README.md and any affected design documents.
 4. Identify compatibility, migration and maintenance consequences.
 5. Do not silently rewrite a confirmed decision based on an unapproved suggestion.
+
+
+## Current product direction
+
+### D-116 — Product pivot to Lawreay Desktop
+
+- **Date:** 2026-12-29
+- **Status:** Confirmed
+- **Decision:** Transform LawreayOS from a planned independent Linux distribution into **Lawreay Desktop**, a desktop customization and configuration layer for an existing supported Xubuntu LTS installation.
+- **Consequences:** Ubuntu/Xubuntu owns the kernel, boot process, drivers, installer, package management, system updates, security infrastructure and underlying services. Lawreay Desktop owns its desktop identity, theme assets, XFCE configuration, safe installation/restoration tooling and documentation.
+- **Supersedes:** The independent-distribution release model and associated image-build, installer-customization, custom APT repository and standalone ISO work. D-115's bounded image prototype authorization is superseded and must not be executed.
+- **Non-goals:** No custom kernel, bootloader, installer, package manager, application store, update repository, standalone ISO or independent OS release pipeline.
+- **Validation:** Confirm the exact Xubuntu LTS reference environment and verify configuration installation, repeatability, restoration and performance before release.
+
+### D-117 — Hybrid desktop visual direction
+
+- **Date:** 2026-12-29
+- **Status:** Confirmed
+- **Decision:** Use a modern hybrid visual direction: Windows-inspired productivity structure with Apple-inspired typography, spacing and interaction refinement.
+- **Defaults:** Dark theme; optional light theme; restrained blue accent; XFCE top system panel; fixed bottom application dock; minimal wallpaper; subtle, short transitions.
+- **Implementation:** Use existing XFCE components. Configure XFCE Application Finder for keyboard-first search and use XFCE Settings Manager. Do not build custom launcher or settings engines in v1.0.
+- **Validation:** Check contrast, keyboard navigation, display scaling, actual theme rendering and resource impact on the reference environment.
+
+### Active versus historical decisions
+
+D-116 changes the product boundary. Older decisions that concern producing and maintaining an independent Linux distribution, ISO, installer, package repository or update infrastructure are retained for historical traceability but are not active Lawreay Desktop v1.0 requirements. Where they conflict with D-116, D-116 takes precedence. Decisions about the XFCE desktop experience remain applicable only where they fit the new v1.0 boundary.
