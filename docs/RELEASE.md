@@ -82,7 +82,20 @@ Before publishing a stable ISO, validate the boot experience on supported firmwa
 
 A successful virtual-machine boot is not sufficient evidence for firmware, graphics or hardware compatibility.
 
-## 7. Release artifacts
+## 7. Offline installation and ISO size validation
+
+The standard installation must complete without an internet connection. The release ISO must include every package required to complete the standard installation; optional downloads and update retrieval may require connectivity.
+
+The target ISO size is 4 GB maximum. Treat this as an engineering target rather than an absolute release gate if meeting it would remove essential offline installation functionality. Before release:
+- Build the ISO from a documented package manifest.
+- Measure the final compressed ISO size.
+- Verify standard installation with networking disabled from boot through first successful login.
+- Verify that optional compatibility packages included on the media can be installed without network access.
+- Record any justified deviation from the 4 GB target and the reason for it.
+
+Selected Windows and Android compatibility packages are intended to be available on the ISO for offline installation, but their runtimes remain optional and must not start by default. Validate Wine installation and basic lifecycle behaviour offline. Do not advertise Android runtime compatibility until a specific runtime has passed kernel, graphics, memory and supported-hardware testing; Waydroid remains a candidate, not a confirmed implementation.
+
+## 8. Release artifacts
 
 The release process should eventually publish:
 - ISO image.
