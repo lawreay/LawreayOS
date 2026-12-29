@@ -377,8 +377,10 @@ The following decisions have been confirmed during project planning. This sectio
 - Installation choices: install alongside Windows (dual boot) or replace the existing operating system.
 - Destructive disk operations require clear explanations and explicit confirmation.
 - Swap configuration: automatic, based on system needs; avoid blindly allocating a large fixed swap partition.
-- Power management: automatic adaptive behaviour for AC power and battery, with user controls.
+- Power management: adaptive AC/battery profiles, screen dimming and configurable idle behaviour, with manual override through established Linux power-management services.
 - Graphics, Wi-Fi and Bluetooth: automatic hardware detection and configuration using supported Linux drivers and services. Hardware requiring unavailable firmware must be reported clearly.
+- Unsupported hardware: provide clear diagnostics and troubleshooting guidance; do not automatically install or replace drivers.
+- Printers and scanners: automatic discovery and configuration where supported, using CUPS and SANE-compatible tooling. Unsupported devices must be reported clearly.
 - Multimedia: broad support for audio, microphones, Bluetooth audio and common media formats, subject to licensing and distribution requirements.
 - Recovery: basic recovery mode, Live USB repair guidance, logs and common troubleshooting. Update recovery uses APT's supported repair mechanisms through a graphical assistant with an advanced terminal option. Interrupted package operations are detected on the next boot and require user-directed recovery. Automatic repair and snapshot/rollback are not committed for the first release.
 
