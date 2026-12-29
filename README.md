@@ -90,7 +90,9 @@ The settings application should use existing Linux system services rather than r
 
 ### File Manager
 
-LawreayOS will provide a macOS-inspired file manager based on an existing lightweight Linux file manager.
+LawreayOS will use **Thunar**, the lightweight XFCE file manager, as its file manager foundation. The project will customize its appearance and workflow rather than build or maintain a separate filesystem engine.
+
+The default folder view will be Icon/Grid. Users can switch views, and the navigation sidebar will be visible by default but collapsible.
 
 Planned features:
 
@@ -376,7 +378,8 @@ The following decisions have been confirmed during project planning. This sectio
 - The desktop will have an independent LawreayOS visual identity and a lightweight, macOS-inspired appearance with practical productivity conventions.
 - Dark and light themes, accent customization, a simple fixed dock and restrained animations are planned.
 - A custom LawreayOS Settings application will provide a unified interface while relying on existing Linux services for system operations.
-- The file manager will be based on an existing lightweight Linux file manager, not a new file-management engine.
+- The file manager will use Thunar as its foundation, with LawreayOS appearance and workflow customizations rather than a new filesystem engine.
+- Folders will open in Icon/Grid view by default; users can switch views. The navigation sidebar will be visible by default and collapsible.
 - The application launcher will provide searchable applications, categories, favourites and recent applications. No application store is planned for the initial release.
 - The application manager will be a custom LawreayOS interface backed by APT. It will not implement a separate package-management engine.
 - APT is the selected Linux package-management format for initial application installation. Flatpak is not included in the initial scope.
