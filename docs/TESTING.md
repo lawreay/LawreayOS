@@ -5,124 +5,42 @@
 
 # LawreayOS Testing Strategy
 
-**Status:** Test strategy for planning and future implementation.
+**Current target:** Tiny Core Linux x86_64 personal-use prototype.
 
-A successful build is not proof that an operating system is installable, secure or compatible with target hardware. Test the complete user journey and record the exact environment.
+A bootable VM is only an early signal. It does not prove physical hardware compatibility, secure operation or reliable persistence.
 
-## 1. Test levels
+## TC-0 baseline tests
+- Record exact image version, architecture, userspace, kernel and extension repository.
+- Verify source checksum/signature where available.
+- Boot unmodified image in VM.
+- Test display, keyboard, pointer, shutdown/reboot and basic network.
+- Record guest RAM, base ISO size and boot time.
 
-### Build and static validation
-- Reproducible build inputs and documented build steps.
-- Package manifest and dependency validation.
-- Static analysis and linting for custom code.
-- License and attribution checks.
-- Secret scanning.
+## TC-1 remaster tests
+- Record source ISO checksum and remaster tool/version.
+- Record all changed files, extensions and startup settings.
+- Verify output image integrity and boot structure.
+- Boot remastered image and compare against unmodified baseline.
+- Confirm no unexpected services or personal data were introduced.
 
-### Automated tests
-- Unit tests for custom applications and utilities.
-- Integration tests for APT operations and authorization boundaries.
-- Configuration validation.
-- Installer workflow tests where supported by the selected engine.
-- Upgrade and migration tests in disposable environments.
+## TC-2 hardware and desktop tests
 
-### Virtual-machine tests
-Use VMs for repeatable early checks:
-- UEFI and Legacy BIOS boot.
-- Secure Boot where the VM environment supports meaningful validation.
-- Installer paths and filesystem options.
-- User creation and permissions.
-- Updates and recovery scenarios.
+On the owner's reference hardware, record CPU and architecture, RAM and storage, GPU and driver, Ethernet/Wi-Fi chipset and firmware, display, keyboard, pointer, touchpad, audio, USB storage and suspend/resume where relevant. Test persistence across reboot and backup restoration.
 
-VM tests do not replace physical hardware testing.
+## Resource tests
 
-### Physical hardware tests
-Test representative target devices and record:
-- CPU and architecture.
-- RAM and storage type.
-- GPU and driver.
-- Wi-Fi/Bluetooth chipset and firmware.
-- Firmware mode and Secure Boot state.
-- Display resolution and scaling.
-- Test result and known limitations.
+Measure idle RAM after a defined warm-up, RAM with normal owner workloads, boot-to-usable-desktop time, ISO size, extension download and installed sizes, persistent storage, CPU use and background services. Compare each addition against baseline and remove components that do not justify their cost.
 
-## 2. Minimum hardware validation
+## Compatibility tests
+- Native Linux extensions: install, launch, update and remove.
+- Wine: one selected Windows application, with user-owned prefix and no root execution.
+- Android: feasibility first; verify kernel, Binder, namespaces, graphics, container and memory prerequisites before attempting a runtime.
+- macOS compatibility is not tested because it is out of scope.
 
-The agreed minimum is 4 GB RAM and 30 GB storage. The recommended target is 8 GB RAM or more and 64 GB storage or more.
+## Security and recovery tests
 
-At minimum, validate:
-- Idle memory usage.
-- Boot time.
-- Login and desktop responsiveness.
-- Browser and basic application usage.
-- Memory pressure with common workloads.
-- Update installation space requirements.
-- Suspend/resume and battery behaviour on laptops.
+Review extension sources and integrity. Confirm normal applications run unprivileged. Review listening ports and firewall behaviour. Verify persistence and backup restoration. Test recovery from a failed extension or configuration change. Ensure images contain no secrets or personal data.
 
-Do not claim the 4 GB baseline is suitable for Android runtime or heavy Windows applications without separate evidence.
+## Evidence
 
-## 3. Installation test matrix
-
-Test every supported installation mode:
-- UEFI and Legacy BIOS.
-- Secure Boot enabled and disabled where applicable.
-- EXT4 and Btrfs.
-- Automatic and manual partitioning.
-- Clean installation.
-- Windows dual-boot.
-- Erase-and-install.
-- Offline installation.
-- Installation failure and recovery.
-
-Use disposable disks or virtual disks for destructive tests. Never test destructive installer paths on a machine containing valuable data.
-
-## 4. Hardware and desktop tests
-
-Validate:
-- Intel integrated graphics detection and acceleration.
-- External displays, resolution and scaling.
-- Wi-Fi connection, reconnect and missing firmware handling.
-- Bluetooth discovery, pairing and audio.
-- Speakers, headphones, microphones and volume controls.
-- Common media playback.
-- Touchpad, keyboard, brightness and power controls where applicable.
-- Shutdown, restart, sleep and resume.
-
-## 5. Security tests
-
-Validate:
-- Firewall enabled after installation and expected inbound policy.
-- Standard user cannot perform privileged operations without authorization.
-- Application manager does not bypass APT trust or authorization.
-- Unknown files do not auto-execute.
-- Shell script execution requires confirmation.
-- Wine applications run without root privileges.
-- Repository signature failures are rejected.
-- Installer destructive actions require explicit confirmation.
-- Diagnostic exports do not leak credentials or private user files.
-
-## 6. Update and upgrade tests
-
-Test:
-- No updates available.
-- Normal security and maintenance updates.
-- Interrupted download.
-- Interrupted package configuration.
-- Low disk space.
-- Required restart.
-- Failed or invalid repository metadata.
-- Upgrade between each supported LTS pair.
-- Recovery from failed upgrade.
-
-## 7. Release evidence
-
-For each release candidate, record:
-- Build identifier and source revision.
-- ISO checksum.
-- Test environment and hardware details.
-- Automated test results.
-- Physical hardware results.
-- Known defects and accepted limitations.
-- Security review findings.
-- Upgrade and recovery evidence.
-
-Do not mark a test as passed without a recorded result. Clearly label tests not run and hardware not available.
+Every test record must include date, source revision, exact hardware/VM configuration, commands or steps, result, logs where useful and known limitations. Mark unrun tests as not run. Never claim physical hardware support based only on VM results.

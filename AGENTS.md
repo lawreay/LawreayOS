@@ -5,6 +5,8 @@
 
 # Repository Instructions for AI Agents and Contributors
 
+> **Current direction (2026-12-29):** LawreayOS is a personal-use, learning-oriented system based on **Tiny Core Linux x86_64**. Keep the base, ISO, installed software, background services and RAM use as small as practical. Add only hardware support, networking, desktop utilities and applications the owner actually needs. Use one matching Tiny Core 64-bit extension ecosystem; never mix packages from Debian, Ubuntu, Fedora or Arch. Native Linux applications come first. Windows applications through Wine and Android applications through a suitable runtime are separate experiments, not guaranteed features. macOS application compatibility is out of scope. Former Ubuntu/Xubuntu, APT, Ubuntu installer and Ubuntu LTS plans are historical, not active build instructions. Nothing is validated until tests are recorded. See [Tiny Core evaluation](https://github.com/lawreay/LawreayOS/blob/main/docs/TINY-CORE-EVALUATION.md).
+
 These instructions apply to the entire LawreayOS repository unless a more specific AGENTS.md is added in a subdirectory.
 
 ## 1. Source of truth
@@ -38,10 +40,10 @@ Do not invent answers to open planning questions. Update docs/DECISIONS.md when 
 
 ## 3. Engineering principles
 
-- Prefer existing, maintained Ubuntu/Linux components over custom infrastructure.
+- Prefer Tiny Core's maintained upstream components and extensions; do not import packages from unrelated distributions.
 - Do not build a package manager, partitioning engine, bootloader, network stack, driver framework, or compatibility layer from scratch.
 - Keep the base installation lightweight and avoid unnecessary background services.
-- Separate LawreayOS-specific code from upstream Ubuntu and desktop components.
+- Separate LawreayOS-specific configuration and extensions from upstream Tiny Core files and extensions.
 - Keep interfaces thin: custom UI should call established system services and tools rather than duplicate their responsibilities.
 - Design for maintainability by a small team and constrained hardware.
 - Avoid adding features to the first release without a clear user need and an agreed scope.
@@ -56,8 +58,7 @@ Do not invent answers to open planning questions. Update docs/DECISIONS.md when 
 - Never auto-execute unknown files. Shell scripts and package installation require explicit user intent and appropriate authorization.
 - Treat file extensions and filenames as untrusted input.
 - Do not disable Secure Boot, firewall protections, signature verification, or system security controls as a convenience workaround.
-- Any update repository design must include authenticated metadata, package signature verification, key rotation/revocation planning and a recovery strategy before production use.
-- Keep the repository master signing key offline and never expose it to CI. Store the separate restricted routine-publishing key as a GitHub Actions Environment secret protected by required reviewers and deployment branch restrictions. Keep an encrypted offline backup separately from CI; the project owner is the sole custodian. Rotate the restricted key annually and replace it immediately if compromise is suspected. If the restricted key and backup are lost, use the trusted offline master key to authorise a signed key-transition notice. If the master key is lost or compromised, establish a new trust anchor and distribute it through independently verifiable official channels; users must verify and explicitly accept it. Document and test revocation, recovery, key transition and emergency trust reset before production. Routine signing must use least-privilege workflow permissions. Never expose signing credentials to untrusted pull requests or arbitrary workflows; require manual approval for official releases.
+- No custom update repository or signing infrastructure is currently in scope. The previous Ubuntu APT repository and GitHub Actions signing-key design is historical. If image or extension distribution is introduced later, design authentication, key custody, rotation, revocation and recovery before publishing.
 - Do not add automatic usage tracking, hardware inventory collection or diagnostic uploads. The confirmed default is no telemetry; any future policy change requires an explicit decision and documentation update.
 - Do not claim the no-telemetry policy is technically enforced until network activity and relevant components have been tested.
 
@@ -90,11 +91,13 @@ Do not claim tests passed unless they were actually run and their results inspec
 
 ## 7. Scope control
 
-The project is in requirements and feasibility work, with a narrowly authorized image-tool prototype under D-115. D-115 permits only the Option A integrity prototype using the authenticated Xubuntu Minimal source and the pinned, reviewed `livefs-editor` revision. It does not authorize a LawreayOS distribution build, package additions, installer customization, desktop implementation or a production build pipeline.
+The active project track is the Tiny Core Linux x86_64 personal-use system. The previously authorized Xubuntu/livefs-editor prototype under D-115 is superseded and must not be executed as the active build path.
 
-The Milestone A image scope in [docs/MVP-SPEC.md](docs/MVP-SPEC.md) remains proposed until explicitly approved by the project owner. Do not begin the Milestone A image build or broader implementation until that scope and its technical design are approved. A bounded D-115 integrity test is not approval of the full MVP specification.
+The owner has selected Tiny Core as the active foundation direction. The current engineering sequence is source/architecture verification, an unmodified VM baseline, a small branded remaster, persistence and networking validation, and evidence gathering. This does not authorize a public stable distribution or broad hardware support claims. Wine and Android remain separate experiments after the basic desktop and networking gates pass.
 
-Android runtime integration, broad Windows compatibility, a custom settings application, a custom APT frontend and installer customization carry substantial maintenance costs. Evaluate each against the 4 GB minimum target and the capacity of a small project team.
+The owner has changed the active project direction to Tiny Core Linux x86_64 for a personal-use, low-resource system and learning project. Former Ubuntu-specific decisions and the Ubuntu Milestone A specification are historical, not active implementation requirements. Do not build an Ubuntu image or use APT/Ubuntu packages for this track. Follow docs/TINY-CORE-EVALUATION.md, docs/ARCHITECTURE.md and docs/ROADMAP.md. Tiny Core hardware support and performance remain unvalidated until evidence is recorded.
+
+Keep Tiny Core work on focused branches and small pull requests. Tiny Core is now the active project direction, not a side experiment. Do not mix Ubuntu/Debian/Fedora packages into Tiny Core. Android runtime integration and broad Windows compatibility carry substantial kernel, security, resource and maintenance costs; validate them independently and do not make them blockers for the first usable personal desktop.
 
 ## 8. Completion reports
 

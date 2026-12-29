@@ -3,94 +3,55 @@
 > **Project repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS)  
 > LawreayOS is not owned, sponsored, endorsed, or governed by any school, university, employer, organisation, company, association, or external group. Rights in original project materials are reserved; no separate reuse or distribution licence is granted unless expressly published by the owner. Public GitHub access remains subject to GitHub's applicable terms and permissions. Third-party components remain subject to their respective owners' licences. See [COPYRIGHT.md](../COPYRIGHT.md) for the full policy.
 
-# LawreayOS Product Roadmap
+# LawreayOS Roadmap
 
-**Current status:** Planning and requirements definition  
-**Release dates:** Not committed
+**Current phase:** Tiny Core x86_64 baseline and personal-use prototype.  
+**Release dates:** Not committed.
 
-This roadmap describes sequencing and decision gates. A listed feature is not implemented merely because it appears here. The proposed first-bootable-image boundary and LawreayOS 1.0 scope are defined in [MVP-SPEC.md](MVP-SPEC.md); that specification remains a review draft until approved.
+## TC-0: Verify the foundation
+- Select the official current Tiny Core 64-bit image.
+- Verify source integrity and record version, kernel, architecture and extension repository.
+- Boot unmodified in the existing VM.
+- Test display, input, shutdown/reboot and basic networking.
+- Record guest RAM, ISO size and boot time.
 
-## Phase 0: Requirements and feasibility
+**Exit:** Reproducible unmodified x86_64 baseline boots and extension compatibility is understood.
 
-- Maintain the confirmed decision register.
-- Select the exact Ubuntu LTS base.
-- Evaluate installer engines and boot support.
-- Define the target hardware and firmware test matrix.
-- Validate the 4 GB RAM baseline against the proposed desktop.
-- Freeze the first-release package and feature scope; keep Android runtime integration deferred under D-114.
-- Validate whether optional Wine packages fit the offline ISO budget without harming the 4 GB baseline.
-- Define repository, package signing and update operations.
-- Decide privacy and diagnostic policy.
+## TC-1: Create LawreayOS identity
+- Preserve an untouched upstream source image.
+- Maintain a small declarative extension/configuration manifest.
+- Apply basic branding and desktop configuration.
+- Use documented Tiny Core remastering tools.
+- Verify output structure and boot behaviour.
 
-**Exit gate:** The proposed [MVP specification](MVP-SPEC.md), architecture constraints, security model and test strategy are reviewed and explicitly approved. No distribution build begins before this gate.
+**Exit:** Branded remaster boots and can be reproduced from recorded inputs.
 
-## Phase 1: Bootable foundation
+## TC-2: Usable personal desktop
+- Establish persistent home/configuration and backup/restore.
+- Validate Ethernet and Wi-Fi on the owner's hardware.
+- Add a minimal file manager, terminal, browser and essential utilities.
+- Validate graphics, audio, USB and laptop power functions as applicable.
+- Measure RAM, storage, boot time and background services.
 
-- Establish a reproducible build environment.
-- Build the first bootable Ubuntu 26.04 LTS-based development image using the scope in [MVP-SPEC.md](MVP-SPEC.md).
-- Configure XFCE and the initial LawreayOS identity without forking desktop components.
-- Verify UEFI, Legacy BIOS and Secure Boot paths on available reference hardware; record untested paths explicitly.
-- Verify networking, audio, graphics, keyboard, pointer, suspend/resume and power behaviour.
-- Record package manifest, build inputs, ISO size, idle resource use and known hardware limitations.
-- Keep custom launcher, Settings, application manager, Wine and Developer Pack outside this first-image milestone.
+**Exit:** Owner can complete agreed daily tasks with acceptable resource use.
 
-**Exit gate:** Repeatable image build and reliable live boot on the initial hardware matrix.
+## TC-3: Windows application experiment
+- Verify Wine availability/build feasibility for the selected release.
+- Test one actual Windows application the owner needs.
+- Measure dependencies, storage, memory and reliability.
+- Keep Wine optional and user-scoped.
 
-## Phase 2: Core desktop experience
+**Exit:** Evidence-based decision to retain, defer or reject Wine.
 
-- Implement visual theme, icons, wallpaper and desktop layout.
-- Configure the dock and application launcher using maintainable components.
-- Select and configure the file manager.
-- Establish first-run and system settings experience.
-- Verify keyboard navigation, accessibility basics and display scaling.
+## TC-4: Android feasibility
+- Inspect kernel configuration, Binder, namespaces and memory-sharing support.
+- Evaluate graphics, container runtime, Android image size and RAM impact.
+- Test only after TC-2 is stable.
 
-**Exit gate:** Consistent, usable desktop that remains responsive on minimum target hardware.
+**Exit:** Working proof or documented blocker and maintenance estimate.
 
-## Phase 3: Installation and recovery
-
-- Select and customize an established installer.
-- Implement automatic and manual partitioning.
-- Implement EXT4 and Btrfs choices.
-- Implement dual-boot and erase-and-install flows.
-- Validate Secure Boot, EFI handling and recovery behaviour.
-- Test offline installation.
-- Document backup and destructive-operation warnings.
-
-**Exit gate:** Installation and recovery test matrix passes on supported configurations. No destructive disk path is accepted without repeatable testing.
-
-## Phase 4: Applications and updates
-
-- Configure default applications.
-- Implement the APT-backed application manager only after its privileged-operation design is reviewed.
-- Configure update notifications and user-controlled installation.
-- Establish the signed repository and key lifecycle before distributing custom packages.
-- Test update failure handling and supported LTS upgrade paths.
-
-**Exit gate:** Package installation, update verification and upgrade procedures are reproducible and documented.
-
-## Phase 5: Optional integrations
-
-Evaluate each item independently:
-- Wine integration and a deliberately bounded Windows compatibility scope.
-- Optional Developer Pack.
-- Future Android runtime feasibility study after 1.0; no implementation work in the first-release critical path.
-
-**Exit gate:** Each integration has a clear user need, resource budget, security review, test coverage and maintenance owner. Features that fail this gate are deferred.
-
-## Phase 6: Release readiness
-
-- Complete security and privacy review.
-- Complete performance and hardware testing.
-- Verify installer, update and recovery paths.
-- Prepare release notes, known issues and support policy.
-- Verify licensing, attribution and trademarks.
-- Produce and verify release checksums and signed artifacts.
-- Publish only when the stable release quality gates pass.
-
-**Exit gate:** Release candidate passes all mandatory checks and has no unresolved release-blocking defects.
+## Future distribution decision
+A public stable release is not currently planned. Any future distribution to others requires a separate owner decision and review of licences, security updates, reproducibility, installer safety, supported hardware and maintenance capacity.
 
 ## Scope guardrails
-
-The first release should prove that the base system is installable, secure, maintainable and pleasant to use. Do not allow optional compatibility features to delay a dependable desktop and installer.
-
-No release date or feature completion is implied by this roadmap.
+Keep the base small and background services low. Do not build a custom kernel, package manager, driver framework, network stack or installer without demonstrated necessity. No macOS support or universal Windows/Android compatibility promise. Do not add software without a real owner workflow and measured resource cost.

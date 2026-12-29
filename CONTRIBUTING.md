@@ -5,7 +5,9 @@
 
 # Contributing to LawreayOS
 
-LawreayOS is currently in planning and requirements definition. Contributions should follow the project's confirmed decisions and prioritize a dependable, maintainable system.
+> **Current direction (2026-12-29):** LawreayOS is a personal-use, learning-oriented system based on **Tiny Core Linux x86_64**. Keep the base, ISO, installed software, background services and RAM use as small as practical. Add only hardware support, networking, desktop utilities and applications the owner actually needs. Use one matching Tiny Core 64-bit extension ecosystem; never mix packages from Debian, Ubuntu, Fedora or Arch. Native Linux applications come first. Windows applications through Wine and Android applications through a suitable runtime are separate experiments, not guaranteed features. macOS application compatibility is out of scope. Former Ubuntu/Xubuntu, APT, Ubuntu installer and Ubuntu LTS plans are historical, not active build instructions. Nothing is validated until tests are recorded. See [Tiny Core evaluation](https://github.com/lawreay/LawreayOS/blob/main/docs/TINY-CORE-EVALUATION.md).
+
+LawreayOS is a personal-use Tiny Core Linux x86_64 customization and learning project. Contributions should prioritize a very small footprint, low memory use, practical hardware support and maintainability for one owner.
 
 ## Before contributing
 
@@ -18,7 +20,7 @@ Do not treat roadmap items or proposed technologies as approved implementation r
 
 ## Contribution principles
 
-- Prefer established, maintained Ubuntu/Linux components.
+- Prefer maintained Tiny Core extensions and upstream Tiny Core mechanisms.
 - Keep custom code small and maintainable.
 - Avoid unrelated refactoring and scope expansion.
 - Do not weaken security controls to make a demo work.

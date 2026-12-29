@@ -3,111 +3,64 @@
 > **Project repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS)  
 > LawreayOS is not owned, sponsored, endorsed, or governed by any school, university, employer, organisation, company, association, or external group. Rights in original project materials are reserved; no separate reuse or distribution licence is granted unless expressly published by the owner. Public GitHub access remains subject to GitHub's applicable terms and permissions. Third-party components remain subject to their respective owners' licences. See [COPYRIGHT.md](../COPYRIGHT.md) for the full policy.
 
-# LawreayOS Stable Release Checklist
+# LawreayOS Personal Image Validation Checklist
 
-This checklist is a release gate, not a claim that any item has already passed. Complete it for every release candidate and retain the evidence with the release record.
+This is a test checklist, not evidence that any item has passed. Current scope is a personal Tiny Core x86_64 prototype, not a public stable release.
 
-## Release identity
+## Build identity
+- Tiny Core release and image variant:
+- Architecture and userspace:
+- Kernel version:
+- Source URL and checksum:
+- Extension manifest revision:
+- Remaster/build revision:
+- Test date and VM/hardware:
 
-- LawreayOS version:
-- Ubuntu LTS base:
-- Candidate build identifier:
-- Source revision:
-- Candidate date (YYYY-MM-DD):
-- Release owner:
-- Test evidence location:
+## TC-0: baseline
+- [ ] Official source obtained and integrity checked.
+- [ ] 64-bit userspace and matching extension repository confirmed.
+- [ ] Unmodified image boots in VM.
+- [ ] Display, keyboard and pointer work.
+- [ ] Shutdown and reboot work.
+- [ ] Basic networking tested.
+- [ ] Guest RAM, ISO size and boot time recorded.
 
-## 1. Scope and support
+## TC-1: branded remaster
+- [ ] Upstream source preserved unchanged.
+- [ ] Branding/configuration changes documented.
+- [ ] Extension list and dependencies recorded.
+- [ ] Remaster uses documented Tiny Core tooling.
+- [ ] Output integrity and boot structure checked.
+- [ ] Remastered image boots and retains baseline functionality.
 
-- [ ] Release scope matches the approved decision register and roadmap.
-- [ ] Ubuntu LTS base and upstream support dates are verified.
-- [ ] LawreayOS-specific maintenance owner and support end date are published.
-- [ ] Known limitations and unsupported configurations are documented.
-- [ ] No unresolved release-blocking decision remains.
+## TC-2: personal desktop
+- [ ] Persistent home/configuration survives reboot.
+- [ ] Backup and restore tested.
+- [ ] Ethernet tested.
+- [ ] Wi-Fi tested on actual adapter with required firmware.
+- [ ] Graphics and display tested.
+- [ ] Audio tested where required.
+- [ ] USB storage tested.
+- [ ] Required daily-use applications tested.
+- [ ] Idle and workload RAM recorded.
+- [ ] ISO and installed storage footprints recorded.
+- [ ] Unnecessary services removed or disabled safely.
 
-## 2. Build and artifacts
+## Optional compatibility experiments
+- [ ] One selected Windows application tested with Wine.
+- [ ] Wine does not run as root.
+- [ ] Android kernel/container/graphics prerequisites evaluated.
+- [ ] Android experiment does not compromise the stable base.
+- [ ] macOS compatibility remains out of scope.
 
-- [ ] Build procedure is documented and repeatable.
-- [ ] Build inputs and package manifest are recorded.
-- [ ] ISO boots and passes image integrity checks.
-- [ ] Cryptographic checksum is generated and independently verified.
-- [ ] Artifact authenticity/signature process is verified.
-- [ ] No secrets or private signing material are present in the repository or artifacts.
-- [ ] Licensing, copyright, trademark and upstream attribution notices are included.
+## Security and licensing
+- [ ] No personal data, credentials or private keys in image.
+- [ ] Remote services and firewall posture reviewed.
+- [ ] Extension sources and integrity reviewed.
+- [ ] Licences and redistribution obligations recorded.
+- [ ] Upstream notices and attribution preserved.
 
-## 3. Boot and installation
-
-- [ ] UEFI boot tested.
-- [ ] Legacy BIOS boot tested where claimed supported.
-- [ ] Secure Boot tested on representative supported hardware.
-- [ ] Live desktop starts and core hardware is usable.
-- [ ] Automatic partitioning tested on disposable disks.
-- [ ] Manual partitioning tested on disposable disks.
-- [ ] EXT4 installation tested.
-- [ ] Btrfs installation tested.
-- [ ] Windows dual-boot tested on supported configurations.
-- [ ] Erase-and-install tested on disposable disks.
-- [ ] Destructive operations show the target disk and require explicit confirmation.
-- [ ] Offline installation completes as documented.
-- [ ] Failure and recovery procedures tested.
-
-## 4. Hardware and usability
-
-- [ ] Minimum 4 GB RAM target tested with recorded results.
-- [ ] Recommended 8 GB or higher configuration tested.
-- [ ] Supported graphics configurations tested.
-- [ ] Wi-Fi and Bluetooth tested, including firmware failure handling.
-- [ ] Audio, microphone and Bluetooth audio tested.
-- [ ] External display, scaling and common input devices tested.
-- [ ] Suspend, resume, shutdown and restart tested where applicable.
-- [ ] Accessibility and keyboard navigation reviewed.
-- [ ] Idle memory, boot time and storage footprint recorded.
-
-## 5. Security and privacy
-
-- [ ] Firewall default policy verified.
-- [ ] Standard-user privilege boundaries verified.
-- [ ] Privileged operations require appropriate authentication.
-- [ ] Unknown files do not auto-execute.
-- [ ] Shell script execution requires explicit user action.
-- [ ] Package signature verification is enabled and tested.
-- [ ] Repository signing and key recovery procedures reviewed.
-- [ ] Secure Boot behaviour reviewed.
-- [ ] Network-facing services and default exposure reviewed.
-- [ ] Telemetry and diagnostics match the confirmed privacy decision.
-- [ ] Diagnostic exports are checked for secrets and personal data.
-- [ ] Security findings are triaged and release blockers resolved.
-
-## 6. Updates and upgrades
-
-- [ ] Ubuntu security and maintenance updates install correctly.
-- [ ] LawreayOS-specific updates are identifiable.
-- [ ] Update metadata and package signatures are verified.
-- [ ] Interrupted and failed update scenarios tested.
-- [ ] Low-storage behaviour tested.
-- [ ] Restart requirements are communicated.
-- [ ] Supported LTS upgrade path tested end-to-end, or explicitly not offered.
-- [ ] Recovery from failed upgrade tested.
-
-## 7. Documentation and publication
-
-- [ ] README reflects the released product, not merely planned features.
-- [ ] Release notes and known issues are complete.
-- [ ] Supported hardware and limitations are published.
-- [ ] Installation and recovery instructions are current.
-- [ ] Support dates and support responsibilities are published.
-- [ ] Download verification instructions are published.
-- [ ] Release artifacts and evidence are archived.
-
-## 8. Final decision
-
-- [ ] All mandatory release gates passed.
-- [ ] Remaining defects have an explicit severity and accepted disposition.
-- [ ] Release owner approves publication.
-
-**Decision:** Not approved / Approved  
-**Approver:**  
-**Date:**  
-**Evidence and notes:**
-
-Do not mark a checkbox complete without evidence. If a capability is not included in this release, mark it not applicable with an explanation rather than implying it was tested.
+## Final assessment
+- [ ] TC gate passed with evidence.
+- [ ] Known limitations recorded.
+- [ ] Next smallest useful task identified.

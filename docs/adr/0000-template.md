@@ -5,6 +5,10 @@
 
 # ADR-NNNN: Short decision title
 
+> New ADRs must evaluate the active Tiny Core x86_64 personal-use architecture unless the project owner explicitly changes direction. Do not copy obsolete Ubuntu/Apt/installer assumptions from historical ADRs.
+
+> **Current direction (2026-12-29):** LawreayOS is a personal-use, learning-oriented system based on **Tiny Core Linux x86_64**. Keep the base, ISO, installed software, background services and RAM use as small as practical. Add only hardware support, networking, desktop utilities and applications the owner actually needs. Use one matching Tiny Core 64-bit extension ecosystem; never mix packages from Debian, Ubuntu, Fedora or Arch. Native Linux applications come first. Windows applications through Wine and Android applications through a suitable runtime are separate experiments, not guaranteed features. macOS application compatibility is out of scope. Former Ubuntu/Xubuntu, APT, Ubuntu installer and Ubuntu LTS plans are historical, not active build instructions. Nothing is validated until tests are recorded. See [Tiny Core evaluation](https://github.com/lawreay/LawreayOS/blob/main/docs/TINY-CORE-EVALUATION.md).
+
 - **Status:** Proposed
 - **Date:** YYYY-MM-DD
 - **Decision owner:** Project owner
