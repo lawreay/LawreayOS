@@ -255,3 +255,10 @@ Installed user sessions must support configurable automatic screen locking after
 Offer full-disk encryption during installation and recommend it, while allowing the user to decline. Explain what is encrypted, the role of the passphrase and recovery key, and the consequence of losing both: encrypted data may become unrecoverable. Do not store recovery secrets in ordinary logs or transmit them to project services. Use supported Ubuntu/Linux encryption tooling rather than a custom encryption implementation. Validate the selected encryption workflow with the supported boot modes, EXT4 and Btrfs options, dual-boot scenarios and recovery process before claiming support.
 
 Encryption is a user choice, not a substitute for backups. The installer must not imply that LawreayOS can recover data when the required credentials and recovery material are unavailable.
+
+
+## 14. Personal backup and restore
+
+Use an established, maintained Linux backup application for manual and scheduled personal-file backups to external drives and supported network destinations. The first release must provide a graphical restore workflow with backup-date selection and file previews where supported by the chosen application. Select the application based on maintenance health, offline usability, destination support, restore reliability, resource use on the 4 GB minimum target and compatibility with the Ubuntu 26.04 LTS base. Do not build a custom backup engine or promise capabilities the selected application does not provide.
+
+Keep personal-file backup separate from operating-system recovery. First-release system recovery consists of recovery mode, established repair tools, troubleshooting guidance, local logs and terminal access. Automatic snapshots, restore points and system rollback are out of scope for the first release. Backups must not be presented as a substitute for tested system recovery, and system recovery must not imply restoration of deleted personal files.
