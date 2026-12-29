@@ -384,7 +384,7 @@ The following decisions have been confirmed during project planning. This sectio
 - The application launcher opens centered on screen. Search covers installed applications, system settings and relevant system actions. Its empty-search view prioritizes favourites and recently used applications, with access to all installed applications. File-content indexing and universal search are excluded from the initial release. No application store is planned.
 - The application manager will be a custom LawreayOS interface backed by APT. It will not implement a separate package-management engine.
 - APT is the selected Linux package-management format for initial application installation. Flatpak is not included in the initial scope.
-- Firefox is the default preinstalled browser; users may choose another supported browser or skip browser installation during setup.
+- Firefox is preinstalled as the default browser; alternative browsers can be installed later through the APT-based application manager.
 - VLC is the default preinstalled media player; include a separate music player, audio recorder and webcam utility.
 - Other default applications include the file manager, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor. No office suite or professional multimedia suite by default.
 - The Developer Pack is optional, not part of the default installation.
