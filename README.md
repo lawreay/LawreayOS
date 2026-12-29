@@ -224,6 +224,9 @@ Planned behaviour:
 - Show installation progress.
 - Request confirmation before restarting when necessary.
 - Clearly identify important security updates.
+- Use APT's established recovery mechanisms for failed package operations and provide clear recovery instructions.
+- Detect interrupted package operations on the next boot and guide the user through recovery rather than attempting automatic repair or rollback.
+- Provide a graphical recovery assistant with an advanced terminal option; privileged recovery actions require administrator authorization.
 
 The update system must distinguish between LawreayOS-specific updates and underlying Linux distribution updates.
 
@@ -353,7 +356,7 @@ The following decisions have been confirmed during project planning. This sectio
 - Power management: automatic adaptive behaviour for AC power and battery, with user controls.
 - Graphics, Wi-Fi and Bluetooth: automatic hardware detection and configuration using supported Linux drivers and services. Hardware requiring unavailable firmware must be reported clearly.
 - Multimedia: broad support for audio, microphones, Bluetooth audio and common media formats, subject to licensing and distribution requirements.
-- Recovery: basic recovery mode, Live USB repair guidance, logs and common troubleshooting. Automatic snapshot/rollback functionality is not committed for the first release.
+- Recovery: basic recovery mode, Live USB repair guidance, logs and common troubleshooting. Update recovery uses APT's supported repair mechanisms through a graphical assistant with an advanced terminal option. Interrupted package operations are detected on the next boot and require user-directed recovery. Automatic repair and snapshot/rollback are not committed for the first release.
 
 ### Desktop and applications
 
@@ -388,6 +391,7 @@ The following decisions have been confirmed during project planning. This sectio
 ### Still requiring decisions or technical validation
 
 - Complete the official APT repository runbooks and implementation: revocation, restricted-key recovery and key transition, emergency master-key trust reset, GitHub Actions Environment configuration, CI permissions, backup recovery testing, manual release approval, signed metadata publication, dedicated client keyring configuration, routine key-overlap handling and expired-metadata failure behaviour.
+- Implement and test interrupted-update detection, graphical and terminal APT recovery paths, administrator authorization, and safe failure handling.
 - Validation of GitHub Pages and GitHub Releases limits, repository size and expected download traffic.
 - Detailed Ubuntu installer configuration and Secure Boot / dual-boot test matrix.
 - ISO size and the precise set of packages included for offline installation.
