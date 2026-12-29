@@ -11,7 +11,7 @@ Start with the repository [README](../README.md) for the product overview and co
 |---|---|
 | [Copyright and Ownership Policy](../COPYRIGHT.md) | Project ownership, permissions, public-repository limits and third-party licence boundaries |
 | [Decision Register](DECISIONS.md) | Confirmed decisions, unresolved questions and change procedure |
-| [Architecture](ARCHITECTURE.md) | Platform layers, component boundaries and technical constraints |
+| [Architecture](ARCHITECTURE.md) | Platform layers, component boundaries and technical constraints |\n| [Package Plan](PACKAGE-PLAN.md) | Proposed package tiers, selection rules and validation evidence |
 | [Roadmap](ROADMAP.md) | Phases, sequencing and exit gates |
 | [Security](SECURITY.md) | Security principles, risks and release review checklist |
 | [Release Policy](RELEASE.md) | Stable release model, support responsibilities and upgrade requirements |
