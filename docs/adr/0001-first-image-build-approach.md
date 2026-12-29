@@ -10,7 +10,7 @@
 
 LawreayOS needs a repeatable Ubuntu 26.04 LTS x86_64 live image with XFCE, offline installation capability and a maintainable customization process. The first engineering milestone must avoid rebuilding Ubuntu's installer, boot infrastructure or desktop environment.
 
-The ISO target is 4 GB, but it is an engineering target and the complete standard offline installation must take priority. Canonical's published Ubuntu 26.04.1 desktop ISO is approximately 6.0 GB. The published Xubuntu 26.04.1 desktop ISO is approximately 4.8 GB, while Xubuntu Minimal is approximately 3.0 GB. These are upstream image sizes, not predictions of the final LawreayOS image size.
+The ISO engineering ceiling is 6 GB maximum. This is a ceiling, not a target size, and the complete standard offline installation must take priority. Canonical's published Ubuntu 26.04.1 desktop ISO is approximately 6.0 GB. The published Xubuntu 26.04.1 desktop ISO is approximately 4.8 GB, while Xubuntu Minimal is approximately 3.0 GB. These are upstream image sizes, not predictions of the final LawreayOS image size.
 
 Canonical's current image documentation:
 - [Ubuntu 26.04.1 release images](https://releases.ubuntu.com/26.04/)
