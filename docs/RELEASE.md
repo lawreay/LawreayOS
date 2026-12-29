@@ -99,7 +99,7 @@ The target ISO size is 4 GB maximum. Treat this as an engineering target rather 
 - Verify that optional compatibility packages included on the media can be installed without network access.
 - Record any justified deviation from the 4 GB target and the reason for it.
 
-Selected Windows and Android compatibility packages are intended to be available on the ISO for offline installation, but their runtimes remain optional and must not start by default. Validate Wine installation and basic lifecycle behaviour offline. Do not advertise Android runtime compatibility until a specific runtime has passed kernel, graphics, memory and supported-hardware testing; Waydroid remains a candidate, not a confirmed implementation.
+Selected Windows compatibility packages may be included for offline installation only if they fit the measured ISO and resource budgets; Wine remains optional and must not start by default. Android runtime packages, APK execution and Android app management are excluded from the 1.0 release under D-114. Do not advertise Android application support in 1.0.
 
 ## 8. Desktop experience validation
 
