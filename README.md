@@ -24,7 +24,8 @@ LawreayOS will prioritize:
 - Efficient resource usage.
 - A clean and consistent desktop interface.
 - Compatibility with common Linux applications.
-- Support for selected Windows and Android applications.
+- Optional Windows application compatibility through Wine, with a deliberately limited and tested scope.
+- Android compatibility retained as a future direction, not a 1.0 feature.
 - Offline-first functionality.
 - Simple application management.
 - Developer-friendly tools available when needed.
@@ -129,7 +130,7 @@ LawreayOS will provide support for common application formats through appropriat
 | `.AppImage` | AppImage runtime                           |
 | `.jar`      | OpenJDK                                    |
 | `.zip`      | Archive manager                            |
-| `.apk`      | Android runtime                            |
+| `.apk`      | Not supported in LawreayOS 1.0             |
 | `.sh`       | Shell execution with explicit confirmation |
 
 File handling must be security-conscious.
@@ -155,19 +156,9 @@ Planned capabilities:
 
 Not every Windows application will work. Compatibility will depend on the application, hardware, drivers, and required Windows components.
 
-### Android Application Support
+### Android Compatibility
 
-Android application integration is a product goal. Selected Android compatibility packages should be available on the ISO for offline installation, but the runtime remains optional. Waydroid is a proposed runtime only, not an approved implementation choice; its feasibility and release scope remain subject to hardware, kernel, graphics, memory and maintenance validation.
-
-Planned capabilities:
-
-- Android runtime management.
-- APK installation interface.
-- Android application launcher integration.
-- Runtime start and stop controls.
-- Hardware compatibility detection.
-
-Android support must be conditional on hardware and system compatibility. It should not consume resources unnecessarily when inactive.
+Android runtime integration is deferred from LawreayOS 1.0 under D-114. The first release will not include an Android runtime, APK execution, an Android app manager or Android launcher integration. Waydroid remains a possible subject for a separate future feasibility study covering kernel, graphics, security, hardware, memory and maintenance requirements. Android compatibility must not delay the first bootable ISO.
 
 ## 6. Default Applications
 
@@ -251,7 +242,7 @@ Internet connectivity will be required for online downloads, repositories, and o
 
 Standard installation must complete without an internet connection. The ISO must include all packages required for that installation. The target ISO size is 4 GB maximum, treated as an engineering target rather than a reason to remove essential offline functionality. Measure the actual package set and optimize before release.
 
-Selected Windows and Android compatibility packages should also be available on the ISO for offline installation when needed. Compatibility runtimes remain optional and must not be enabled or run by default. Wine is the planned Windows compatibility layer. The Android runtime is not yet selected; Waydroid remains a proposal pending hardware, kernel, graphics and memory validation.
+Selected Windows compatibility packages may be included on the ISO for offline installation if the measured image and resource budgets permit. Wine remains optional and must not start by default. Android runtime packages and APK support are excluded from the 1.0 ISO under D-114.
 
 ## 10. Installer
 
@@ -329,7 +320,7 @@ The agreed installation requirements are:
 - **Recommended storage: 64 GB or more.**
 - **Preferred storage: 128 GB SSD or higher.**
 
-Additional space may be required for Windows compatibility layers, Android applications, developer tools, updates, and user files.
+Additional space may be required for Windows compatibility layers, developer tools, updates, and user files. Android applications are not supported in 1.0.
 
 ## 15. Development Principles
 
@@ -398,9 +389,9 @@ The following decisions have been confirmed during project planning. This sectio
 - VLC is the default preinstalled media player; include a separate music player, audio recorder and webcam utility.
 - Other default applications include the file manager, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor. No office suite or professional multimedia suite by default.
 - The Developer Pack is optional, not part of the default installation.
-- Planned application formats include .exe/.msi through Wine, .deb through APT, .AppImage through its runtime, .jar through OpenJDK, .zip through the archive manager, .apk through an Android runtime, and .sh with explicit confirmation. File extensions alone do not establish trust.
+- Planned application formats include .exe/.msi through Wine, .deb through APT, .AppImage through its runtime, .jar through OpenJDK, .zip through the archive manager, and .sh with explicit confirmation. APK execution is excluded from 1.0 under D-114. File extensions alone do not establish trust.
 - Wine is not a security sandbox and Windows applications run with the logged-in user's permissions.
-- Android integration is proposed around Waydroid, subject to hardware, kernel, graphics and memory compatibility testing. It must not be advertised as universally compatible.
+- Android runtime integration is deferred from 1.0 and requires a separate future feasibility decision.
 
 ### Security, accounts and updates
 
@@ -424,7 +415,7 @@ The following decisions have been confirmed during project planning. This sectio
 - Detailed Ubuntu installer configuration and Secure Boot / dual-boot test matrix.
 - ISO size and the precise set of packages included for offline installation.
 - Exact XFCE components and applications to retain or replace.
-- Whether Android runtime integration is feasible within the 4 GB minimum hardware target; this may need to be deferred or hardware-gated.
+- Future Android runtime feasibility after the first release; this is explicitly not a 1.0 dependency.
 - Final recovery tooling and whether snapshots are appropriate for a later release.
 - Supported hardware list and real-device compatibility test matrix.
 - Detailed release engineering, quality gates and upgrade validation process.
