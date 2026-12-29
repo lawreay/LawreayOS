@@ -84,9 +84,15 @@ Do not claim tests passed unless they were actually run and their results inspec
 - Record the date and evidence for validation claims where practical.
 - Do not duplicate long specifications across documents; link to the canonical document.
 
-- Follow docs/DOCUMENTATION.md for document ownership, status labels, update triggers and review cadence.\n- Use Architecture Decision Records under docs/adr/ for significant technical choices.\n- Use docs/RELEASE-CHECKLIST.md for release readiness; never mark checks complete without evidence.\n\n## 7. Scope control
+- Follow docs/DOCUMENTATION.md for document ownership, status labels, update triggers and review cadence.
+- Use Architecture Decision Records under docs/adr/ for significant technical choices.
+- Use docs/RELEASE-CHECKLIST.md for release readiness; never mark checks complete without evidence.
 
-The current project is in planning. Do not begin distribution builds, installer customization, desktop implementation or runtime integration merely because these appear in the roadmap. First establish and approve the technical design and a feasible first-release scope.
+## 7. Scope control
+
+The project is in requirements and feasibility work, with a narrowly authorized image-tool prototype under D-115. D-115 permits only the Option A integrity prototype using the authenticated Xubuntu Minimal source and the pinned, reviewed `livefs-editor` revision. It does not authorize a LawreayOS distribution build, package additions, installer customization, desktop implementation or a production build pipeline.
+
+The Milestone A image scope in [docs/MVP-SPEC.md](docs/MVP-SPEC.md) remains proposed until explicitly approved by the project owner. Do not begin the Milestone A image build or broader implementation until that scope and its technical design are approved. A bounded D-115 integrity test is not approval of the full MVP specification.
 
 Android runtime integration, broad Windows compatibility, a custom settings application, a custom APT frontend and installer customization carry substantial maintenance costs. Evaluate each against the 4 GB minimum target and the capacity of a small project team.
 
