@@ -262,3 +262,10 @@ Encryption is a user choice, not a substitute for backups. The installer must no
 Use an established, maintained Linux backup application for manual and scheduled personal-file backups to external drives and supported network destinations. The first release must provide a graphical restore workflow with backup-date selection and file previews where supported by the chosen application. Select the application based on maintenance health, offline usability, destination support, restore reliability, resource use on the 4 GB minimum target and compatibility with the Ubuntu 26.04 LTS base. Do not build a custom backup engine or promise capabilities the selected application does not provide.
 
 Keep personal-file backup separate from operating-system recovery. First-release system recovery consists of recovery mode, established repair tools, troubleshooting guidance, local logs and terminal access. Automatic snapshots, restore points and system rollback are out of scope for the first release. Backups must not be presented as a substitute for tested system recovery, and system recovery must not imply restoration of deleted personal files.
+
+## Hardware compatibility, peripherals and power management
+
+- Detect unsupported or partially supported hardware and provide clear explanations, relevant diagnostic information and practical troubleshooting guidance. Do not silently install or replace drivers; driver changes require user authorization.
+- Use established Linux printing and scanning infrastructure: CUPS for printing and SANE-compatible tooling for scanning. Automatically discover and configure devices where supported, and clearly identify unsupported devices or missing drivers.
+- Provide adaptive laptop power management using established Linux services. Switch between AC and battery profiles automatically, support screen dimming and configurable idle behaviour, and allow manual profile override.
+- Do not build custom CPU-frequency, thermal-management or device-driver subsystems for the first release. Avoid promising compatibility beyond the tested hardware and peripheral matrix.
