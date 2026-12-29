@@ -13,6 +13,7 @@ Start with the repository [README](../README.md) for the product overview and co
 | [Decision Register](DECISIONS.md) | Confirmed decisions, unresolved questions and change procedure |
 | [Architecture](ARCHITECTURE.md) | Platform layers, component boundaries and technical constraints |
 | [Package Plan](PACKAGE-PLAN.md) | Proposed package tiers, selection rules and validation evidence |
+| [Prototype Execution Runbook](PROTOTYPE-EXECUTION-RUNBOOK.md) | Safe VM setup, source ISO authentication, pinned tool execution and D-115 integrity gates |
 | [Roadmap](ROADMAP.md) | Phases, sequencing and exit gates |
 | [Security](SECURITY.md) | Security principles, risks and release review checklist |
 | [Release Policy](RELEASE.md) | Stable release model, support responsibilities and upgrade requirements |
