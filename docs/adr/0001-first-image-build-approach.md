@@ -1,6 +1,6 @@
 # ADR-0001: First bootable image build approach
 
-- **Status:** Accepted (prototype scope only)
+- **Status:** Superseded by D-116; prototype not authorized for execution
 - **Date:** 2026-12-29
 - **Decision owner:** Project owner
 - **Related decisions:** D-001, D-047, D-048, D-068, D-069
@@ -68,7 +68,7 @@ Costs and risks:
 
 ## Decision
 
-**Decision (2026-12-29):** Approve Option A only as a bounded prototype. Use the official Xubuntu Minimal 26.04.1 AMD64 image with a reviewed, pinned `livefs-editor` revision and a version-controlled YAML action file.
+**Historical decision (2026-12-29):** Option A was approved only as a bounded prototype. This authorization was later superseded by D-116 before the prototype was executed. Use the official Xubuntu Minimal 26.04.1 AMD64 image with a reviewed, pinned `livefs-editor` revision and a version-controlled YAML action file.
 
 The first execution gate is a no-op/round-trip integrity test proving that the tool can read and repack this desktop ISO without damaging its boot structure. Only if that gate passes may the prototype proceed to one harmless file change and one small package addition. Any unsupported desktop-specific structure, unexplained warning, integrity failure or broken boot path is a stop condition.
 
@@ -76,9 +76,9 @@ This approval does **not** select a permanent production build toolchain, author
 
 ## Rationale
 
-Option A is the shortest path to a bootable prototype and uses an upstream XFCE image rather than layering a second desktop environment onto Ubuntu Desktop. It also provides the most favourable starting ISO size of the compared published images.
+At the time of the original distribution proposal, Option A was considered the shortest path to a bootable prototype and uses an upstream XFCE image rather than layering a second desktop environment onto Ubuntu Desktop. It also provides the most favourable starting ISO size of the compared published images.
 
-This is prototype authorization, not proof that the 6 GB engineering ceiling will be met and not approval of a permanent production pipeline. Package additions, offline installer content and the final compressed image must be measured. The installer and firmware paths must be validated before any release decision.
+This historical proposal was prototype authorization, not proof that the 6 GB engineering ceiling will be met and not approval of a permanent production pipeline. Package additions, offline installer content and the final compressed image must be measured. The installer and firmware paths must be validated before any release decision.
 
 ## Consequences
 
@@ -124,7 +124,7 @@ Before accepting Option A:
 10. Confirm the installed package state and boot path; test Secure Boot where available.
 11. Record build duration, ISO size, package manifest, tool revision, test environment and limitations.
 
-Do not add the complete LawreayOS application set until this minimal prototype passes.
+This prototype is no longer part of the active product. Do not execute it or add distribution packages.
 
 ## Change history
 
