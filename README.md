@@ -264,12 +264,11 @@ The proposed installation experience includes:
 3. Hardware compatibility assessment.
 4. Installation type selection.
 5. Disk and partition configuration.
-6. User account configuration.
-7. Optional full-disk encryption recommendation and recovery-key explanation.
-8. User account creation, with the first account as administrator and optional additional standard or administrator accounts.
-9. Optional Developer Pack selection.
-10. Installation progress.
-11. First-boot welcome experience.
+6. Optional full-disk encryption recommendation and recovery-key explanation.
+7. User account creation, with the first account as administrator and optional additional standard or administrator accounts.
+8. Optional Developer Pack selection.
+9. Installation progress.
+10. First-boot welcome experience.
 
 Disk operations must be clearly explained and require confirmation before destructive changes.
 
