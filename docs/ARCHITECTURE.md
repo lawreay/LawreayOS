@@ -113,6 +113,9 @@ The official LawreayOS APT repository is confirmed for LawreayOS-specific packag
 - Rotate the restricted key annually and replace it immediately if compromise is suspected. If the restricted key and backup are lost, use the offline master key to authorise a signed key-transition notice. If the master key is lost or compromised, establish a replacement trust anchor and distribute it through independently verifiable official channels, requiring users to verify and explicitly accept it.
 - Routine package publication may use a protected CI workflow with tightly scoped access to the restricted key; untrusted pull requests and arbitrary workflows must not receive signing credentials.
 - Require manual approval before official release publication. The offline master key must never be exposed to CI.
+- Scope the LawreayOS repository public key through a dedicated APT keyring referenced only by the LawreayOS source using `Signed-By`; do not add it to global APT trust.
+- Planned key rotation must use an authenticated transition with an overlap period for old and replacement keys. Emergency trust-anchor replacement requires independent verification and explicit user acceptance.
+- APT clients must reject expired repository metadata. Offline clients may continue using installed software but must not install updates from expired metadata.
 - Release metadata and supported upgrade paths.
 - Rollback or recovery when an update fails.
 - Separation of Ubuntu upstream updates from LawreayOS-specific updates.
@@ -139,7 +142,7 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 - Desktop component selection and replacement strategy.
 - LawreayOS application framework and implementation language.
 - APT frontend privilege boundary.
-- Repository hosting and availability, signing-key provisioning/custody, CI environment configuration and permissions, revocation and key-transition runbooks, metadata publication and recovery testing.
+- Repository hosting and availability, signing-key provisioning/custody, CI environment configuration and permissions, revocation and key-transition runbooks, metadata publication, APT client trust configuration and expiry handling, and recovery testing.
 - Wine packaging and prefix lifecycle.
 - Android runtime feasibility and release scope.
 - ISO composition and offline package set.
