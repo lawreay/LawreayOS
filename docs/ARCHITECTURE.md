@@ -122,6 +122,17 @@ The official LawreayOS APT repository is confirmed for LawreayOS-specific packag
 
 Do not ship a custom update mechanism that bypasses APT trust or signature verification.
 
+### Update recovery
+
+APT remains responsible for package state, dependency resolution and package repair. LawreayOS should provide a thin recovery experience around those existing mechanisms:
+
+- Detect an interrupted package operation on the next boot and guide the user to recovery.
+- Use a graphical recovery assistant as the standard interface, with an advanced terminal option for users who need direct command access.
+- Require administrator authorization for privileged repair operations and explain the intended action before execution.
+- Do not run custom automatic repair routines or automatic filesystem rollback during startup.
+- Keep the desktop usable when recovery cannot complete; report the failure and preserve diagnostic information for user-initiated support.
+- A separate recovery environment and automatic snapshots/rollback remain outside the first-release scope unless validation identifies a critical need.
+
 ## 6. Resource and reliability constraints
 
 The minimum target is 4 GB RAM, with 8 GB or more recommended. The default system must remain useful on the minimum target.
