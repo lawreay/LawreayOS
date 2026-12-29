@@ -59,14 +59,16 @@ Android runtime isolation and permission behaviour depend on the selected runtim
 
 Before distributing LawreayOS packages:
 - Use authenticated repository metadata and package signature verification.
-- Protect signing keys and restrict signing access.
-- Define key rotation and revocation procedures.
+- Keep the master repository-signing private key offline and out of GitHub, CI runners and routine publishing environments.
+- Use a separate, restricted signing key for routine repository publication; grant signing access only to the minimum trusted publishing process and operators required.
+- Never commit private keys or expose them in build logs, artifacts or repository history.
+- Define secure provisioning, rotation, revocation, backup and recovery procedures for both key tiers before production.
 - Keep build inputs and release artifacts traceable.
-- Verify downloaded images and publish checksums.
+- Verify downloaded images and publish checksums and release signatures as appropriate.
 - Test update failures and supported upgrade paths.
 - Do not bypass upstream package verification for convenience.
 
-Repository hosting, signing infrastructure and key custody are unresolved design decisions.
+The offline master-key model and separate restricted routine-publishing key are confirmed. Exact key formats, storage media, custody roles, signing workflow, rotation schedule, revocation process and recovery procedure remain unresolved and must be documented before production.
 
 ## 6. Installer safety
 
