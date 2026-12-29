@@ -173,7 +173,7 @@ APT remains responsible for package state, dependency resolution and package rep
 
 The standard installation must complete without network access. The ISO must contain the packages required to install the standard desktop and its essential system functionality. Internet access may be used for updates and additional software, but must not be a prerequisite for completing the standard installation.
 
-The target ISO size is 4 GB maximum. This is an engineering target, not a hard constraint that overrides the offline-installation requirement. Measure the actual package set, remove unnecessary duplication and optimize compression. If essential offline functionality cannot fit within the target, document the measured size and trade-off rather than silently omitting required packages.
+The ISO engineering ceiling is 6 GB maximum. This is a ceiling, not a target size or a reason to add unnecessary packages. Measure the actual package set, remove unnecessary duplication and optimize compression. The complete standard offline installation takes priority; document the measured size and trade-offs rather than silently omitting required packages.
 
 Selected Windows compatibility packages may be staged on the ISO for optional offline installation only if the measured package set fits the release budget without compromising the standard desktop. Wine remains optional and must not start by default. Android runtime packages, APK execution and Android app integration are excluded from the 1.0 image under D-114.
 
@@ -200,7 +200,7 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 - Repository hosting and availability, signing-key provisioning/custody, CI environment configuration and permissions, revocation and key-transition runbooks, metadata publication, APT client trust configuration and expiry handling, and recovery testing.
 - Wine packaging and prefix lifecycle.
 - Future Android compatibility feasibility after 1.0; it is not a first-release dependency.
-- Exact ISO package manifest and measured image size; the 4 GB maximum is an engineering target.
+- Exact ISO package manifest and measured image size; the 6 GB maximum is an engineering ceiling, not a target size.
 - Diagnostics and telemetry policy.
 - Supported hardware and firmware matrix.
 
