@@ -85,13 +85,16 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-056 | Signing-key custody | The project owner is the sole custodian of the restricted publishing key and its recovery process, and is responsible for approving official publishing, recovery, rotation and revocation. | Confirmed |
 | D-057 | Restricted-key recovery | If the restricted publishing key and its offline backup are lost or unusable, generate a replacement key and publish a signed key-transition notice using the trusted offline master key. | Confirmed; transition procedure and test required |
 | D-058 | Master-key compromise or loss | If the offline master key is lost or compromised, perform an emergency trust reset: establish a new master key and distribute it through independently verifiable official channels, including the project website and GitHub repository. Users must verify and explicitly accept the new trust anchor; a GitHub publication alone is not sufficient proof of authenticity. | Confirmed; trust-reset procedure and test required |
+| D-059 | Signing-key transition policy | Planned routine signing-key rotations must transition automatically through the existing authenticated repository, retaining old and replacement keys during a defined transition period before retiring the old key. Emergency trust-anchor replacements require explicit user acceptance and independent verification; they must never be silently accepted. | Confirmed; client behaviour and transition procedure require implementation and testing |
+| D-060 | APT key isolation | Store LawreayOS repository public keys in a dedicated APT keyring and scope that keyring only to the official LawreayOS repository using APT's `Signed-By` mechanism. Do not add LawreayOS keys to the global APT trusted key store. | Confirmed; repository configuration and client validation required |
+| D-061 | Expired repository metadata | APT clients must reject expired repository metadata. If a device is offline or cannot reach the repository after cached metadata expires, updates must fail safely while installed applications and local system functionality remain available. Do not provide a routine offline override that bypasses expiry validation. | Confirmed; expiry behaviour and user-facing errors require testing |
 
 ## Proposed or unresolved items
 
 The following are not approved decisions:
 
 - Detailed configuration and validation of Ubuntu's existing installer, including supported installation workflows.
-- Detailed official repository operations, including GitHub Actions Environment protections, annual rotation, revocation, encrypted offline backup/recovery, metadata publication and operational runbooks. Signing-key custody, restricted-key recovery and master-key emergency trust reset are now decided, but their procedures and tests remain outstanding.
+- Detailed official repository operations, including GitHub Actions Environment protections, annual rotation, revocation, encrypted offline backup/recovery, metadata publication and operational runbooks. Signing-key custody, key-transition policy, APT key isolation, expired-metadata rejection, restricted-key recovery and master-key emergency trust reset are decided, but their procedures and client behaviour remain to be implemented and tested.
 - Validation of GitHub Pages and GitHub Releases limits, publication automation, repository size and expected download traffic.
 
 - Exact ISO size and offline package contents.

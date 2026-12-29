@@ -77,6 +77,14 @@ If the restricted key and its backup are lost or unusable, generate a replacemen
 
 CI may access only the restricted key through tightly scoped protected environments; signing credentials must not be available to untrusted pull requests or arbitrary workflows. Official releases require a separate manual approval gate. Exact key format, workflow permissions, revocation runbook, key-transition and trust-reset procedures, and recovery tests remain to be completed before production.
 
+### Client-side repository trust
+
+- Install LawreayOS repository public keys in a dedicated APT keyring and reference that keyring only from the official LawreayOS repository configuration using APT's `Signed-By` option. Do not place LawreayOS keys in the global APT trusted key store.
+- For planned routine key rotations, distribute the replacement key through the existing authenticated repository trust path. Keep the old and replacement keys trusted for a documented transition period, then retire the old key. Define overlap duration and rollback handling in the operational runbook before implementation.
+- Emergency trust-anchor replacement is different from routine rotation. Require users to verify the replacement independently and explicitly accept it. Never silently trust an emergency replacement based only on a repository or GitHub-hosted notice.
+- APT clients must reject expired repository metadata. When offline or unable to refresh metadata, report that updates cannot proceed; do not silently use expired metadata or offer a routine bypass. Existing installed applications and local system functions must remain usable.
+- Test valid metadata, expired metadata, unavailable repositories, routine key overlap and retirement, invalid signatures, unknown keys, and emergency trust reset. Confirm that failures block package updates without making the installed desktop unusable.
+
 ## 6. Installer safety
 
 Disk installation is a high-impact operation. The installer must:
