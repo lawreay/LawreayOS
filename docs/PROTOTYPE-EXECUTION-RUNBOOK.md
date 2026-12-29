@@ -39,7 +39,9 @@ Before proceeding, verify the guest is actually installed and booting. Record it
 
 Use only the official Xubuntu 26.04.1 Minimal AMD64 release directory:
 
-`https://cdimage.ubuntu.com/xubuntu/releases/26.04.1/release/`
+`https://cdimages.ubuntu.com/xubuntu/releases/26.04.1/release/`
+
+The exact source image filename is `xubuntu-26.04.1-minimal-amd64.iso` (published size approximately 3.0 GiB). Do not accidentally select the older `xubuntu-26.04-minimal-amd64.iso` image or the full desktop image.
 
 Required source files:
 
@@ -50,9 +52,9 @@ Required source files:
 Verification sequence:
 
 1. Download the ISO and both checksum files from the official release directory over HTTPS.
-2. Obtain the Ubuntu CD-image signing key through Ubuntu's documented, authenticated keyring distribution. Do not trust a key copied from an arbitrary keyserver, forum or third-party mirror.
-3. Verify the detached GPG signature on `SHA256SUMS` using the authenticated Ubuntu CD-image keyring.
-4. Verify the ISO's SHA-256 digest against the signed checksum file.
+2. Ensure the Ubuntu archive keyring is installed from the trusted Ubuntu guest installation (package: `ubuntu-keyring`; keyring: `/usr/share/keyrings/ubuntu-archive-keyring.gpg`). If it is missing, install the package from the configured authenticated Ubuntu repositories before downloading or processing the ISO.
+3. Verify the detached signature on `SHA256SUMS` using the installed keyring: `gpgv --keyring /usr/share/keyrings/ubuntu-archive-keyring.gpg SHA256SUMS.gpg SHA256SUMS`. The command must report a good signature from the Ubuntu CD Image signing key. Do not accept a key obtained only from an unverified keyserver response.
+4. Verify the ISO digest against the authenticated checksum list: `sha256sum -c --ignore-missing SHA256SUMS`. The output for `xubuntu-26.04.1-minimal-amd64.iso` must be `OK`.
 5. Record the exact filename, digest, signature-verification result, download date and release URL.
 6. Do not mount or process the ISO if either signature or checksum verification fails.
 
