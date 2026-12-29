@@ -50,7 +50,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-026 | Storage floor | 30 GB minimum; 64 GB or more recommended; 128 GB SSD or higher preferred | Confirmed |
 | D-027 | Target graphics | Primarily Intel integrated graphics / Intel HD Graphics | Confirmed |
 | D-028 | Browser | Firefox is preinstalled by default; during setup users may keep Firefox, choose another supported browser or skip browser installation | Confirmed |
-| D-029 | Default applications | File manager, media player, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor; browser if selected; no office suite by default | Confirmed |
+| D-029 | Default applications | Firefox browser and VLC media player, plus file manager, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor; no office suite by default | Confirmed |
 | D-030 | Developer Pack | Optional, not installed by default | Confirmed |
 | D-031 | Live USB | Full temporary live desktop with an Install LawreayOS shortcut | Confirmed |
 | D-032 | Offline-first | Desktop and installed local functionality should work offline; repositories and downloads require connectivity | Confirmed |
@@ -102,6 +102,10 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-072 | Window control placement | Let users choose whether window controls appear on the left or right side of window title bars. | Confirmed; configuration implementation and theme consistency require validation |
 | D-073 | Window switching | Use the traditional `Alt + Tab` task switcher with window previews. A separate visual overview of all windows and workspaces is not required for the first release. | Confirmed; shortcut behaviour and preview usability require validation |
 
+
+| D-074 | Default browser | Firefox is preinstalled and ready to use by default. During installation, users may keep Firefox, choose another supported browser, or skip browser installation. | Confirmed; offline availability and installer choices require validation |
+| D-075 | Default media player | VLC Media Player is the preinstalled default media player, prioritizing broad media-format support and ease of use. | Confirmed; offline codec availability and resource use require validation |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:
@@ -126,6 +130,3 @@ When a decision changes:
 3. Update README.md and any affected design documents.
 4. Identify compatibility, migration and maintenance consequences.
 5. Do not silently rewrite a confirmed decision based on an unapproved suggestion.
-
-| D-074 | Default browser | Firefox is preinstalled and ready to use by default. During installation, users may keep Firefox, choose another supported browser, or skip browser installation. | Confirmed; offline availability and installer choices require validation |
-| D-075 | Default media player | VLC Media Player is the preinstalled default media player, prioritizing broad media-format support and ease of use. | Confirmed; offline codec availability and resource use require validation |
