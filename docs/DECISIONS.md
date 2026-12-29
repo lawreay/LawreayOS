@@ -149,6 +149,11 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-109 | Installation progress feedback | Show a progress indicator, current installation task, explanatory messages and access to installation logs. | Confirmed; progress accuracy, log access and usability require validation |
 | D-110 | Installation completion experience | Show successful completion, a clear restart option, instructions to remove installation media and concise first-boot guidance. Do not automatically download or install updates, drivers or additional applications during completion. | Confirmed; restart, media-removal guidance and first-boot handoff require validation |
 
+
+| D-111 | Accessibility support | Provide screen magnification, high contrast, adjustable text size, screen-reader support, keyboard navigation, visual alerts and accessibility shortcuts using established Linux technologies. Validate actual support in selected XFCE components and applications; do not promise unimplemented capabilities. | Confirmed; component compatibility and accessibility validation required |
+| D-112 | Keyboard shortcut policy | Use familiar standard Linux/XFCE keyboard shortcuts. Preserve the separately confirmed Super-key launcher mapping in D-082, but do not introduce a broad custom LawreayOS shortcut scheme or shortcut-remapping interface in the first release. | Confirmed; shortcut conflicts and keyboard accessibility require validation |
+| D-113 | Touchscreen support | Provide standard touchscreen input where supported by XFCE, Linux input drivers and individual applications. Defer touch-specific gestures, enlarged controls, an on-screen keyboard, tablet mode and automatic interface switching from the first release. | Confirmed; representative touchscreen compatibility requires validation |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:
