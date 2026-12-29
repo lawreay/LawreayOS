@@ -72,6 +72,14 @@ The confirmed desktop layout uses a top system panel for system controls, indica
 
 Implement these behaviours through XFCE configuration and maintained desktop components wherever practical. Avoid introducing a custom window manager or maintaining a fork solely to achieve visual consistency. Validate keyboard accessibility, focus behaviour, multi-monitor layout, theme consistency and resource use on the minimum hardware target.
 
+### Window snapping and virtual workspaces
+
+Retain conventional movable and resizable windows. Add enhanced snap layouts so users can arrange multiple windows without adopting mandatory automatic tiling. Prefer maintained XFCE-compatible components and existing window-manager capabilities; do not introduce a custom window manager solely to implement snapping.
+
+Provide visual virtual workspaces with previews, user-defined workspace names and application grouping. Keep workspace navigation discoverable and usable with both pointer and keyboard. Advanced application-specific workspace rules and automation are outside the first-release scope.
+
+Validate snapping across supported display resolutions, keyboard operation, focus behaviour, multi-monitor use, workspace switching, application grouping, and idle/active memory and graphics overhead on the 4 GB minimum target. Ensure the features degrade gracefully if an optional desktop component is unavailable.
+
 ### LawreayOS experience applications
 
 Custom desktop applications should be thin clients over established system services.
