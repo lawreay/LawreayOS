@@ -67,6 +67,9 @@ LawreayOS will use **XFCE as its desktop environment**, heavily customized to pr
 - Minimal animations.
 - Running application indicators.
 - Consistent icons and system controls.
+- A top system panel for system controls, indicators and the clock, paired with a bottom application dock.
+- User-configurable window control placement on the left or right side of window title bars.
+- Traditional `Alt + Tab` window switching with window previews.
 
 The design should remain lightweight. Visual effects must not compromise performance on supported hardware.
 

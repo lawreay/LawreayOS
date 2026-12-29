@@ -62,6 +62,12 @@ XFCE is the confirmed desktop foundation. The project may configure panels, them
 
 Do not assume every XFCE component must be replaced. Prefer the smallest set of customizations that delivers the desired user experience without creating a permanent fork.
 
+### Panel, dock and window interaction
+
+The confirmed desktop layout uses a top system panel for system controls, indicators and the clock, paired with a separate bottom application dock. Keep the dock fixed and lightweight, with minimal animation and running-application indicators as already specified. Window control buttons must be configurable for left- or right-side placement. Use the traditional `Alt + Tab` task switcher with window previews; a separate all-windows/workspaces overview is not part of the first-release requirement.
+
+Implement these behaviours through XFCE configuration and maintained desktop components wherever practical. Avoid introducing a custom window manager or maintaining a fork solely to achieve visual consistency. Validate keyboard accessibility, focus behaviour, multi-monitor layout, theme consistency and resource use on the minimum hardware target.
+
 ### LawreayOS experience applications
 
 Custom desktop applications should be thin clients over established system services.

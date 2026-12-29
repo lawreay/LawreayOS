@@ -95,7 +95,18 @@ The target ISO size is 4 GB maximum. Treat this as an engineering target rather 
 
 Selected Windows and Android compatibility packages are intended to be available on the ISO for offline installation, but their runtimes remain optional and must not start by default. Validate Wine installation and basic lifecycle behaviour offline. Do not advertise Android runtime compatibility until a specific runtime has passed kernel, graphics, memory and supported-hardware testing; Waydroid remains a candidate, not a confirmed implementation.
 
-## 8. Release artifacts
+## 8. Desktop experience validation
+
+Before publishing a stable ISO, validate the configured XFCE desktop:
+- The top system panel and bottom application dock appear in the intended positions and remain usable at supported display resolutions.
+- Window control placement can be changed between left and right and remains consistent across supported window themes.
+- `Alt + Tab` displays open-window previews and supports reliable keyboard navigation, including when multiple applications and workspaces are active.
+- Dock and panel behaviour remains responsive on the 4 GB minimum target; visual effects must not introduce unacceptable memory or graphics overhead.
+- Multi-monitor, display scaling, focus and accessibility behaviour are checked on representative hardware.
+
+A visual match in a screenshot is not sufficient evidence of usability or performance.
+
+## 9. Release artifacts
 
 The release process should eventually publish:
 - ISO image.
