@@ -165,4 +165,7 @@ When a decision changes:
 3. Update README.md and any affected design documents.
 4. Identify compatibility, migration and maintenance consequences.
 5. Do not silently rewrite a confirmed decision based on an unapproved suggestion.
-
+ 
+| D-105 | Unsupported hardware guidance | Detect unsupported or partially supported hardware and provide clear explanations, diagnostic information and practical troubleshooting suggestions. Do not automatically install or replace drivers in the first release; driver changes remain user-authorized. | Confirmed; hardware detection coverage and guidance require validation |
+| D-106 | Printer and scanner support | Provide automatic printer and scanner detection and configuration through established Linux infrastructure, primarily CUPS for printing and SANE-compatible tooling for scanning. Report unsupported devices clearly; do not promise universal compatibility. | Confirmed; device discovery, driver availability and supported hardware require validation |
+| D-107 | Adaptive laptop power management | Provide automatic AC/battery power profiles, screen dimming and configurable idle behaviour, with manual override. Use established Linux power-management services rather than custom CPU or thermal tuning. | Confirmed; profile transitions, battery behaviour and hardware coverage require validation |
