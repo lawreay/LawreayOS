@@ -1,13 +1,11 @@
-> **Project ownership:** Lawreay Desktop is an independent personal project owned by **Lawrence Phuka Chikapa**.  
+> **Project:** Lawreay Desktop — an independent personal project owned by **Lawrence Phuka Chikapa**.  
 > **Owner:** [Lawrence Phuka Chikapa](https://github.com/lawreay) · **GitHub:** [github.com/lawreay](https://github.com/lawreay) · **Portfolio:** [lawreay.github.io/portfolio](https://lawreay.github.io/portfolio/)  
-> **Project repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS)  
-> LawreayOS is not owned, sponsored, endorsed, or governed by any school, university, employer, organisation, company, association, or external group. Rights in original project materials are reserved; no separate reuse or distribution licence is granted unless expressly published by the owner. Public GitHub access remains subject to GitHub's applicable terms and permissions. Third-party components remain subject to their respective owners' licences. See [COPYRIGHT.md](COPYRIGHT.md) for the full policy.
-
-# LawreayOS
+> **Repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS) (repository name retained for history)  
+> Lawreay Desktop is not affiliated with or endorsed by any school, university, employer, organisation, company, association, Ubuntu, Canonical, Xubuntu or XFCE. Original project materials remain subject to the project's ownership and permission policy; third-party components remain subject to their respective licences. See [COPYRIGHT.md](COPYRIGHT.md) for details.
 
 # Lawreay Desktop Product Roadmap
 
-**Current status:** Phase 1 — foundation and architecture baseline
+**Current status:** Phase 1 — documentation baseline and scaffold prepared; VM validation pending
 **Release dates:** Not committed
 
 This roadmap describes the current desktop customization product. The historical independent-distribution plan is preserved in [archive](archive/LAWREAYOS-DISTRIBUTION-PLAN.md).
