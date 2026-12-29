@@ -92,6 +92,10 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-063 | Interrupted update recovery | Detect interrupted package operations on the next boot and guide the user through APT recovery. Do not automatically run repair commands or roll back the system during startup. | Confirmed; detection and recovery flow require implementation and testing |
 | D-064 | Recovery interface | Provide a graphical recovery assistant as the standard path, with an advanced terminal option. Both paths must use supported APT recovery mechanisms and require administrator authorization for privileged actions. | Confirmed; interface, authorization and command handling require implementation and testing |
 
+| D-065 | Boot menu | Use a simple LawreayOS-branded boot menu on Ubuntu's existing boot infrastructure, offering Start LawreayOS Live, Install LawreayOS, Safe graphics mode and Memory test. | Confirmed; boot configuration and hardware validation required |
+| D-066 | Live boot default | Automatically start the Live desktop after a 10-second countdown when the user makes no selection; a manual selection cancels the countdown. | Confirmed; boot behaviour requires implementation and testing |
+| D-067 | Live session login | Automatically log in to the temporary Live desktop without requesting credentials. Installed-system account creation and login security remain unchanged. | Confirmed; session configuration and security validation required |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:
