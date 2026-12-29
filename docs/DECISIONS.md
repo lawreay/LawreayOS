@@ -98,6 +98,9 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-068 | Offline installation | The standard installation must complete without an internet connection. The ISO must contain all packages required for the standard installation; internet access remains optional for updates and additional software. | Confirmed; offline installation must be validated |
 | D-069 | ISO size target | Target a maximum ISO size of 4 GB. Treat this as an engineering target, not an absolute limit that justifies removing essential offline installation functionality; measure the actual package set and optimize before release. | Confirmed; image-size measurement required |
 | D-070 | Offline compatibility packages | Include the selected Windows and Android compatibility packages on the installation media so users can install the support offline when needed. Keep runtime installation optional rather than enabling or running compatibility services by default. Wine is the planned Windows compatibility layer; the Android runtime remains unselected pending feasibility validation and may be hardware-gated or deferred. | Confirmed requirement; package selection and Android runtime feasibility unresolved |
+| D-071 | Desktop panel and dock layout | Use a top system panel for system controls, indicators and the clock, with a separate bottom application dock. | Confirmed; XFCE configuration and usability validation required |
+| D-072 | Window control placement | Let users choose whether window controls appear on the left or right side of window title bars. | Confirmed; configuration implementation and theme consistency require validation |
+| D-073 | Window switching | Use the traditional `Alt + Tab` task switcher with window previews. A separate visual overview of all windows and workspaces is not required for the first release. | Confirmed; shortcut behaviour and preview usability require validation |
 
 ## Proposed or unresolved items
 
