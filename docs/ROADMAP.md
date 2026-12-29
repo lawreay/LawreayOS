@@ -8,7 +8,7 @@
 **Current status:** Planning and requirements definition  
 **Release dates:** Not committed
 
-This roadmap describes sequencing and decision gates. A listed feature is not implemented merely because it appears here.
+This roadmap describes sequencing and decision gates. A listed feature is not implemented merely because it appears here. The proposed first-bootable-image boundary and LawreayOS 1.0 scope are defined in [MVP-SPEC.md](MVP-SPEC.md); that specification remains a review draft until approved.
 
 ## Phase 0: Requirements and feasibility
 
@@ -22,16 +22,17 @@ This roadmap describes sequencing and decision gates. A listed feature is not im
 - Define repository, package signing and update operations.
 - Decide privacy and diagnostic policy.
 
-**Exit gate:** Architecture, first-release scope, security model and test strategy reviewed and approved.
+**Exit gate:** The proposed [MVP specification](MVP-SPEC.md), architecture constraints, security model and test strategy are reviewed and explicitly approved. No distribution build begins before this gate.
 
 ## Phase 1: Bootable foundation
 
 - Establish a reproducible build environment.
-- Build a bootable Ubuntu LTS-based development image.
-- Configure XFCE and the initial LawreayOS identity.
-- Verify UEFI, Legacy BIOS and Secure Boot paths on supported hardware.
-- Verify networking, audio, graphics, suspend/resume and power behaviour.
-- Record ISO size, idle resource use and known hardware limitations.
+- Build the first bootable Ubuntu 26.04 LTS-based development image using the scope in [MVP-SPEC.md](MVP-SPEC.md).
+- Configure XFCE and the initial LawreayOS identity without forking desktop components.
+- Verify UEFI, Legacy BIOS and Secure Boot paths on available reference hardware; record untested paths explicitly.
+- Verify networking, audio, graphics, keyboard, pointer, suspend/resume and power behaviour.
+- Record package manifest, build inputs, ISO size, idle resource use and known hardware limitations.
+- Keep custom launcher, Settings, application manager, Wine and Developer Pack outside this first-image milestone.
 
 **Exit gate:** Repeatable image build and reliable live boot on the initial hardware matrix.
 
