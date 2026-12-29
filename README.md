@@ -439,6 +439,7 @@ The repository maintains detailed engineering and governance documents:
 - [Documentation index](docs/README.md).
 - [Confirmed decision register and unresolved questions](docs/DECISIONS.md).
 - [Preliminary architecture and component boundaries](docs/ARCHITECTURE.md).
+- [Proposed 1.0 MVP scope and first bootable image acceptance gates](docs/MVP-SPEC.md).
 - [Phased roadmap and exit gates](docs/ROADMAP.md).
 - [Security principles and open risks](docs/SECURITY.md).
 - [Stable release and support policy](docs/RELEASE.md).
