@@ -34,3 +34,8 @@ Copy the structure from [the ADR template](0000-template.md).
 - Superseded
 
 An ADR records a decision and its rationale. It does not prove the implementation is complete or validated.
+
+
+## Current proposals
+
+- [ADR-0001: First bootable image build approach](0001-first-image-build-approach.md) (Proposed).
