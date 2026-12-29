@@ -126,6 +126,10 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-091 | Office applications | Do not preinstall an office suite in the first release. Users may install LibreOffice or alternatives later through the package manager. This reaffirms the existing default-applications policy in D-029. | Confirmed; package availability requires validation |
 | D-092 | Everyday multimedia applications | Include a media player, music player, image viewer, screenshot tool, audio recorder and webcam utility in the default installation. Keep professional video editing, audio production, image-editing suites and streaming tools out of the default installation. | Confirmed; package selection, offline availability, licensing and resource use require validation |
 
+| D-093 | System monitoring | Provide detailed monitoring for CPU, RAM, storage, battery, running processes, network usage, supported hardware temperatures and resource graphs. | Confirmed; sensor coverage, permissions and 4 GB target resource use require validation |
+| D-094 | Screenshot utility | Support full-screen, active-window and selected-area screenshots. Defer screen recording, annotation, editing and sharing workflows from the first release. | Confirmed; capture modes, shortcuts and output handling require validation |
+| D-095 | System cleanup | Provide user-controlled cleanup for temporary files, trash and APT package cache, plus old-kernel cleanup and disk-usage analysis. Do not add aggressive automatic deletion or deep optimization. | Confirmed; safe deletion rules, privilege boundaries and recovery safeguards require validation |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:
