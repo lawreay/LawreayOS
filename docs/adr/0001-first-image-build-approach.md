@@ -78,7 +78,7 @@ This approval does **not** select a permanent production build toolchain, author
 
 Option A is the shortest path to a bootable prototype and uses an upstream XFCE image rather than layering a second desktop environment onto Ubuntu Desktop. It also provides the most favourable starting ISO size of the compared published images.
 
-This is prototype authorization, not proof that the 4 GB target will be met and not approval of a permanent production pipeline. Package additions, offline installer content and the final compressed image must be measured. The installer and firmware paths must be validated before any release decision.
+This is prototype authorization, not proof that the 6 GB engineering ceiling will be met and not approval of a permanent production pipeline. Package additions, offline installer content and the final compressed image must be measured. The installer and firmware paths must be validated before any release decision.
 
 ## Consequences
 
