@@ -1,11 +1,11 @@
-> **Project ownership:** LawreayOS is an independent personal project owned by **Lawrence Phuka Chikapa**.  
+> **Project:** Lawreay Desktop — an independent personal project owned by **Lawrence Phuka Chikapa**.  
 > **Owner:** [Lawrence Phuka Chikapa](https://github.com/lawreay) · **GitHub:** [github.com/lawreay](https://github.com/lawreay) · **Portfolio:** [lawreay.github.io/portfolio](https://lawreay.github.io/portfolio/)  
-> **Project repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS)  
-> LawreayOS is not owned, sponsored, endorsed, or governed by any school, university, employer, organisation, company, association, or external group. Rights in original project materials are reserved; no separate reuse or distribution licence is granted unless expressly published by the owner. Public GitHub access remains subject to GitHub's applicable terms and permissions. Third-party components remain subject to their respective owners' licences. See [COPYRIGHT.md](COPYRIGHT.md) for the full policy.
+> **Repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS) (repository name retained for history)  
+> Lawreay Desktop is not affiliated with or endorsed by any school, university, employer, organisation, company, association, Ubuntu, Canonical, Xubuntu or XFCE. Original project materials remain subject to the project's ownership and permission policy; third-party components remain subject to their respective licences. See [COPYRIGHT.md](COPYRIGHT.md) for details.
 
 # Repository Instructions for AI Agents and Contributors
 
-These instructions apply to the entire LawreayOS repository unless a more specific AGENTS.md is added in a subdirectory.
+These instructions apply to the entire Lawreay Desktop repository unless a more specific AGENTS.md is added in a subdirectory.
 
 ## 1. Source of truth
 
@@ -41,7 +41,7 @@ Do not invent answers to open planning questions. Update docs/DECISIONS.md when 
 - Prefer existing, maintained Ubuntu/Linux components over custom infrastructure.
 - Do not build a package manager, partitioning engine, bootloader, network stack, driver framework, or compatibility layer from scratch.
 - Keep the base installation lightweight and avoid unnecessary background services.
-- Separate LawreayOS-specific code from upstream Ubuntu and desktop components.
+- Separate Lawreay Desktop-specific code from upstream Ubuntu and desktop components.
 - Keep interfaces thin: custom UI should call established system services and tools rather than duplicate their responsibilities.
 - Design for maintainability by a small team and constrained hardware.
 - Avoid adding features to the first release without a clear user need and an agreed scope.
@@ -90,11 +90,11 @@ Do not claim tests passed unless they were actually run and their results inspec
 
 ## 7. Scope control
 
-The project is in requirements and feasibility work, with a narrowly authorized image-tool prototype under D-115. D-115 permits only the Option A integrity prototype using the authenticated Xubuntu Minimal source and the pinned, reviewed `livefs-editor` revision. It does not authorize a LawreayOS distribution build, package additions, installer customization, desktop implementation or a production build pipeline.
+The current product is Lawreay Desktop: a desktop customization layer for an existing Xubuntu LTS installation. It is not an independent Linux distribution. The previous ISO-building prototype and distribution roadmap are superseded by D-116 and must not be resumed.
 
-The Milestone A image scope in [docs/MVP-SPEC.md](docs/MVP-SPEC.md) remains proposed until explicitly approved by the project owner. Do not begin the Milestone A image build or broader implementation until that scope and its technical design are approved. A bounded D-115 integrity test is not approval of the full MVP specification.
+Phase 1 is limited to product documentation, architecture, reference-platform identification and a safe configuration scaffold. Do not build an ISO, customize an installer, create a package repository, replace APT, or add a custom kernel/bootloader. Use existing XFCE components. Do not implement custom launcher or settings engines in v1.0.
 
-Android runtime integration, broad Windows compatibility, a custom settings application, a custom APT frontend and installer customization carry substantial maintenance costs. Evaluate each against the 4 GB minimum target and the capacity of a small project team.
+The 4 GB RAM minimum remains a target requiring measurement, not a validated compatibility claim. Android runtime and Windows compatibility integrations are outside v1.0.
 
 ## 8. Completion reports
 

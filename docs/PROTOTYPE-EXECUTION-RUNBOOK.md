@@ -1,7 +1,7 @@
 # Prototype Execution Runbook
 
-**Status:** Engineering runbook for the bounded D-115 prototype.  
-**Applies to:** Xubuntu Minimal 26.04.1 AMD64 and the pinned `livefs-editor` revision in [ADR-0001](adr/0001-first-image-build-approach.md).  
+**Status:** Historical; superseded by D-116. Do not execute.  
+**Historical scope:** Xubuntu Minimal 26.04.1 AMD64 and the pinned `livefs-editor` revision in [ADR-0001](adr/0001-first-image-build-approach.md). This runbook is retained for traceability only.  
 **Last reviewed:** 2026-12-29.
 
 ## 1. Purpose and limits

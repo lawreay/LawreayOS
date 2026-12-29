@@ -1,13 +1,13 @@
-> **Project ownership:** LawreayOS is an independent personal project owned by **Lawrence Phuka Chikapa**.  
+> **Project:** Lawreay Desktop — an independent personal project owned by **Lawrence Phuka Chikapa**.  
 > **Owner:** [Lawrence Phuka Chikapa](https://github.com/lawreay) · **GitHub:** [github.com/lawreay](https://github.com/lawreay) · **Portfolio:** [lawreay.github.io/portfolio](https://lawreay.github.io/portfolio/)  
-> **Project repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS)  
-> LawreayOS is not owned, sponsored, endorsed, or governed by any school, university, employer, organisation, company, association, or external group. Rights in original project materials are reserved; no separate reuse or distribution licence is granted unless expressly published by the owner. Public GitHub access remains subject to GitHub's applicable terms and permissions. Third-party components remain subject to their respective owners' licences. See [COPYRIGHT.md](../COPYRIGHT.md) for the full policy.
+> **Repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS) (repository name retained for history)  
+> Lawreay Desktop is not affiliated with or endorsed by any school, university, employer, organisation, company, association, Ubuntu, Canonical, Xubuntu or XFCE. Original project materials remain subject to the project's ownership and permission policy; third-party components remain subject to their respective licences. See [COPYRIGHT.md](COPYRIGHT.md) for details.
 
-# LawreayOS Decision Register
+# Lawreay Desktop Decision Register
 
 This document records decisions explicitly confirmed by the project owner. It is not a list of implemented features.
 
-**Project status:** Planning and requirements definition  
+**Project status:** Lawreay Desktop v1.0; Phase 1 foundation in progress  
 **Last decision recorded:** 2026-12-29  
 **Canonical overview:** [README.md](../README.md)
 
@@ -154,7 +154,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-112 | Keyboard shortcut policy | Use familiar standard Linux/XFCE keyboard shortcuts. Preserve the separately confirmed Super-key launcher mapping in D-082, but do not introduce a broad custom LawreayOS shortcut scheme or shortcut-remapping interface in the first release. | Confirmed; shortcut conflicts and keyboard accessibility require validation |
 | D-113 | Touchscreen support | Provide standard touchscreen input where supported by XFCE, Linux input drivers and individual applications. Defer touch-specific gestures, enlarged controls, an on-screen keyboard, tablet mode and automatic interface switching from the first release. | Confirmed; representative touchscreen compatibility requires validation |
 | D-114 | Android runtime scope | Defer Android runtime implementation from LawreayOS 1.0. Do not include APK execution, Android app management or Android launcher integration in the first release. Preserve Android compatibility as a future feature for separate feasibility evaluation covering kernel, graphics, security, hardware, memory and ongoing maintenance. Android integration must not delay the first working ISO. | Confirmed; 1.0 exclusion |
-| D-115 | First image build prototype | Approve Option A only as a bounded prototype: use the official Xubuntu Minimal 26.04.1 AMD64 image and a reviewed, pinned livefs-editor revision. The first gate is a no-op/round-trip integrity test; only if it passes may a minimal harmless customization be attempted. If desktop ISO compatibility or integrity fails, stop and evaluate Option B (Canonical livecd-rootfs). This does not approve a permanent production build toolchain, full LawreayOS image customization or stable release build. | Confirmed; prototype authorization only; validation pending |
+| D-115 | First image build prototype | Historical authorization for a bounded Xubuntu Minimal/livefs-editor ISO integrity prototype. | Superseded by D-116; do not execute |
 
 ## Proposed or unresolved items
 
@@ -180,3 +180,29 @@ When a decision changes:
 3. Update README.md and any affected design documents.
 4. Identify compatibility, migration and maintenance consequences.
 5. Do not silently rewrite a confirmed decision based on an unapproved suggestion.
+
+
+## Current product direction
+
+### D-116 — Product pivot to Lawreay Desktop
+
+- **Date:** 2026-12-29
+- **Status:** Confirmed
+- **Decision:** Transform LawreayOS from a planned independent Linux distribution into **Lawreay Desktop**, a desktop customization and configuration layer for an existing supported Xubuntu LTS installation.
+- **Consequences:** Ubuntu/Xubuntu owns the kernel, boot process, drivers, installer, package management, system updates, security infrastructure and underlying services. Lawreay Desktop owns its desktop identity, theme assets, XFCE configuration, safe installation/restoration tooling and documentation.
+- **Supersedes:** The independent-distribution release model and associated image-build, installer-customization, custom APT repository and standalone ISO work. D-115's bounded image prototype authorization is superseded and must not be executed.
+- **Non-goals:** No custom kernel, bootloader, installer, package manager, application store, update repository, standalone ISO or independent OS release pipeline.
+- **Validation:** Confirm the exact Xubuntu LTS reference environment and verify configuration installation, repeatability, restoration and performance before release.
+
+### D-117 — Hybrid desktop visual direction
+
+- **Date:** 2026-12-29
+- **Status:** Confirmed
+- **Decision:** Use a modern hybrid visual direction: Windows-inspired productivity structure with Apple-inspired typography, spacing and interaction refinement.
+- **Defaults:** Dark theme; optional light theme; restrained blue accent; XFCE top system panel; fixed bottom application dock; minimal wallpaper; subtle, short transitions.
+- **Implementation:** Use existing XFCE components. Configure XFCE Application Finder for keyboard-first search and use XFCE Settings Manager. Do not build custom launcher or settings engines in v1.0.
+- **Validation:** Check contrast, keyboard navigation, display scaling, actual theme rendering and resource impact on the reference environment.
+
+### Active versus historical decisions
+
+D-116 changes the product boundary. Older decisions that concern producing and maintaining an independent Linux distribution, ISO, installer, package repository or update infrastructure are retained for historical traceability but are not active Lawreay Desktop v1.0 requirements. Where they conflict with D-116, D-116 takes precedence. Decisions about the XFCE desktop experience remain applicable only where they fit the new v1.0 boundary.
