@@ -146,3 +146,12 @@ Before publishing a stable ISO, verify that conventional windows remain movable 
 ## 14. Appearance and customization validation
 
 Before publishing a stable ISO, verify that dark mode is active by default on first boot and that users can switch among the supported built-in themes. Confirm that custom accent colours, including valid user-entered HEX values, persist across logout and reboot and are applied consistently to supported panels, dock elements, controls and settings. Test contrast and readability for user-selected colours, including clear warnings or safe fallbacks for combinations that reduce legibility. Verify that built-in and user-imported wallpapers can be selected and persist across sessions. Confirm that the first release does not add imported theme packs, icon packs, cursor themes or sound themes. Measure theme-switching responsiveness and resource use on the 4 GB minimum target.
+
+
+## 15. System monitoring, screenshots and cleanup validation
+
+Before publishing a stable ISO, verify that the monitoring interface reports CPU, memory, storage, battery, process and network information accurately, and displays resource graphs without excessive background CPU or memory use. Test temperature reporting on supported hardware and confirm that unsupported or inaccessible sensors are clearly identified as unavailable. Validate process-management permissions and ensure privileged actions require appropriate authorization.
+
+Verify that the screenshot utility captures the full screen, active window and selected area, saves output to the expected location and works offline. Confirm that screen recording, annotation, editing and sharing workflows are not included in the first-release default utility scope.
+
+Test temporary-file and trash cleanup, APT package-cache cleanup, disk-usage analysis and old-kernel cleanup. Confirm that cleanup previews explain what will be removed, privileged actions require authorization, the running kernel and required fallback kernel are preserved, and package state remains consistent. Verify that no aggressive automatic cleanup or generic deep-optimization feature runs in the background. Test on the 4 GB minimum target and record resource use.
