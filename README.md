@@ -61,11 +61,12 @@ LawreayOS will use **XFCE as its desktop environment**, heavily customized to pr
 
 - macOS-inspired visual appearance.
 - Clean typography and consistent spacing.
-- Dark and light themes.
-- Customizable accent colours.
+- Dark mode is the default appearance on first boot; users can switch themes in Settings.
+- Fully customizable accent colours, including custom HEX values.
 - Simple fixed application dock.
 - Minimal animations.
 - Running application indicators.
+- Multiple built-in themes and support for user-imported wallpapers.
 - Consistent icons and system controls.
 - A top system panel for system controls, indicators and the clock, paired with a bottom application dock.
 - Enhanced window snapping layouts for arranging multiple windows, while retaining traditional movable and resizable windows.

@@ -137,3 +137,8 @@ Before publishing a stable ISO, verify that pressing the Super key once opens th
 ## 13. Window snapping and workspace validation
 
 Before publishing a stable ISO, verify that conventional windows remain movable and resizable and that enhanced snap layouts arrange multiple windows predictably. Test pointer and keyboard interaction, focus handling, supported screen resolutions, and multi-monitor behaviour. Confirm that virtual workspaces provide visible previews, editable names and application grouping, and that users can switch between workspaces reliably. Advanced application-specific workspace automation is not required for the first release. Measure memory and graphics overhead on the 4 GB minimum target; do not accept desktop effects that make the core session unreliable.
+
+
+## 14. Appearance and customization validation
+
+Before publishing a stable ISO, verify that dark mode is active by default on first boot and that users can switch among the supported built-in themes. Confirm that custom accent colours, including valid user-entered HEX values, persist across logout and reboot and are applied consistently to supported panels, dock elements, controls and settings. Test contrast and readability for user-selected colours, including clear warnings or safe fallbacks for combinations that reduce legibility. Verify that built-in and user-imported wallpapers can be selected and persist across sessions. Confirm that the first release does not add imported theme packs, icon packs, cursor themes or sound themes. Measure theme-switching responsiveness and resource use on the 4 GB minimum target.
