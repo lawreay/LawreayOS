@@ -141,7 +141,15 @@ APT remains responsible for package state, dependency resolution and package rep
 - Keep the desktop usable when recovery cannot complete; report the failure and preserve diagnostic information for user-initiated support.
 - A separate recovery environment and automatic snapshots/rollback remain outside the first-release scope unless validation identifies a critical need.
 
-## 6. Resource and reliability constraints
+## 6. Offline installation media and compatibility packages
+
+The standard installation must complete without network access. The ISO must contain the packages required to install the standard desktop and its essential system functionality. Internet access may be used for updates and additional software, but must not be a prerequisite for completing the standard installation.
+
+The target ISO size is 4 GB maximum. This is an engineering target, not a hard constraint that overrides the offline-installation requirement. Measure the actual package set, remove unnecessary duplication and optimize compression. If essential offline functionality cannot fit within the target, document the measured size and trade-off rather than silently omitting required packages.
+
+Selected Windows and Android compatibility packages should be staged on the ISO so users can install supported compatibility features without internet access. These runtimes remain optional and must not be enabled or run by default. Wine is the planned Windows compatibility layer. The Android runtime is not selected; Waydroid remains a candidate pending kernel, graphics, hardware, memory and maintenance validation. Android support may be hardware-gated or deferred if it cannot meet the 4 GB minimum without degrading the core desktop.
+
+## 7. Resource and reliability constraints
 
 The minimum target is 4 GB RAM, with 8 GB or more recommended. The default system must remain useful on the minimum target.
 
@@ -154,7 +162,7 @@ Avoid:
 
 Measure idle RAM, boot time, storage footprint, application launch performance and memory pressure on real target devices. Do not infer performance from visual design or virtual-machine results.
 
-## 7. Open architecture decisions
+## 8. Open architecture decisions
 
 - Exact package sources and repository configuration for the Ubuntu 26.04 LTS base.
 - Detailed Ubuntu installer configuration and workflow validation.
@@ -164,10 +172,10 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 - Repository hosting and availability, signing-key provisioning/custody, CI environment configuration and permissions, revocation and key-transition runbooks, metadata publication, APT client trust configuration and expiry handling, and recovery testing.
 - Wine packaging and prefix lifecycle.
 - Android runtime feasibility and release scope.
-- ISO composition and offline package set.
+- Exact ISO package manifest and measured image size; the 4 GB maximum is an engineering target.
 - Diagnostics and telemetry policy.
 - Supported hardware and firmware matrix.
 
-## 8. Architecture decision rule
+## 9. Architecture decision rule
 
 Choose the option that minimizes long-term maintenance while meeting a confirmed user requirement. Custom code must have a clear owner, tests, update path and failure strategy. If an established component solves the problem adequately, prefer integrating it over rebuilding it.
