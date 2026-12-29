@@ -194,3 +194,12 @@ Before publishing a stable ISO, test the supported hardware matrix on real syste
 Validate printer and scanner discovery and configuration using CUPS and SANE-compatible tooling across representative USB and network devices. Record unsupported models and missing firmware or drivers; do not claim universal peripheral compatibility.
 
 On supported laptops, test automatic AC-to-battery and battery-to-AC profile transitions, screen dimming, configurable idle behaviour and manual profile override. Confirm that power-management behaviour uses established system services, does not interfere with suspend/resume or thermal safety, and does not introduce unnecessary background load. Record hardware-specific limitations.
+
+
+## Accessibility, keyboard and touchscreen validation
+
+Before publishing a stable ISO, test screen magnification, high-contrast settings, adjustable text size, screen-reader operation, keyboard navigation, visual alerts and accessibility shortcuts across the selected XFCE desktop and core applications. Verify that settings persist and that accessibility features remain usable with the dark default theme and user-selected accent colours. Record unsupported applications or workflows; do not describe partially supported features as complete.
+
+Verify familiar Linux/XFCE keyboard shortcuts and confirm that the defined Super-key launcher shortcut works without breaking standard desktop, application or accessibility shortcuts. The first release does not require a broad custom shortcut scheme or remapping interface.
+
+On representative touchscreen hardware, test ordinary pointer/touch input in the desktop and supported applications. Clearly document hardware or application limitations. Do not require touch-specific gestures, enlarged touch controls, an on-screen keyboard, tablet mode or automatic interface switching for the first release.
