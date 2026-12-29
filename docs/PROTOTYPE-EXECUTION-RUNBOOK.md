@@ -66,7 +66,7 @@ Pinned `livefs-editor` revision:
 
 `118cf3cdc2c5f7ef05061ddc4d76cc16f2fd439c`
 
-Repository: `https://github.com/mwhudson/livefs-editor`
+Repository: `https://github.com/ubuntu/livefs-editor` (the original project URL redirects to this repository).
 
 The reviewed source identifies the command entry point as `livefs_edit.__main__:main`. The tool requires Linux, root privileges, and external utilities including `xorriso` and `mksquashfs`. Some operations require Debian Python bindings and GPG; Ubuntu release initrds may require LZ4 tooling.
 
@@ -76,12 +76,12 @@ Execution safeguards:
 
 - Run only inside the disposable, dedicated VM.
 - Use the exact pinned revision, not an unpinned default branch.
-- Review the complete source and dependency versions before execution.
+- Review the complete source and dependency versions before execution. The pinned source exposes `shell` and `python` actions that execute arbitrary commands/code in the privileged build process. Treat every action YAML file as executable root-level input; review it before use.
 - Do not provide credentials, signing keys, personal files or unrelated host directories to the tool.
 - Keep source and destination paths separate. Never overwrite the authenticated source ISO.
 - Preserve logs and the exact action YAML used for each test.
 - Confirm all loop devices and mounts are released after every run.
-- Do not use package-install or repository-modification actions during the first integrity tests.
+- Use only the explicitly documented `cp` action for the harmless marker test. Do not use `shell`, `python`, package-install, snap, repository-modification or kernel actions during the integrity tests.
 
 ## 5. Important no-op limitation
 
@@ -93,24 +93,60 @@ The integrity gate is split into two explicit tests:
 
 ### Test A: no-change mount and cleanup
 
-- Run the tool against the authenticated source without modifying actions.
-- Confirm that it identifies and mounts the live filesystem read-only.
-- Confirm that the overlay remains unchanged and the tool reports no changes.
+The command-line entry point requires at least one action argument. An empty action list must therefore be supplied through YAML. The YAML file must contain the literal empty list `[]`; a blank file is parsed as `null` and is not valid for this test.
+
+Create `actions-noop.yaml` containing exactly:
+
+```yaml
+[]
+```
+
+Run the tool as root, using the absolute path to the pinned virtual-environment executable:
+
+```bash
+sudo /absolute/path/to/venv/bin/livefs-edit \
+  "$SOURCE_ISO" \
+  "$WORKDIR/noop-output.iso" \
+  --action-yaml "$WORKDIR/actions-noop.yaml"
+```
+
+- Confirm that it identifies and mounts the live filesystem read-only and creates its temporary overlay.
+- Confirm that the overlay remains unchanged and the tool reports `no changes!`.
+- Confirm that no destination ISO is created. This is expected because the pinned `repack()` implementation returns before invoking ISO reconstruction when the overlay is unchanged.
 - Confirm that all mounts and loop devices are cleaned up.
 - Confirm that the source ISO digest is unchanged.
-- Record this as a mount/inspection test only. No output ISO is expected.
+- Record this as a mount/inspection/cleanup test only. It does not exercise ISO reconstruction or prove that the output boots.
 
 ### Test B: isolated test-only repack
 
 Only after Test A succeeds:
 
-- Create a dedicated action that adds one clearly named, harmless marker file to the ISO filesystem. The marker must not alter boot configuration, installer configuration, package state or system services.
-- Use a separate destination filename. Never overwrite the source.
-- Record the exact action file, tool revision, source digest and output digest.
-- Inspect the output ISO structure and compare its boot metadata, EFI boot files, BIOS boot files, kernel/initrd and installer filesystem against the source.
-- Boot the output in UEFI and Legacy BIOS virtual machines where supported.
-- Confirm that the live environment reaches the desktop and that the marker is present.
-- Remove the marker in a subsequent test image or discard the test output entirely. It must never become a LawreayOS package or release artifact.
+1. Create a plain text marker file in the disposable work directory. Its contents should identify it as a prototype-only test marker.
+2. Create `actions-marker.yaml` with one `cp` action. Use the marker file's absolute path for `source` and the following destination:
+
+```yaml
+- name: cp
+  source: /absolute/path/to/marker.txt
+  dest: new/iso/.lawreayos-prototype-marker
+```
+
+The pinned `cp` action accepts absolute source paths and interprets the relative destination inside the temporary image workspace. This changes only a harmless file in the ISO root; it must not alter boot configuration, installer configuration, package state or system services.
+
+Run the tool with a distinct output path:
+
+```bash
+sudo /absolute/path/to/venv/bin/livefs-edit \
+  "$SOURCE_ISO" \
+  "$WORKDIR/marker-roundtrip.iso" \
+  --action-yaml "$WORKDIR/actions-marker.yaml"
+```
+
+3. Confirm that the tool actually invokes ISO reconstruction and produces the destination file.
+4. Record the exact action file, tool revision, source digest and output digest.
+5. Inspect the output ISO structure and compare its boot metadata, EFI boot files, BIOS boot files, kernel/initrd and installer filesystem against the source.
+6. Boot the output in UEFI and Legacy BIOS virtual machines where supported.
+7. Confirm that the live environment reaches the desktop and that the marker is present.
+8. Discard the test output after recording evidence. The marker must never become a LawreayOS package or release artifact.
 
 This test-only marker is a controlled mechanism to exercise repacking, not a product customization. It does not relax D-115's prohibition on adding LawreayOS packages before the integrity gate passes.
 
