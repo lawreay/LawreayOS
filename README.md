@@ -240,7 +240,7 @@ Core functionality must work offline, including:
 
 Internet connectivity will be required for online downloads, repositories, and online services.
 
-Standard installation must complete without an internet connection. The ISO must include all packages required for that installation. The target ISO size is 4 GB maximum, treated as an engineering target rather than a reason to remove essential offline functionality. Measure the actual package set and optimize before release.
+Standard installation must complete without an internet connection. The ISO must include all packages required for that installation. The ISO engineering ceiling is 6 GB maximum. This is a ceiling, not a target size or a reason to add unnecessary packages. The standard installation must remain fully offline-capable; measure the actual package set and optimize before release.
 
 Selected Windows compatibility packages may be included on the ISO for offline installation if the measured image and resource budgets permit. Wine remains optional and must not start by default. Android runtime packages and APK support are excluded from the 1.0 ISO under D-114.
 
