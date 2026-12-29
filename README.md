@@ -449,3 +449,12 @@ The decision register is the canonical record of confirmed planning decisions. P
 ## Copyright and Ownership
 
 LawreayOS is an independently owned personal project. Read the [Copyright and Ownership Policy](COPYRIGHT.md) before reusing project materials. Third-party components remain subject to their respective licences.
+
+
+## System Monitoring and Maintenance
+
+The first release will provide a detailed system-monitoring experience covering CPU, memory, storage, battery, running processes, network usage, hardware temperatures where supported, and resource graphs. Temperature readings must be reported as unavailable when hardware or drivers do not expose reliable sensors; do not invent readings.
+
+The screenshot utility will support full-screen, active-window and selected-area capture. Screen recording, annotation, editing and sharing workflows are excluded from the first release.
+
+System maintenance will include user-controlled temporary-file and trash cleanup, APT package-cache cleanup, old-kernel cleanup and disk-usage analysis. Explain what will be removed before privileged cleanup, preserve the currently running and required fallback kernels, and avoid aggressive automatic deletion or generic one-click optimization.
