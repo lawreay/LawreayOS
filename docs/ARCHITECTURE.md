@@ -271,3 +271,12 @@ Keep personal-file backup separate from operating-system recovery. First-release
 - Use established Linux printing and scanning infrastructure: CUPS for printing and SANE-compatible tooling for scanning. Automatically discover and configure devices where supported, and clearly identify unsupported devices or missing drivers.
 - Provide adaptive laptop power management using established Linux services. Switch between AC and battery profiles automatically, support screen dimming and configurable idle behaviour, and allow manual profile override.
 - Do not build custom CPU-frequency, thermal-management or device-driver subsystems for the first release. Avoid promising compatibility beyond the tested hardware and peripheral matrix.
+
+
+## 15. Accessibility, keyboard and touchscreen input
+
+Use established Linux accessibility services and supported XFCE/application capabilities for screen magnification, high contrast, adjustable text size, screen-reader support, keyboard navigation, visual alerts and accessibility shortcuts. Select components based on compatibility with the Ubuntu 26.04 LTS base and the 4 GB minimum target. Do not claim end-to-end accessibility for an application or workflow until it has been tested; document gaps and limitations.
+
+Use familiar Linux/XFCE keyboard shortcuts and avoid a parallel shortcut-management system. Preserve the specific Super-key launcher behaviour already defined for the application launcher, while avoiding a broad set of custom global shortcuts or a shortcut-remapping interface in the first release. Check for conflicts with firmware, desktop, application and accessibility shortcuts.
+
+Support ordinary touchscreen input through existing Linux input drivers, XFCE and individual applications where available. Do not create a separate tablet shell or automatic desktop-mode switch. Touch-specific gesture systems, enlarged touch-only controls and a bundled on-screen keyboard are outside the first-release scope unless a concrete supported workflow requires them.
