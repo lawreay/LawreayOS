@@ -3,11 +3,11 @@
 > **Project repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS)  
 > LawreayOS is not owned, sponsored, endorsed, or governed by any school, university, employer, organisation, company, association, or external group. Rights in original project materials are reserved; no separate reuse or distribution licence is granted unless expressly published by the owner. Public GitHub access remains subject to GitHub's applicable terms and permissions. Third-party components remain subject to their respective owners' licences. See [COPYRIGHT.md](../COPYRIGHT.md) for the full policy.
 
-# LawreayOS Decision Register
+# Lawreay Desktop Decision Register
 
 This document records decisions explicitly confirmed by the project owner. It is not a list of implemented features.
 
-**Project status:** Planning and requirements definition  
+**Project status:** Product pivot confirmed; Phase 1 foundation in progress  
 **Last decision recorded:** 2026-12-29  
 **Canonical overview:** [README.md](../README.md)
 
