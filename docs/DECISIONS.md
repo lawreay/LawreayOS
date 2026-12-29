@@ -95,6 +95,9 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-065 | Boot menu | Use a simple LawreayOS-branded boot menu on Ubuntu's existing boot infrastructure, offering Start LawreayOS Live, Install LawreayOS, Safe graphics mode and Memory test. | Confirmed; boot configuration and hardware validation required |
 | D-066 | Live boot default | Automatically start the Live desktop after a 10-second countdown when the user makes no selection; a manual selection cancels the countdown. | Confirmed; boot behaviour requires implementation and testing |
 | D-067 | Live session login | Automatically log in to the temporary Live desktop without requesting credentials. Installed-system account creation and login security remain unchanged. | Confirmed; session configuration and security validation required |
+| D-068 | Offline installation | The standard installation must complete without an internet connection. The ISO must contain all packages required for the standard installation; internet access remains optional for updates and additional software. | Confirmed; offline installation must be validated |
+| D-069 | ISO size target | Target a maximum ISO size of 4 GB. Treat this as an engineering target, not an absolute limit that justifies removing essential offline installation functionality; measure the actual package set and optimize before release. | Confirmed; image-size measurement required |
+| D-070 | Offline compatibility packages | Include the selected Windows and Android compatibility packages on the installation media so users can install the support offline when needed. Keep runtime installation optional rather than enabling or running compatibility services by default. Wine is the planned Windows compatibility layer; the Android runtime remains unselected pending feasibility validation and may be hardware-gated or deferred. | Confirmed requirement; package selection and Android runtime feasibility unresolved |
 
 ## Proposed or unresolved items
 
@@ -104,7 +107,7 @@ The following are not approved decisions:
 - Detailed official repository operations, including GitHub Actions Environment protections, annual rotation, revocation, encrypted offline backup/recovery, metadata publication and operational runbooks. Signing-key custody, key-transition policy, APT key isolation, expired-metadata rejection, restricted-key recovery and master-key emergency trust reset are decided, but their procedures and client behaviour remain to be implemented and tested.
 - Validation of GitHub Pages and GitHub Releases limits, publication automation, repository size and expected download traffic.
 
-- Exact ISO size and offline package contents.
+- Exact ISO package manifest and measured image size; the 4 GB maximum is a target, not a release blocker if essential offline functionality requires a documented exception.
 - Exact XFCE components and default application selections.
 - Whether Waydroid can be supported reliably within the 4 GB minimum; Android support may need to be deferred or hardware-gated.
 - Windows application compatibility scope and validation matrix.
