@@ -118,6 +118,14 @@ BitLocker, device encryption, firmware quirks and unusual partition layouts requ
 - The Live desktop uses automatic login because it is a temporary demonstration and installation environment. This setting must not weaken the installed system's password and account policy.
 - Validate menu entries, timeout behaviour, keyboard navigation, UEFI, Legacy BIOS and Secure Boot on supported test systems.
 
+### Application launcher
+
+The launcher should be a centered, searchable interface integrated with the XFCE desktop. Search is limited in the first release to installed applications, system settings and relevant system actions. Do not add file-content indexing or a universal-search daemon to the initial system.
+
+When the search field is empty, show favourites and recently used applications prominently, while providing access to the full installed-application list. Prefer existing desktop application metadata and lightweight usage tracking over a new indexing service. Any usage history must have a clear reset path and must not collect or transmit telemetry.
+
+Validate keyboard-first operation, focus handling, accessibility, multi-monitor placement, startup responsiveness and memory use on the 4 GB minimum target. The launcher must remain usable when search providers fail; application browsing should not depend on network access.
+
 ## 5. Updates and package trust
 
 APT is the confirmed package-management foundation. A custom application manager may present a user-friendly interface, but package trust and dependency handling remain the responsibility of established package infrastructure.
