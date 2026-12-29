@@ -182,11 +182,11 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 - Diagnostics and telemetry policy.
 - Supported hardware and firmware matrix.
 
+### Default browser and media player
+
+Firefox is the default preinstalled browser. The installation experience may retain Firefox, select another supported browser, or skip browser installation. The standard offline installation must remain completable without network access; any browser alternative presented as immediately installable must be available from the installation media. VLC Media Player is the default preinstalled media player. Validate codec availability, licensing/distribution constraints, playback of common formats, and resource use on the minimum hardware target.
+
 ## 9. Architecture decision rule
 
 Choose the option that minimizes long-term maintenance while meeting a confirmed user requirement. Custom code must have a clear owner, tests, update path and failure strategy. If an established component solves the problem adequately, prefer integrating it over rebuilding it.
 
-
-### Default browser and media player
-
-Firefox is the default preinstalled browser. The installation experience may retain Firefox, select another supported browser, or skip browser installation. The standard offline installation must remain completable without network access; any browser alternative presented as immediately installable must be available from the installation media. VLC Media Player is the default preinstalled media player. Validate codec availability, licensing/distribution constraints, playback of common formats, and resource use on the minimum hardware target.
