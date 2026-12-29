@@ -76,14 +76,14 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-047 | First-release base | The first LawreayOS release will be based on Ubuntu 26.04 LTS. The project must validate its customized XFCE image against the 4 GB minimum RAM target before making that hardware requirement a release claim. | Confirmed; performance validation required |
 | D-048 | Installer engine | Use Ubuntu's existing installer for the first release rather than Calamares or a custom installer. Validate all required installation workflows against the customized Ubuntu 26.04 LTS image. | Confirmed; workflow validation required |
 | D-049 | LawreayOS package distribution | Maintain an official LawreayOS APT repository for LawreayOS-specific packages. Continue using Ubuntu repositories for the Ubuntu base and upstream packages. Repository metadata and packages must be authenticated and verified through APT. | Confirmed; operational design required |
-| D-050 | Repository hosting | Use GitHub Pages to serve the static LawreayOS APT repository over HTTPS. Use GitHub Releases for versioned release artifacts such as ISO images, checksums, signatures and release notes. Validate hosting limits, publication workflow, repository indexing and signed-metadata verification before production. | Confirmed; capacity and workflow validation required |
+| D-050 | Repository hosting | Use GitHub Pages to serve the static LawreayOS APT repository over HTTPS. Use GitHub Releases for versioned release artifacts such as ISO images, checksums, signatures and release notes. Validate hosting limits, publication workflow, repository indexing and signed-metadata verification before production. | Confirmed; capacity and workflow validation required |\n| D-051 | Repository signing keys | Keep the master repository-signing private key offline. Use a separate, restricted signing key for routine repository publication. Define secure provisioning, access controls, rotation, revocation, backup and recovery procedures before production. | Confirmed; operational design required |
 
 ## Proposed or unresolved items
 
 The following are not approved decisions:
 
 - Detailed configuration and validation of Ubuntu's existing installer, including supported installation workflows.
-- Detailed official repository operations, including signing-key custody, rotation/revocation, metadata publication and recovery.
+- Detailed official repository operations, including restricted signing-key provisioning, rotation/revocation, metadata publication, backup and recovery.
 - Validation of GitHub Pages and GitHub Releases limits, publication automation, repository size and expected download traffic.
 
 - Exact ISO size and offline package contents.
