@@ -48,7 +48,7 @@ The intended user experience is:
 - Restart notice when required.
 - Clear distinction between Ubuntu updates and LawreayOS-specific updates.
 
-The repository hosting direction is confirmed: GitHub Pages will serve the static LawreayOS APT repository, while GitHub Releases will distribute versioned release artifacts. The master repository-signing private key must remain offline; a separate restricted signing key will be used for routine repository publication. Key provisioning, custody roles, rotation, revocation, backup, recovery, repository metadata, publishing automation and hosting-capacity validation remain unresolved.
+The repository hosting direction is confirmed: GitHub Pages will serve the static LawreayOS APT repository, while GitHub Releases will distribute versioned release artifacts. The master repository-signing private key must remain offline; a separate restricted signing key will be used for routine repository publication. Routine package publication may run through a protected CI workflow with tightly scoped signing access. Official releases require manual approval. Key provisioning, custody roles, rotation, revocation, backup, recovery, detailed CI protections, repository metadata and hosting-capacity validation remain unresolved.
 
 ## 5. LTS upgrades
 
@@ -76,4 +76,4 @@ The release process should eventually publish:
 - Supported hardware and installation limitations.
 - Support lifecycle information.
 
-The signing-key model is confirmed, but artifact-signing details and publishing automation are still to be designed. GitHub Pages and GitHub Releases capacity and workflow limits must be validated before relying on them for production distribution.
+The signing-key model and protected CI direction are confirmed, but the workflow implementation, artifact-signing details, access protections and manual release-approval process are still to be designed. GitHub Pages and GitHub Releases capacity and workflow limits must be validated before relying on them for production distribution.
