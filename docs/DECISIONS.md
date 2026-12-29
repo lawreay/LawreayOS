@@ -119,6 +119,10 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-085 | Window snapping | Retain traditional movable and resizable windows, and add enhanced snap layouts for arranging multiple windows. Do not require automatic tiling. Prefer existing XFCE-compatible components over a custom window manager. | Confirmed; snapping behaviour, keyboard access and resource use require validation |
 | D-086 | Virtual workspaces | Provide visual virtual workspaces with previews, user-defined names and application grouping. Defer advanced application-specific workspace automation from the first release. | Confirmed; workspace navigation, application grouping and performance require validation |
 
+| D-087 | Default appearance | Use dark mode as the default appearance on first boot. Do not add a first-boot appearance questionnaire; appearance changes remain available in Settings. | Confirmed; theme consistency and readability require validation |
+| D-088 | Accent colour customization | Allow fully customizable desktop accent colours, including user-entered HEX values, and apply them consistently across supported desktop components. | Confirmed; contrast, persistence and component coverage require validation |
+| D-089 | Themes and wallpapers | Provide multiple built-in themes and support user-imported wallpapers. Defer imported third-party theme packs, icon packs, cursor themes and sound themes from the first release. | Confirmed; theme switching, wallpaper handling and resource use require validation |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:
@@ -144,7 +148,3 @@ When a decision changes:
 4. Identify compatibility, migration and maintenance consequences.
 5. Do not silently rewrite a confirmed decision based on an unapproved suggestion.
 
-
-| D-087 | Default appearance | Use dark mode as the default appearance on first boot. Do not add a first-boot appearance questionnaire; appearance changes remain available in Settings. | Confirmed; theme consistency and readability require validation |
-| D-088 | Accent colour customization | Allow fully customizable desktop accent colours, including user-entered HEX values, and apply them consistently across supported desktop components. | Confirmed; contrast, persistence and component coverage require validation |
-| D-089 | Themes and wallpapers | Provide multiple built-in themes and support user-imported wallpapers. Defer imported third-party theme packs, icon packs, cursor themes and sound themes from the first release. | Confirmed; theme switching, wallpaper handling and resource use require validation |
