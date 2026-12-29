@@ -246,9 +246,7 @@ Where practical, the installation media should include essential packages so use
 
 ## 10. Installer
 
-LawreayOS will use a hybrid installer approach.
-
-The project will customize an established Linux installation engine rather than building disk partitioning and bootloader management from scratch.
+LawreayOS will use Ubuntu's existing installer for the first release. The project will configure and integrate the Ubuntu-supported installer rather than building a custom installer or maintaining a separate installer engine.
 
 The proposed installation experience includes:
 
@@ -329,7 +327,8 @@ The following decisions have been confirmed during project planning. This sectio
 
 ### Platform and release model
 
-- Base distribution: Ubuntu LTS.
+- First-release base distribution: Ubuntu 26.04 LTS.
+- Installer: Ubuntu's existing installer, configured and validated for the LawreayOS image.
 - Desktop environment: heavily customized XFCE.
 - Major LawreayOS releases will be based on Ubuntu LTS releases.
 - Upgrades between Ubuntu LTS bases must be tested before being supported.
@@ -379,21 +378,22 @@ The following decisions have been confirmed during project planning. This sectio
 - The first created account is an administrator. Additional accounts are standard users by default.
 - Full multi-user support with separate home directories, preferences and login sessions.
 - Password login by default, with optional automatic login.
+- No telemetry by default: no automatic usage analytics, hardware inventory collection, crash-report transmission or diagnostic uploads. Users may manually export and submit logs when seeking support.
 - Update checks and notifications are automatic; installation remains user-controlled. Update descriptions, sizes, progress and restart requirements should be shown.
 - LawreayOS-specific updates must be distinguishable from underlying Ubuntu updates.
+- The static LawreayOS APT repository will be hosted on GitHub Pages; GitHub Releases will distribute versioned release artifacts. The master signing key remains offline and unavailable to CI. Routine publishing uses a separate restricted key stored as a protected GitHub Actions Environment secret, with required reviewers and deployment branch restrictions; its encrypted backup is kept offline and separately from CI. Rotate the restricted key annually and replace it immediately if compromise is suspected. Official releases require manual approval.
 - Offline-first operation is a goal for the desktop, settings, file manager, launcher and installed applications. Internet access is required for online repositories and downloads.
 - The live USB will provide a full temporary desktop with an **Install LawreayOS** shortcut so users can test supported hardware before installation.
 
 ### Still requiring decisions or technical validation
 
-- Official update repository design, package signing, key rotation and release metadata.
-- Exact Ubuntu LTS base version for the first release.
-- Installer engine selection and detailed Secure Boot / dual-boot test matrix.
+- Complete the official APT repository runbooks: signing-key custody, revocation and key transition, GitHub Actions Environment configuration, CI permissions, backup recovery testing, manual release approval and signed metadata publication.
+- Validation of GitHub Pages and GitHub Releases limits, repository size and expected download traffic.
+- Detailed Ubuntu installer configuration and Secure Boot / dual-boot test matrix.
 - ISO size and the precise set of packages included for offline installation.
 - Exact XFCE components and applications to retain or replace.
 - Whether Android runtime integration is feasible within the 4 GB minimum hardware target; this may need to be deferred or hardware-gated.
 - Final recovery tooling and whether snapshots are appropriate for a later release.
-- Telemetry and diagnostic-reporting policy (not yet decided).
 - Supported hardware list and real-device compatibility test matrix.
 - Detailed release engineering, quality gates and upgrade validation process.
 

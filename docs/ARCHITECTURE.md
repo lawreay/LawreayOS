@@ -24,7 +24,7 @@ This is a conceptual boundary model. Exact packages and process boundaries remai
 
 ## 2. Confirmed platform constraints
 
-- Ubuntu LTS base.
+- Ubuntu 26.04 LTS base for the first release.
 - Customized XFCE desktop.
 - x86_64 architecture only.
 - UEFI and Legacy BIOS boot support.
@@ -84,7 +84,7 @@ The 4 GB RAM minimum creates a real resource constraint. Android integration mus
 
 ## 4. Installer and boot architecture
 
-The project has confirmed a hybrid installer approach: customize an established installer engine rather than writing partitioning and bootloader management from scratch.
+The first release will use Ubuntu's existing installer. The project will configure and integrate the Ubuntu-supported installer rather than building a custom installer or introducing a separate installer engine.
 
 The installer must eventually support:
 - UEFI and Legacy BIOS where supported by the chosen engine.
@@ -96,7 +96,7 @@ The installer must eventually support:
 - Clear warnings and explicit confirmation before destructive disk operations.
 - Offline completion of the core installation.
 
-**Installer engine selection is unresolved.** Do not implement disk operations until the engine, supported modes and recovery strategy are reviewed.
+**Installer engine selected:** Ubuntu's existing installer. The exact configuration and supported workflows must be validated on the customized Ubuntu 26.04 LTS image before release.
 
 BitLocker, device encryption, firmware quirks and unusual partition layouts require explicit detection or clear limitations. Never promise safe dual-boot behaviour without testing.
 
@@ -104,10 +104,15 @@ BitLocker, device encryption, firmware quirks and unusual partition layouts requ
 
 APT is the confirmed package-management foundation. A custom application manager may present a user-friendly interface, but package trust and dependency handling remain the responsibility of established package infrastructure.
 
-An official LawreayOS repository is a likely design, not yet approved. Before production, define:
-- Repository hosting and availability.
+The official LawreayOS APT repository is confirmed for LawreayOS-specific packages. GitHub Pages is the selected static HTTPS host for its repository tree; GitHub Releases will publish versioned release artifacts such as ISO images, checksums, signatures and release notes. Ubuntu repositories remain the source for the Ubuntu base and upstream packages. Before production, define:
+- GitHub Pages availability and the operational limits of Pages and Releases.
 - Signed repository metadata and package verification.
-- Signing-key custody, rotation and revocation.
+- Keep the master repository-signing private key offline; use a separate restricted key for routine publication.
+- Store the restricted routine-publishing key as a GitHub Actions Environment secret, protected by required reviewers and deployment branch restrictions.
+- Keep an encrypted offline backup of the restricted key separately from CI; document custody, access, recovery and revocation.
+- Rotate the restricted key annually and replace it immediately if compromise is suspected; define a tested repository key-transition procedure.
+- Routine package publication may use a protected CI workflow with tightly scoped access to the restricted key; untrusted pull requests and arbitrary workflows must not receive signing credentials.
+- Require manual approval before official release publication. The offline master key must never be exposed to CI.
 - Release metadata and supported upgrade paths.
 - Rollback or recovery when an update fails.
 - Separation of Ubuntu upstream updates from LawreayOS-specific updates.
@@ -129,12 +134,12 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 
 ## 7. Open architecture decisions
 
-- Exact Ubuntu LTS release and package sources.
-- Installer engine.
+- Exact package sources and repository configuration for the Ubuntu 26.04 LTS base.
+- Detailed Ubuntu installer configuration and workflow validation.
 - Desktop component selection and replacement strategy.
 - LawreayOS application framework and implementation language.
 - APT frontend privilege boundary.
-- Official repository and signing operations.
+- Repository hosting and availability, signing-key provisioning/custody, CI environment configuration and permissions, revocation and key-transition runbooks, metadata publication and recovery testing.
 - Wine packaging and prefix lifecycle.
 - Android runtime feasibility and release scope.
 - ISO composition and offline package set.

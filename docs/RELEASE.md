@@ -16,7 +16,7 @@ Confirmed:
 - LawreayOS will publish stable releases only.
 - There is no planned public testing or development channel.
 
-The exact Ubuntu LTS base for the first release has not been selected.
+The first-release base is Ubuntu 26.04 LTS.
 
 ## 2. Support responsibility
 
@@ -48,7 +48,7 @@ The intended user experience is:
 - Restart notice when required.
 - Clear distinction between Ubuntu updates and LawreayOS-specific updates.
 
-The update transport, repository hosting, signing-key lifecycle and release metadata remain unresolved.
+The repository hosting direction is confirmed: GitHub Pages will serve the static LawreayOS APT repository, while GitHub Releases will distribute versioned release artifacts. The master repository-signing private key must remain offline; a separate restricted signing key will be used for routine repository publication. The restricted key will be stored as a GitHub Actions Environment secret behind required reviewers and deployment branch restrictions, with an encrypted offline backup stored separately from CI. Rotate it annually and replace it immediately if compromise is suspected. Routine package publication will use a protected CI workflow with tightly scoped signing access. Official releases require manual approval. Exact custody assignments, revocation and key-transition runbooks, detailed CI permissions, repository metadata and hosting-capacity validation remain to be completed.
 
 ## 5. LTS upgrades
 
@@ -76,4 +76,4 @@ The release process should eventually publish:
 - Supported hardware and installation limitations.
 - Support lifecycle information.
 
-Exact artifact signing and hosting processes are still to be designed.
+The signing-key policy is confirmed, but the GitHub Actions Environment, reviewer rules, branch restrictions, rotation automation/runbook, backup recovery test, artifact-signing details and manual release-approval workflow must be configured and validated. GitHub Pages and GitHub Releases capacity and workflow limits must also be validated before production distribution.

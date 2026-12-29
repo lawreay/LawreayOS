@@ -59,14 +59,19 @@ Android runtime isolation and permission behaviour depend on the selected runtim
 
 Before distributing LawreayOS packages:
 - Use authenticated repository metadata and package signature verification.
-- Protect signing keys and restrict signing access.
-- Define key rotation and revocation procedures.
+- Keep the master repository-signing private key offline and out of GitHub, CI runners and routine publishing environments.
+- Use a separate, restricted signing key for routine repository publication; grant signing access only to the minimum trusted publishing process and operators required.
+- Never commit private keys or expose them in build logs, artifacts or repository history.
+- For routine CI signing, store the restricted key as a GitHub Actions Environment secret. Protect the environment with required reviewers and deployment branch restrictions; scope workflow permissions to the minimum required.
+- Keep an encrypted offline backup of the restricted key separately from the CI environment. Restrict access and document recovery and revocation steps.
+- Rotate the restricted key annually and replace it immediately if compromise is suspected. Define and test the key-transition process so clients can trust repository metadata throughout rotation.
+- Define secure provisioning, custody, rotation, revocation, backup and recovery procedures for both key tiers before production.
 - Keep build inputs and release artifacts traceable.
-- Verify downloaded images and publish checksums.
+- Verify downloaded images and publish checksums and release signatures as appropriate.
 - Test update failures and supported upgrade paths.
 - Do not bypass upstream package verification for convenience.
 
-Repository hosting, signing infrastructure and key custody are unresolved design decisions.
+The offline master-key model, restricted routine-publishing key and protected CI publishing direction are confirmed. The restricted key will be stored as a GitHub Actions Environment secret behind required reviewers and deployment branch restrictions. An encrypted offline backup will be kept separately from CI. Rotate the restricted key annually and replace it immediately if compromise is suspected. CI may access only this restricted key through tightly scoped protected environments; signing credentials must not be available to untrusted pull requests or arbitrary workflows. Official releases require a separate manual approval gate. Exact key format, custody assignments, workflow permissions, revocation runbook, recovery test and key-transition procedure remain to be completed before production.
 
 ## 6. Installer safety
 
@@ -83,14 +88,16 @@ The installer engine and exact safety controls are not yet selected.
 
 ## 7. Privacy and diagnostics
 
-Telemetry and diagnostic-reporting policy is unresolved.
+**Confirmed policy: no telemetry by default.** LawreayOS must not automatically collect or transmit usage analytics, hardware inventories, crash reports or diagnostic logs. No background diagnostic upload is permitted.
 
-Until a decision is made:
-- Do not implement or advertise automatic telemetry.
-- Do not silently upload logs, crash dumps, hardware inventories or usage data.
-- Keep diagnostic export user-initiated.
-- Document any network communication introduced by custom components.
-- Minimize collected data and remove secrets or personal content from diagnostic bundles.
+- Diagnostic logs may be exported and submitted manually by the user when requesting support.
+- Manual diagnostic bundles must be reviewed for secrets and personal content before submission.
+- Audit the Ubuntu base and included packages for automatic crash reporting, usage analytics and diagnostic-upload services; disable or exclude them unless a separately approved exception is documented.
+- Custom components must document their network communication and must not introduce undisclosed tracking.
+- Normal network requests required for user-requested browsing, package downloads and the agreed update-check function are not telemetry by themselves; they must not carry usage analytics or diagnostic payloads.
+- Any future change to this policy requires explicit owner approval and an update to the decision register and privacy documentation.
+
+This is a confirmed product requirement, not proof that a built image has been audited. Network activity and diagnostic behaviour must be tested before claiming that a release enforces the policy.
 
 ## 8. Security review checklist
 
