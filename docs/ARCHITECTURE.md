@@ -108,7 +108,9 @@ The official LawreayOS APT repository is confirmed for LawreayOS-specific packag
 - GitHub Pages availability and the operational limits of Pages and Releases.
 - Signed repository metadata and package verification.
 - Keep the master repository-signing private key offline; use a separate restricted key for routine publication.
-- Define provisioning, custody roles, rotation, revocation, backup and recovery for both key tiers.
+- Store the restricted routine-publishing key as a GitHub Actions Environment secret, protected by required reviewers and deployment branch restrictions.
+- Keep an encrypted offline backup of the restricted key separately from CI; document custody, access, recovery and revocation.
+- Rotate the restricted key annually and replace it immediately if compromise is suspected; define a tested repository key-transition procedure.
 - Routine package publication may use a protected CI workflow with tightly scoped access to the restricted key; untrusted pull requests and arbitrary workflows must not receive signing credentials.
 - Require manual approval before official release publication. The offline master key must never be exposed to CI.
 - Release metadata and supported upgrade paths.
@@ -137,7 +139,7 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 - Desktop component selection and replacement strategy.
 - LawreayOS application framework and implementation language.
 - APT frontend privilege boundary.
-- Repository hosting and availability, detailed signing-key operations (provisioning, custody roles, rotation/revocation, backup and recovery), CI environment protections and permissions, release approval workflow, metadata publication and recovery operations.
+- Repository hosting and availability, signing-key provisioning/custody, CI environment configuration and permissions, revocation and key-transition runbooks, metadata publication and recovery testing.
 - Wine packaging and prefix lifecycle.
 - Android runtime feasibility and release scope.
 - ISO composition and offline package set.
