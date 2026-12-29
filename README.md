@@ -139,7 +139,7 @@ File handling must be security-conscious.
 
 ### Windows Application Support
 
-Windows compatibility will use Wine as its primary compatibility layer.
+Windows compatibility will use Wine as its planned primary compatibility layer. Selected compatibility packages should be available on the ISO for offline installation, while Wine remains optional rather than being enabled by default.
 
 Planned capabilities:
 
@@ -154,7 +154,7 @@ Not every Windows application will work. Compatibility will depend on the applic
 
 ### Android Application Support
 
-Android application integration is a product goal. Waydroid is the proposed runtime, but its feasibility and release scope remain subject to hardware, kernel, graphics, memory and maintenance validation. Do not treat Waydroid as an approved implementation choice.
+Android application integration is a product goal. Selected Android compatibility packages should be available on the ISO for offline installation, but the runtime remains optional. Waydroid is a proposed runtime only, not an approved implementation choice; its feasibility and release scope remain subject to hardware, kernel, graphics, memory and maintenance validation.
 
 Planned capabilities:
 
@@ -245,7 +245,9 @@ Core functionality must work offline, including:
 
 Internet connectivity will be required for online downloads, repositories, and online services.
 
-Where practical, the installation media should include essential packages so users are not forced to connect to the internet to complete installation.
+Standard installation must complete without an internet connection. The ISO must include all packages required for that installation. The target ISO size is 4 GB maximum, treated as an engineering target rather than a reason to remove essential offline functionality. Measure the actual package set and optimize before release.
+
+Selected Windows and Android compatibility packages should also be available on the ISO for offline installation when needed. Compatibility runtimes remain optional and must not be enabled or run by default. Wine is the planned Windows compatibility layer. The Android runtime is not yet selected; Waydroid remains a proposal pending hardware, kernel, graphics and memory validation.
 
 ## 10. Installer
 
