@@ -69,7 +69,20 @@ Before enabling an upgrade path, test:
 
 Publish only upgrade paths that have passed the defined test matrix.
 
-## 6. Release artifacts
+## 6. Boot and Live environment validation
+
+Before publishing a stable ISO, validate the boot experience on supported firmware configurations:
+- The menu offers Live, Install, Safe graphics and Memory test entries.
+- The Live entry starts automatically after the 10-second timeout when no selection is made.
+- Manual selection cancels the timeout and starts the chosen entry.
+- Keyboard navigation and timeout behaviour work under UEFI and Legacy BIOS.
+- Secure Boot behaviour is tested on supported configurations.
+- The Live desktop logs in automatically, while the installed system still requires the account and login configuration selected during installation.
+- The installer shortcut is present and launches the supported Ubuntu installer.
+
+A successful virtual-machine boot is not sufficient evidence for firmware, graphics or hardware compatibility.
+
+## 7. Release artifacts
 
 The release process should eventually publish:
 - ISO image.
