@@ -49,8 +49,8 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-025 | Hardware floor | 4 GB RAM minimum; 8 GB or more recommended | Confirmed |
 | D-026 | Storage floor | 30 GB minimum; 64 GB or more recommended; 128 GB SSD or higher preferred | Confirmed |
 | D-027 | Target graphics | Primarily Intel integrated graphics / Intel HD Graphics | Confirmed |
-| D-028 | Browser | User chooses a browser during installation or skips it; offline installation must still complete | Confirmed |
-| D-029 | Default applications | File manager, media player, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor; browser if selected; no office suite by default | Confirmed |
+| D-028 | Browser | Firefox is preinstalled by default; during setup users may keep Firefox, choose another supported browser or skip browser installation | Confirmed |
+| D-029 | Default applications | Firefox browser and VLC media player, plus file manager, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor; no office suite by default | Confirmed |
 | D-030 | Developer Pack | Optional, not installed by default | Confirmed |
 | D-031 | Live USB | Full temporary live desktop with an Install LawreayOS shortcut | Confirmed |
 | D-032 | Offline-first | Desktop and installed local functionality should work offline; repositories and downloads require connectivity | Confirmed |
@@ -65,7 +65,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-036 | Application launcher | Unified searchable launcher with categories, icons, favourites, recent applications and recognition of supported Linux, Windows, Java and Android applications | Confirmed |
 | D-037 | File manager | Use an existing lightweight file manager as the base for a macOS-inspired experience; do not build a new filesystem engine | Confirmed |
 | D-038 | Settings | Provide a custom LawreayOS Settings interface that delegates operations to existing Linux services | Confirmed |
-| D-039 | Browser | Let users select a browser during installation or skip it; offline installation must still complete | Confirmed |
+| D-039 | Browser | Preinstall Firefox by default while allowing users to choose another supported browser or skip browser installation during setup | Confirmed |
 | D-040 | Default software | Include core desktop utilities; no office suite by default | Confirmed |
 | D-041 | Developer Pack | Provide an optional Developer Pack rather than installing the development toolchain by default | Confirmed |
 | D-042 | Updates | Check for updates and notify automatically, while leaving installation under user control; show descriptions, sizes, progress and restart requirements | Confirmed |
@@ -101,6 +101,9 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-071 | Desktop panel and dock layout | Use a top system panel for system controls, indicators and the clock, with a separate bottom application dock. | Confirmed; XFCE configuration and usability validation required |
 | D-072 | Window control placement | Let users choose whether window controls appear on the left or right side of window title bars. | Confirmed; configuration implementation and theme consistency require validation |
 | D-073 | Window switching | Use the traditional `Alt + Tab` task switcher with window previews. A separate visual overview of all windows and workspaces is not required for the first release. | Confirmed; shortcut behaviour and preview usability require validation |
+
+| D-074 | Default browser | Firefox is preinstalled and ready to use by default. During installation, users may keep Firefox, choose another supported browser, or skip browser installation. | Confirmed; offline availability and installer choices require validation |
+| D-075 | Default media player | VLC Media Player is the preinstalled default media player, prioritizing broad media-format support and ease of use. | Confirmed; offline codec availability and resource use require validation |
 
 ## Proposed or unresolved items
 
