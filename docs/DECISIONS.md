@@ -79,13 +79,16 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-050 | Repository hosting | Use GitHub Pages to serve the static LawreayOS APT repository over HTTPS. Use GitHub Releases for versioned release artifacts such as ISO images, checksums, signatures and release notes. Validate hosting limits, publication workflow, repository indexing and signed-metadata verification before production. | Confirmed; capacity and workflow validation required |
 | D-051 | Repository signing keys | Keep the master repository-signing private key offline. Use a separate, restricted signing key for routine repository publication. Define secure provisioning, access controls, rotation, revocation, backup and recovery procedures before production. | Confirmed; operational design required |
 | D-052 | Repository publishing authority | Use a protected CI workflow to publish routine LawreayOS packages with the restricted signing key. Require manual approval for official releases. The offline master key must never be available to CI. | Confirmed; workflow security design required |
+| D-053 | Restricted signing-key access | Store the restricted routine-publishing key as a GitHub Actions Environment secret, protected by required reviewers and deployment branch restrictions. | Confirmed; environment configuration required |
+| D-054 | Signing-key backup and recovery | Keep an encrypted offline backup of the restricted signing key, stored separately from the CI environment; document recovery, access control and revocation procedures. | Confirmed; operational procedure required |
+| D-055 | Signing-key rotation | Rotate the restricted publishing key annually and replace it immediately if compromise is suspected. | Confirmed; rotation procedure required |
 
 ## Proposed or unresolved items
 
 The following are not approved decisions:
 
 - Detailed configuration and validation of Ubuntu's existing installer, including supported installation workflows.
-- Detailed official repository operations, including restricted signing-key provisioning, rotation/revocation, metadata publication, backup and recovery.
+- Detailed official repository operations, including signing-key provisioning and custody, GitHub Actions Environment protections, annual and emergency rotation, revocation, encrypted offline backup/recovery, metadata publication and operational runbooks.
 - Validation of GitHub Pages and GitHub Releases limits, publication automation, repository size and expected download traffic.
 
 - Exact ISO size and offline package contents.
