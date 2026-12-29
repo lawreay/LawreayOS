@@ -88,7 +88,7 @@ A feature being listed as a 1.0 target does not authorize inventing a custom sub
 
 ### ISO
 
-The agreed ISO target is 4 GB maximum, but it is an engineering target rather than a reason to break offline installation.
+The agreed ISO engineering ceiling is 6 GB maximum. This is a ceiling, not a target size; keep the image as small as practical without breaking standard offline installation.
 
 Before adding optional packages:
 - Maintain a version-controlled package manifest.
