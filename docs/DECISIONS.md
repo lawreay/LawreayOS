@@ -60,9 +60,9 @@ This document records decisions explicitly confirmed by the project owner. It is
 | ID | Area | Decision | Status |
 |---|---|---|---|
 | D-033 | Windows compatibility | Balanced Windows application compatibility target using Wine as the primary compatibility layer, with app-specific prefixes and configuration, Winetricks support, compatibility checks and removal support where practical; no universal compatibility guarantee | Confirmed |
-| D-034 | Android integration | Built-in Android integration and management experience is a product requirement; Waydroid is only the proposed runtime and remains subject to feasibility validation | Confirmed requirement; implementation unresolved |
-| D-035 | File formats | Plan handlers for EXE, MSI, DEB, AppImage, JAR, ZIP, APK and SH files using appropriate runtimes/tools and explicit execution safeguards | Confirmed |
-| D-036 | Application launcher | Unified searchable launcher with categories, icons, favourites, recent applications and recognition of supported Linux, Windows, Java and Android applications | Confirmed |
+| D-034 | Android integration | Android application integration remains a future product direction, but Android runtime, APK execution and Android app management are explicitly excluded from LawreayOS 1.0 under D-114 | Future requirement; excluded from 1.0 |
+| D-035 | File formats | Plan handlers for EXE, MSI, DEB, AppImage, JAR, ZIP and SH files using appropriate runtimes/tools and explicit execution safeguards. APK handling is excluded from 1.0 under D-114 | Confirmed with APK superseded for 1.0 |
+| D-036 | Application launcher | Earlier launcher direction included categories and recognition of Linux, Windows, Java and Android applications. Its category-based layout is superseded by D-084; Android recognition is excluded from 1.0 by D-114. Current 1.0 launcher requirements are defined by D-079 through D-084 and the installed applications actually present | Partially superseded |
 | D-037 | File manager | Use an existing lightweight file manager as the base for a macOS-inspired experience; do not build a new filesystem engine | Confirmed |
 | D-038 | Settings | Provide a custom LawreayOS Settings interface that delegates operations to existing Linux services | Confirmed |
 | D-039 | Browser | Preinstall Firefox by default while allowing users to choose another supported browser or skip browser installation during setup | Superseded by D-090 |
@@ -97,7 +97,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-067 | Live session login | Automatically log in to the temporary Live desktop without requesting credentials. Installed-system account creation and login security remain unchanged. | Confirmed; session configuration and security validation required |
 | D-068 | Offline installation | The standard installation must complete without an internet connection. The ISO must contain all packages required for the standard installation; internet access remains optional for updates and additional software. | Confirmed; offline installation must be validated |
 | D-069 | ISO size target | Target a maximum ISO size of 4 GB. Treat this as an engineering target, not an absolute limit that justifies removing essential offline installation functionality; measure the actual package set and optimize before release. | Confirmed; image-size measurement required |
-| D-070 | Offline compatibility packages | Include the selected Windows and Android compatibility packages on the installation media so users can install the support offline when needed. Keep runtime installation optional rather than enabling or running compatibility services by default. Wine is the planned Windows compatibility layer; the Android runtime remains unselected pending feasibility validation and may be hardware-gated or deferred. | Confirmed requirement; package selection and Android runtime feasibility unresolved |
+| D-070 | Offline compatibility packages | Make selected Windows compatibility packages available on the installation media for optional offline installation, subject to the measured ISO budget. Android runtime and APK support are excluded from 1.0 under D-114; no Android packages or runtime are required on the 1.0 ISO. | Confirmed; Windows package selection and ISO impact require validation; Android portion superseded |
 | D-071 | Desktop panel and dock layout | Use a top system panel for system controls, indicators and the clock, with a separate bottom application dock. | Confirmed; XFCE configuration and usability validation required |
 | D-072 | Window control placement | Let users choose whether window controls appear on the left or right side of window title bars. | Confirmed; configuration implementation and theme consistency require validation |
 | D-073 | Window switching | Use the traditional `Alt + Tab` task switcher with window previews. A separate visual overview of all windows and workspaces is not required for the first release. | Confirmed; shortcut behaviour and preview usability require validation |
@@ -153,6 +153,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-111 | Accessibility support | Provide screen magnification, high contrast, adjustable text size, screen-reader support, keyboard navigation, visual alerts and accessibility shortcuts using established Linux technologies. Validate actual support in selected XFCE components and applications; do not promise unimplemented capabilities. | Confirmed; component compatibility and accessibility validation required |
 | D-112 | Keyboard shortcut policy | Use familiar standard Linux/XFCE keyboard shortcuts. Preserve the separately confirmed Super-key launcher mapping in D-082, but do not introduce a broad custom LawreayOS shortcut scheme or shortcut-remapping interface in the first release. | Confirmed; shortcut conflicts and keyboard accessibility require validation |
 | D-113 | Touchscreen support | Provide standard touchscreen input where supported by XFCE, Linux input drivers and individual applications. Defer touch-specific gestures, enlarged controls, an on-screen keyboard, tablet mode and automatic interface switching from the first release. | Confirmed; representative touchscreen compatibility requires validation |
+| D-114 | Android runtime scope | Defer Android runtime implementation from LawreayOS 1.0. Do not include APK execution, Android app management or Android launcher integration in the first release. Preserve Android compatibility as a future feature for separate feasibility evaluation covering kernel, graphics, security, hardware, memory and ongoing maintenance. Android integration must not delay the first working ISO. | Confirmed; 1.0 exclusion |
 
 ## Proposed or unresolved items
 
@@ -164,7 +165,7 @@ The following are not approved decisions:
 
 - Exact ISO package manifest and measured image size; the 4 GB maximum is a target, not a release blocker if essential offline functionality requires a documented exception.
 - Exact XFCE components and default application selections.
-- Whether Waydroid can be supported reliably within the 4 GB minimum; Android support may need to be deferred or hardware-gated.
+- Future Android compatibility feasibility, including Waydroid or alternatives, after the first working ISO; this is not a 1.0 dependency.
 - Windows application compatibility scope and validation matrix.
 - Detailed launcher implementation and XFCE shortcut integration; settings implementation choices and remaining dock integration details.
 - Supported hardware list and test matrix.
