@@ -22,3 +22,8 @@ Repository-wide contribution and AI-agent instructions are in [AGENTS.md](../AGE
 ## Status discipline
 
 These documents distinguish confirmed decisions from proposals and unresolved questions. A roadmap item is not proof of implementation. A design proposal is not a confirmed decision. A test is not passed until its result has been recorded.
+
+
+## Current proposed architecture decisions
+
+- [ADR-0001: First bootable image build approach](adr/0001-first-image-build-approach.md) compares Xubuntu Minimal image customization with Canonical's image-building tools.
