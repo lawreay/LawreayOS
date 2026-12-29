@@ -106,7 +106,7 @@ Before publishing a stable ISO, validate the configured XFCE desktop:
 
 A visual match in a screenshot is not sufficient evidence of usability or performance.
 
-## 8. Release artifacts
+## 9. Release artifacts
 
 The release process should eventually publish:
 - ISO image.
