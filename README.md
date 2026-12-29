@@ -175,7 +175,7 @@ The initial installation will include:
 
 1. Firefox web browser, preinstalled by default; users may choose another supported browser or skip browser installation during setup.
 2. File manager.
-3. Media player.
+3. VLC Media Player.
 4. PDF reader.
 5. Archive manager.
 6. Terminal.
