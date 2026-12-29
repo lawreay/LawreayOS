@@ -107,7 +107,13 @@ Disk installation is a high-impact operation. The installer must:
 
 The installer engine and exact safety controls are not yet selected.
 
-## 7. Privacy and diagnostics
+## 7. Firewall and application permissions
+
+Enable the host firewall by default using Ubuntu's UFW infrastructure. The default policy blocks unsolicited incoming connections and allows normal outgoing connections. Do not create a custom firewall engine. Review enabled services, listening sockets, default rules and application-facing controls before release; users must be able to understand and intentionally change firewall settings.
+
+Use standard Linux user and group permissions. Privileged operations must go through established authorization mechanisms and clearly explain the requested change. Do not run ordinary applications or Wine as root, and do not claim that standard user permissions isolate applications from the user's files. Use application sandboxing selectively only where the format and maintained runtime support it reliably.
+
+## 8. Privacy and diagnostics
 
 **Confirmed policy: no telemetry by default.** LawreayOS must not automatically collect or transmit usage analytics, hardware inventories, crash reports or diagnostic logs. No background diagnostic upload is permitted.
 
