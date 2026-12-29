@@ -109,8 +109,8 @@ The official LawreayOS APT repository is confirmed for LawreayOS-specific packag
 - Signed repository metadata and package verification.
 - Keep the master repository-signing private key offline; use a separate restricted key for routine publication.
 - Store the restricted routine-publishing key as a GitHub Actions Environment secret, protected by required reviewers and deployment branch restrictions.
-- Keep an encrypted offline backup of the restricted key separately from CI; document custody, access, recovery and revocation.
-- Rotate the restricted key annually and replace it immediately if compromise is suspected; define a tested repository key-transition procedure.
+- Keep an encrypted offline backup of the restricted key separately from CI. The project owner is the sole custodian and is responsible for access, recovery and revocation.
+- Rotate the restricted key annually and replace it immediately if compromise is suspected. If the restricted key and backup are lost, use the offline master key to authorise a signed key-transition notice. If the master key is lost or compromised, establish a replacement trust anchor and distribute it through independently verifiable official channels, requiring users to verify and explicitly accept it.
 - Routine package publication may use a protected CI workflow with tightly scoped access to the restricted key; untrusted pull requests and arbitrary workflows must not receive signing credentials.
 - Require manual approval before official release publication. The offline master key must never be exposed to CI.
 - Release metadata and supported upgrade paths.

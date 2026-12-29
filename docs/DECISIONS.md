@@ -8,7 +8,7 @@
 This document records decisions explicitly confirmed by the project owner. It is not a list of implemented features.
 
 **Project status:** Planning and requirements definition  
-**Last decision recorded:** 2026-12-28  
+**Last decision recorded:** 2026-12-29  
 **Canonical overview:** [README.md](../README.md)
 
 ## Status vocabulary
@@ -82,13 +82,16 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-053 | Restricted signing-key access | Store the restricted routine-publishing key as a GitHub Actions Environment secret, protected by required reviewers and deployment branch restrictions. | Confirmed; environment configuration required |
 | D-054 | Signing-key backup and recovery | Keep an encrypted offline backup of the restricted signing key, stored separately from the CI environment; document recovery, access control and revocation procedures. | Confirmed; operational procedure required |
 | D-055 | Signing-key rotation | Rotate the restricted publishing key annually and replace it immediately if compromise is suspected. | Confirmed; rotation procedure required |
+| D-056 | Signing-key custody | The project owner is the sole custodian of the restricted publishing key and its recovery process, and is responsible for approving official publishing, recovery, rotation and revocation. | Confirmed |
+| D-057 | Restricted-key recovery | If the restricted publishing key and its offline backup are lost or unusable, generate a replacement key and publish a signed key-transition notice using the trusted offline master key. | Confirmed; transition procedure and test required |
+| D-058 | Master-key compromise or loss | If the offline master key is lost or compromised, perform an emergency trust reset: establish a new master key and distribute it through independently verifiable official channels, including the project website and GitHub repository. Users must verify and explicitly accept the new trust anchor; a GitHub publication alone is not sufficient proof of authenticity. | Confirmed; trust-reset procedure and test required |
 
 ## Proposed or unresolved items
 
 The following are not approved decisions:
 
 - Detailed configuration and validation of Ubuntu's existing installer, including supported installation workflows.
-- Detailed official repository operations, including signing-key provisioning and custody, GitHub Actions Environment protections, annual and emergency rotation, revocation, encrypted offline backup/recovery, metadata publication and operational runbooks.
+- Detailed official repository operations, including GitHub Actions Environment protections, annual rotation, revocation, encrypted offline backup/recovery, metadata publication and operational runbooks. Signing-key custody, restricted-key recovery and master-key emergency trust reset are now decided, but their procedures and tests remain outstanding.
 - Validation of GitHub Pages and GitHub Releases limits, publication automation, repository size and expected download traffic.
 
 - Exact ISO size and offline package contents.
