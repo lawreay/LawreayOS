@@ -1,6 +1,6 @@
 # ADR-0001: First bootable image build approach
 
-- **Status:** Proposed
+- **Status:** Accepted (prototype scope only)
 - **Date:** 2026-12-29
 - **Decision owner:** Project owner
 - **Related decisions:** D-001, D-047, D-048, D-068, D-069
@@ -68,19 +68,17 @@ Costs and risks:
 
 ## Decision
 
-No build toolchain is accepted yet.
+**Decision (2026-12-29):** Approve Option A only as a bounded prototype. Use the official Xubuntu Minimal 26.04.1 AMD64 image with a reviewed, pinned `livefs-editor` revision and a version-controlled YAML action file.
 
-**Proposed prototype direction:** Option A, using the Xubuntu Minimal 26.04.1 AMD64 image with a pinned `livefs-editor` version and a version-controlled YAML customization file.
+The first execution gate is a no-op/round-trip integrity test proving that the tool can read and repack this desktop ISO without damaging its boot structure. Only if that gate passes may the prototype proceed to one harmless file change and one small package addition. Any unsupported desktop-specific structure, unexplained warning, integrity failure or broken boot path is a stop condition.
 
-Option B remains the long-term alternative if the prototype demonstrates that livefs-editor cannot provide a reliable, repeatable, maintainable build or preserve the required installer behaviour.
-
-Option C is not recommended.
+This approval does **not** select a permanent production build toolchain, authorize the full LawreayOS package set, approve installer customization for release, or approve a stable release build. Option B remains the fallback for evaluation if Option A fails. Option C is not recommended.
 
 ## Rationale
 
 Option A is the shortest path to a bootable prototype and uses an upstream XFCE image rather than layering a second desktop environment onto Ubuntu Desktop. It also provides the most favourable starting ISO size of the compared published images.
 
-This is a prototype recommendation, not proof that the 4 GB target will be met. Package additions, offline installer content and the final compressed image must be measured. The installer and firmware paths must be validated before the approach is accepted for release.
+This is prototype authorization, not proof that the 4 GB target will be met and not approval of a permanent production pipeline. Package additions, offline installer content and the final compressed image must be measured. The installer and firmware paths must be validated before any release decision.
 
 ## Consequences
 
@@ -132,3 +130,4 @@ Do not add the complete LawreayOS application set until this minimal prototype p
 
 - 2026-12-29: Initial proposal based on Canonical's Ubuntu 26.04 image documentation and published Ubuntu/Xubuntu image sizes.
 - 2026-12-29: Clarified that desktop ISO compatibility is explicitly unverified in the tool README; added a no-op/round-trip integrity gate before any customization.
+- 2026-12-29: Accepted Option A for a bounded prototype only. Production toolchain selection and full image customization remain unapproved.
