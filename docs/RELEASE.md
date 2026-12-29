@@ -155,3 +155,12 @@ Before publishing a stable ISO, verify that the monitoring interface reports CPU
 Verify that the screenshot utility captures the full screen, active window and selected area, saves output to the expected location and works offline. Confirm that screen recording, annotation, editing and sharing workflows are not included in the first-release default utility scope.
 
 Test temporary-file and trash cleanup, APT package-cache cleanup, disk-usage analysis and old-kernel cleanup. Confirm that cleanup previews explain what will be removed, privileged actions require authorization, the running kernel and required fallback kernel are preserved, and package state remains consistent. Verify that no aggressive automatic cleanup or generic deep-optimization feature runs in the background. Test on the 4 GB minimum target and record resource use.
+
+
+## 16. Firewall, permissions and privacy validation
+
+Before publishing a stable ISO, verify that the host firewall is enabled by default and uses the intended UFW policy: unsolicited incoming connections are blocked and normal outgoing connections are allowed. Inspect listening services and confirm that required networking, updates and user-requested applications continue to work. Verify that firewall controls are understandable and changes require appropriate authorization.
+
+Test privileged operations across package installation, system settings and maintenance utilities. Confirm that authorization prompts identify the requested action, ordinary applications and Wine do not run as root, and standard Linux permissions are not misrepresented as application sandboxing. Test any selectively included sandbox integration for compatibility and failure handling.
+
+Audit the built image for automatic usage analytics, hardware inventory collection, crash reporting and diagnostic uploads. Inspect enabled services, scheduled tasks, package defaults and network activity. Confirm that essential logs remain local and that diagnostic export is user-initiated. Do not claim that no telemetry is technically enforced until this audit and the relevant network tests pass.
