@@ -109,6 +109,10 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-077 | Default folder view | Use Icon/Grid view as the default folder view, while keeping other supported views available. | Confirmed; view switching and persistence require validation |
 | D-078 | File manager sidebar | Show the navigation sidebar by default and allow users to collapse or restore it. | Confirmed; behaviour and layout require usability validation |
 
+| D-079 | Application launcher presentation | Open the application launcher centered on screen, with search as its primary interaction. | Confirmed; layout and keyboard/focus behaviour require validation |
+| D-080 | Launcher search scope | Search installed applications, system settings and relevant system actions. Do not include file-content indexing or universal search in the initial release. | Confirmed; search providers, permissions and resource use require validation |
+| D-081 | Launcher empty state | When the search field is empty, prioritize favourite and recently used applications, while keeping the complete installed-application list accessible. | Confirmed; favourites, usage history, privacy and reset behaviour require validation |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:
