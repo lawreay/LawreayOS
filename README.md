@@ -173,7 +173,7 @@ Android support must be conditional on hardware and system compatibility. It sho
 
 The initial installation will include:
 
-1. Web browser, selected during installation.
+1. Firefox web browser, preinstalled by default; users may choose another supported browser or skip browser installation during setup.
 2. File manager.
 3. Media player.
 4. PDF reader.
@@ -187,11 +187,9 @@ An office suite will not be installed by default.
 
 ### Browser Selection
 
-Users will choose their preferred browser during installation.
+Firefox is the default preinstalled browser. During installation, users may keep Firefox, choose another supported browser, or skip browser installation.
 
-They may also skip browser installation and install one later.
-
-The installation process must support offline completion, even when a browser cannot be installed immediately.
+The installation process must support offline completion. Browser alternatives offered by the installer must be available from the installation media or clearly identified as requiring a later download.
 
 ## 7. Developer Pack
 
@@ -382,8 +380,9 @@ The following decisions have been confirmed during project planning. This sectio
 - The application launcher will provide searchable applications, categories, favourites and recent applications. No application store is planned for the initial release.
 - The application manager will be a custom LawreayOS interface backed by APT. It will not implement a separate package-management engine.
 - APT is the selected Linux package-management format for initial application installation. Flatpak is not included in the initial scope.
-- Browser selection will happen during installation; users may skip it and install one later. Offline installation must still complete.
-- Default applications: browser (if selected), file manager, media player, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor. No office suite by default.
+- Firefox is the default preinstalled browser; users may choose another supported browser or skip browser installation during setup.
+- VLC is the default preinstalled media player.
+- Other default applications: file manager, PDF reader, archive manager, terminal, screenshot utility, image viewer and text editor. No office suite by default.
 - The Developer Pack is optional, not part of the default installation.
 - Planned application formats include .exe/.msi through Wine, .deb through APT, .AppImage through its runtime, .jar through OpenJDK, .zip through the archive manager, .apk through an Android runtime, and .sh with explicit confirmation. File extensions alone do not establish trust.
 - Wine is not a security sandbox and Windows applications run with the logged-in user's permissions.
