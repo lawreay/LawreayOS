@@ -3,8 +3,6 @@
 > **Repository:** [lawreay/LawreayOS](https://github.com/lawreay/LawreayOS) (repository name retained for history)  
 > Lawreay Desktop is not affiliated with or endorsed by any school, university, employer, organisation, company, association, Ubuntu, Canonical, Xubuntu or XFCE. Original project materials remain subject to the project's ownership and permission policy; third-party components remain subject to their respective licences. See [COPYRIGHT.md](COPYRIGHT.md) for details.
 
-# LawreayOS
-
 # Phase 1 — Foundation
 
 **Status:** In progress — documentation baseline and repository scaffold prepared; reference VM and automated validation remain outstanding.
