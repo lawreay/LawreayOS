@@ -7,7 +7,7 @@
 
 **Status:** Preliminary architecture constraints, not a final component specification.
 
-This document separates confirmed platform choices from technologies that still require evaluation.
+This document separates confirmed platform choices from technologies that still require evaluation. The proposed first-bootable-image boundary, 1.0 delivery sequence and acceptance gates are defined in [MVP-SPEC.md](MVP-SPEC.md); this architecture document remains a set of constraints until the implementation choices are reviewed and approved.
 
 ## 1. Architectural direction
 
