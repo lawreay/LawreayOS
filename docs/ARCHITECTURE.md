@@ -18,7 +18,7 @@ The intended architecture has four broad layers:
 1. **Ubuntu foundation:** Linux kernel, system services, package infrastructure, drivers, security updates and boot components.
 2. **Desktop layer:** XFCE and selected existing desktop utilities, configured and themed for LawreayOS.
 3. **LawreayOS experience layer:** branding, settings interface, application launcher, APT-backed application manager, first-run experience and integration glue.
-4. **Optional compatibility layer:** Wine and, subject to feasibility, an Android runtime and optional developer tools.
+4. **Optional compatibility layer:** Wine and optional developer tools. Android runtime integration is excluded from 1.0 under D-114 and is a separate future feasibility project.
 
 This is a conceptual boundary model. Exact packages and process boundaries remain unresolved.
 
@@ -96,9 +96,7 @@ The project must evaluate the maintenance cost of prefixes, file associations, d
 
 ### Android compatibility
 
-Waydroid is a proposed runtime, not a confirmed implementation choice. Its kernel, graphics, session, hardware and memory requirements must be validated against the supported hardware matrix.
-
-The 4 GB RAM minimum creates a real resource constraint. Android integration must not compromise the core desktop. Deferral or hardware gating is acceptable.
+Android runtime integration is explicitly out of scope for LawreayOS 1.0 under D-114. Do not ship Waydroid, APK execution, Android app management or Android launcher integration in the first release. Preserve Android compatibility as a future evaluation only, covering kernel support, graphics, security boundaries, hardware coverage, memory use and ongoing maintenance. No Android capability may delay the first bootable ISO.
 
 ## 4. Installer and boot architecture
 
@@ -177,7 +175,7 @@ The standard installation must complete without network access. The ISO must con
 
 The target ISO size is 4 GB maximum. This is an engineering target, not a hard constraint that overrides the offline-installation requirement. Measure the actual package set, remove unnecessary duplication and optimize compression. If essential offline functionality cannot fit within the target, document the measured size and trade-off rather than silently omitting required packages.
 
-Selected Windows and Android compatibility packages should be staged on the ISO so users can install supported compatibility features without internet access. These runtimes remain optional and must not be enabled or run by default. Wine is the planned Windows compatibility layer. The Android runtime is not selected; Waydroid remains a candidate pending kernel, graphics, hardware, memory and maintenance validation. Android support may be hardware-gated or deferred if it cannot meet the 4 GB minimum without degrading the core desktop.
+Selected Windows compatibility packages may be staged on the ISO for optional offline installation only if the measured package set fits the release budget without compromising the standard desktop. Wine remains optional and must not start by default. Android runtime packages, APK execution and Android app integration are excluded from the 1.0 image under D-114.
 
 ## 7. Resource and reliability constraints
 
@@ -201,7 +199,7 @@ Measure idle RAM, boot time, storage footprint, application launch performance a
 - APT frontend privilege boundary.
 - Repository hosting and availability, signing-key provisioning/custody, CI environment configuration and permissions, revocation and key-transition runbooks, metadata publication, APT client trust configuration and expiry handling, and recovery testing.
 - Wine packaging and prefix lifecycle.
-- Android runtime feasibility and release scope.
+- Future Android compatibility feasibility after 1.0; it is not a first-release dependency.
 - Exact ISO package manifest and measured image size; the 4 GB maximum is an engineering target.
 - Diagnostics and telemetry policy.
 - Supported hardware and firmware matrix.
