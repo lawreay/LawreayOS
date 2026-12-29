@@ -264,8 +264,8 @@ The proposed installation experience includes:
 3. Hardware compatibility assessment.
 4. Installation type selection.
 5. Disk and partition configuration.
-6. User account configuration.
-7. Browser selection.
+6. Optional full-disk encryption recommendation and recovery-key explanation.
+7. User account creation, with the first account as administrator and optional additional standard or administrator accounts.
 8. Optional Developer Pack selection.
 9. Installation progress.
 10. First-boot welcome experience.
@@ -301,17 +301,19 @@ If the user makes no selection, the Live desktop will start automatically after 
 
 The Live session will log in automatically without requesting credentials. This applies only to the temporary Live session; installation still requires creating a normal user account. The Live session will normally be temporary. Changes may disappear after reboot unless persistence is implemented.
 
-## 12. User Accounts and Login
+## 12. User Accounts, Login and Session Locking
 
-LawreayOS will support optional automatic login.
+The first account created during installation receives administrator privileges by default. Users may create additional standard or administrator accounts during setup or later through account management. A separate administrator account is not required for a single-user installation.
 
 Planned behaviour:
 
 - Password-protected login by default.
-- Optional automatic login.
-- Ability to disable automatic login.
+- Optional automatic login, which users can disable.
 - Password authentication for administrative operations.
-- Proper separation between standard users and system administration.
+- Configurable automatic screen locking after inactivity, with a five-minute default.
+- A manual screen-lock shortcut.
+- Authentication required to unlock an installed user session.
+- The temporary Live session follows its separate automatic-login policy.
 
 ## 13. Storage Requirements
 
@@ -467,3 +469,8 @@ The host firewall will be enabled by default using Ubuntu's UFW infrastructure. 
 Applications use standard Linux user and group permissions. Privileged operations require clear administrator authorization; LawreayOS will not introduce a custom permission engine or promise that ordinary Linux permissions provide application sandboxing. Sandboxing may be used selectively where supported.
 
 LawreayOS collects no automatic telemetry, usage analytics, hardware inventories or diagnostic uploads. Essential logs remain local. Any future external diagnostic sharing must require explicit user action and consent. The no-telemetry policy must be verified against the built image before it is claimed as technically enforced.
+
+
+## Account Protection and Disk Encryption
+
+The installer will recommend full-disk encryption while allowing users to decline. It must explain the role of the encryption passphrase and recovery key, and warn that losing both may make encrypted data unrecoverable. Encryption and recovery workflows must be validated for the supported boot modes, filesystem choices and dual-boot configurations before release. Recovery secrets must not be exposed in logs or transmitted externally.

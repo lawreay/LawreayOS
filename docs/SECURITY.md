@@ -141,3 +141,12 @@ Before a stable release, review:
 - Privacy disclosures and network activity.
 
 A checklist is not evidence of security. Record the tests and review evidence for each release.
+
+
+## 10. Accounts, session locking and full-disk encryption
+
+The first account created during installation is an administrator by default. The installer may create additional standard or administrator accounts, and account management must remain available after installation. Use established Linux account, group and authorization mechanisms; do not create a parallel identity system. A separate administrator account is not required for a single-user installation.
+
+Installed sessions must lock automatically after five minutes of inactivity by default, with a configurable timeout and a manual lock shortcut. Authentication is required to unlock an installed session. Treat the temporary Live session separately because its automatic login is an explicitly confirmed convenience for a non-installed environment.
+
+Offer and recommend full-disk encryption during installation, but allow the user to decline. Before enabling it, explain the passphrase and recovery-key responsibilities and clearly warn that losing both may make encrypted data unrecoverable. Do not log, upload or otherwise expose passphrases or recovery material. Use established, supported Linux encryption tooling and validate boot, dual-boot and recovery paths for every advertised configuration. Full-disk encryption does not replace backups, and support staff must not promise recovery without valid recovery material.

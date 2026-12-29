@@ -37,7 +37,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-013 | Recovery | Basic recovery mode, Live USB repair guidance, logs and troubleshooting; automatic snapshots/rollback are not committed for the first release | Confirmed |
 | D-014 | Firewall | Firewall enabled by default; block unsolicited incoming connections by default and allow outgoing connections unless configured otherwise | Confirmed |
 | D-015 | Permissions | Standard Linux permissions; applications run as the logged-in user; privileged operations require authentication; this is not full application sandboxing | Confirmed |
-| D-016 | Account roles | First created account is administrator; additional accounts are standard users by default | Confirmed |
+| D-016 | Account roles | First created account is administrator; additional accounts are standard users by default | Superseded by D-100 |
 | D-017 | Multi-user | Separate user accounts, home directories, preferences and login sessions | Confirmed |
 | D-018 | Package management | APT is the initial Linux package-management system; Flatpak is out of initial scope | Confirmed |
 | D-019 | Application manager | Custom LawreayOS application-management interface backed by APT, not a new package engine | Confirmed |
@@ -133,6 +133,9 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-096 | Default firewall policy | Enable the host firewall by default using Ubuntu's UFW infrastructure. Block unsolicited incoming connections and allow normal outgoing connections; do not build a custom firewall engine. | Confirmed; firewall defaults, service exposure and usability require validation |
 | D-097 | Application permissions | Use standard Linux user and group permissions, with clear administrator authorization for privileged operations. Do not create a custom permission system; use sandboxing selectively where supported. | Confirmed; authorization flows and any selected sandbox integrations require validation |
 | D-098 | Telemetry and diagnostics | Do not automatically collect or transmit usage analytics, hardware inventories, crash reports or diagnostic data. Keep essential logs local; any external diagnostic sharing requires explicit user action and consent. | Confirmed; base-image services and network activity require audit and validation |
+| D-099 | Automatic screen locking | Provide configurable automatic screen locking after inactivity, with a 5-minute default and a manual lock shortcut. Unlocking an installed user session requires authentication; the temporary Live session remains governed by its separate policy. | Confirmed; timeout, lock/unlock and session behaviour require validation |
+| D-100 | Account creation | The first account created during installation is an administrator by default. Allow additional standard or administrator accounts during setup or later through account management. Do not require a separate administrator account for a single-user installation. This supersedes D-016's default role for additional accounts. | Confirmed; installer and account-management flows require validation |
+| D-101 | Full-disk encryption | Recommend full-disk encryption during installation but allow users to decline. Explain passphrase and recovery-key responsibilities; losing both may make encrypted data unrecoverable. Validate encryption and recovery across supported boot modes and filesystem configurations. | Confirmed; installer integration and recovery workflows require validation |
 
 ## Proposed or unresolved items
 
