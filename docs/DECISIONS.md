@@ -116,6 +116,9 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-083 | Launcher dismissal | Close the launcher when the user presses `Esc`, clicks outside it, or launches an application. | Confirmed; dismissal, focus restoration and launch behaviour require validation |
 | D-084 | Launcher visual layout | Use a minimal search panel with the search field at the top and favourite and recently used applications below. Do not add application categories or a dense application grid to the initial launcher. | Confirmed; layout, accessibility and 4 GB target performance require validation |
 
+| D-085 | Window snapping | Retain traditional movable and resizable windows, and add enhanced snap layouts for arranging multiple windows. Do not require automatic tiling. Prefer existing XFCE-compatible components over a custom window manager. | Confirmed; snapping behaviour, keyboard access and resource use require validation |
+| D-086 | Virtual workspaces | Provide visual virtual workspaces with previews, user-defined names and application grouping. Defer advanced application-specific workspace automation from the first release. | Confirmed; workspace navigation, application grouping and performance require validation |
+
 ## Proposed or unresolved items
 
 The following are not approved decisions:
