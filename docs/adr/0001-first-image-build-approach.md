@@ -1,0 +1,131 @@
+# ADR-0001: First bootable image build approach
+
+- **Status:** Proposed
+- **Date:** 2026-12-29
+- **Decision owner:** Project owner
+- **Related decisions:** D-001, D-047, D-048, D-068, D-069
+- **Related documents:** [MVP specification](../MVP-SPEC.md), [Architecture](../ARCHITECTURE.md), [Roadmap](../ROADMAP.md)
+
+## Context
+
+LawreayOS needs a repeatable Ubuntu 26.04 LTS x86_64 live image with XFCE, offline installation capability and a maintainable customization process. The first engineering milestone must avoid rebuilding Ubuntu's installer, boot infrastructure or desktop environment.
+
+The ISO target is 4 GB, but it is an engineering target and the complete standard offline installation must take priority. Canonical's published Ubuntu 26.04.1 desktop ISO is approximately 6.0 GB. The published Xubuntu 26.04.1 desktop ISO is approximately 4.8 GB, while Xubuntu Minimal is approximately 3.0 GB. These are upstream image sizes, not predictions of the final LawreayOS image size.
+
+Canonical's current image documentation:
+- [Ubuntu 26.04.1 release images](https://releases.ubuntu.com/26.04/)
+- [Xubuntu 26.04.1 release images](https://cdimages.ubuntu.com/xubuntu/releases/26.04.1/release/)
+- [Canonical guide to creating installer images](https://ubuntu.com/hardware/docs/image-cookbook/howto/images/create_installer_image/)
+- [Canonical guide to customizing installer images](https://ubuntu.com/hardware/docs/image-cookbook/howto/images/customize_installer_image/)
+
+Canonical documents `livecd-rootfs` as its image-building tool and documents the Xubuntu desktop and Xubuntu minimal configurations. Canonical's image-customization guide recommends `livefs-editor` for modifying an existing live-installer image rather than patching the multi-stage image build tools directly.
+
+## Options considered
+
+### Option A: Start from Xubuntu Minimal and customize the existing installer image
+
+Use the official Xubuntu Minimal 26.04.1 AMD64 image as the prototype base. Apply controlled customizations with `livefs-editor`, using a version-pinned Python environment and a declarative YAML action file. Keep the source ISO checksum, action file, tool version and output checksum in the build record.
+
+Benefits:
+- XFCE is already the desktop foundation.
+- The published minimal image is approximately 3.0 GB, leaving more room for required offline packages than the full desktop image.
+- Reuses an existing Ubuntu-family live installer and bootable image.
+- Canonical documents `livefs-editor` as the recommended route for modifying an existing installer image.
+- Lowest initial engineering effort for proving the live-image workflow.
+
+Costs and risks:
+- `livefs-editor` is a separate project, not the complete Canonical image-build pipeline.
+- The image's existing package choices and installer assumptions must be understood before adding/removing packages.
+- The resulting image must be checked for boot integrity, package consistency, offline installation, UEFI/Legacy BIOS and Secure Boot behaviour.
+- Upstream changes may require updating the action file or pinned tool version.
+
+### Option B: Build the Xubuntu Minimal image configuration with Canonical's livecd-rootfs tooling
+
+Use the Ubuntu 26.04 `livecd-rootfs` package and its documented build scripts with the Xubuntu minimal project configuration, then maintain LawreayOS-specific package/configuration hooks.
+
+Benefits:
+- Uses Canonical's image-build tooling and documented Xubuntu minimal configuration.
+- Greater control over package selection and build-time customization.
+- Better potential foundation for a long-term reproducible pipeline if the required hooks and build environment are maintained.
+
+Costs and risks:
+- More complex than modifying an existing installer image.
+- The package documentation warns that `livecd-rootfs` changes significantly between Ubuntu releases.
+- Requires a deeper understanding of Ubuntu image seeds, hooks, installer layers and build environment.
+- Risks spending time recreating infrastructure already provided by the upstream Xubuntu image.
+
+### Option C: Start from the full Ubuntu Desktop image and add XFCE
+
+Benefits:
+- Starts from the Ubuntu Desktop image and its existing desktop installer experience.
+
+Costs and risks:
+- The published image is approximately 6.0 GB before LawreayOS customizations.
+- Adding XFCE before removing GNOME risks duplicate desktop components, applications, services and storage.
+- More work to achieve the desired lightweight desktop and ISO budget.
+- Does not align with the project's already confirmed XFCE-first desktop foundation.
+
+## Decision
+
+No build toolchain is accepted yet.
+
+**Proposed prototype direction:** Option A, using the Xubuntu Minimal 26.04.1 AMD64 image with a pinned `livefs-editor` version and a version-controlled YAML customization file.
+
+Option B remains the long-term alternative if the prototype demonstrates that livefs-editor cannot provide a reliable, repeatable, maintainable build or preserve the required installer behaviour.
+
+Option C is not recommended.
+
+## Rationale
+
+Option A is the shortest path to a bootable prototype and uses an upstream XFCE image rather than layering a second desktop environment onto Ubuntu Desktop. It also provides the most favourable starting ISO size of the compared published images.
+
+This is a prototype recommendation, not proof that the 4 GB target will be met. Package additions, offline installer content and the final compressed image must be measured. The installer and firmware paths must be validated before the approach is accepted for release.
+
+## Consequences
+
+### Positive
+- Reduces initial image-building complexity.
+- Keeps XFCE as the native desktop foundation.
+- Preserves a clear route to a more controlled build pipeline if required.
+
+### Negative and trade-offs
+- Adds a pinned third-party image-editing tool to the build process.
+- May require migration to direct livecd-rootfs builds later.
+- The upstream minimal image's installer behaviour may constrain customization.
+
+### Security and privacy
+- Verify the source ISO using Canonical's published checksums and signature before modification.
+- Pin the customization tool to a reviewed version/commit and inspect its dependencies.
+- Do not place signing keys, credentials or personal data in image customization files.
+- Inspect the resulting image for unexpected services, repositories and telemetry.
+- Preserve upstream package signatures and APT trust; do not bypass package verification.
+
+### Performance and resource impact
+- The smaller upstream image provides package-size headroom, but does not prove the installed system meets the 4 GB RAM requirement.
+- Measure idle memory, workload memory pressure, boot time and installed footprint on real hardware.
+
+### Maintenance and migration
+- Keep customization actions declarative and source-controlled.
+- Record the source ISO version and checksum for every build.
+- Re-evaluate the toolchain on Ubuntu LTS base upgrades.
+- Migrate to Option B only if repeatability, security, installer integrity or long-term maintenance requires it.
+
+## Validation plan
+
+Before accepting Option A:
+1. Verify the official Xubuntu Minimal ISO checksum and signature.
+2. Pin and install the chosen livefs-editor revision in an isolated build environment.
+3. Create a minimal customization that changes one harmless file and adds one small package.
+4. Build the output ISO and verify its checksum.
+5. Boot it in UEFI and Legacy BIOS virtual machines.
+6. Boot it on at least one physical reference system.
+7. Verify XFCE login, network, audio, display, keyboard, pointer and live-session behaviour.
+8. Run the existing installer and complete an offline installation on a disposable disk.
+9. Confirm the installed package state and boot path; test Secure Boot where available.
+10. Record build duration, ISO size, package manifest, test environment and limitations.
+
+Do not add the complete LawreayOS application set until this minimal prototype passes.
+
+## Change history
+
+- 2026-12-29: Initial proposal based on Canonical's Ubuntu 26.04 image documentation and published Ubuntu/Xubuntu image sizes.
