@@ -34,7 +34,8 @@ Benefits:
 - Lowest initial engineering effort for proving the live-image workflow.
 
 Costs and risks:
-- `livefs-editor` is a separate project, not the complete Canonical image-build pipeline.
+- Canonical's customization guide recommends `livefs-editor` for modifying existing installer images, but the tool README explicitly says desktop installer ISO support has not been thoroughly considered. Xubuntu Minimal desktop compatibility is therefore an unverified assumption and a prototype gate, not an established capability.
+- The tool is not a Canonical product and is not supported as such; pin and review an exact source revision before use.
 - The image's existing package choices and installer assumptions must be understood before adding/removing packages.
 - The resulting image must be checked for boot integrity, package consistency, offline installation, UEFI/Legacy BIOS and Secure Boot behaviour.
 - Upstream changes may require updating the action file or pinned tool version.
@@ -114,18 +115,20 @@ This is a prototype recommendation, not proof that the 4 GB target will be met. 
 
 Before accepting Option A:
 1. Verify the official Xubuntu Minimal ISO checksum and signature.
-2. Pin and install the chosen livefs-editor revision in an isolated build environment.
-3. Create a minimal customization that changes one harmless file and adds one small package.
-4. Build the output ISO and verify its checksum.
-5. Boot it in UEFI and Legacy BIOS virtual machines.
-6. Boot it on at least one physical reference system.
-7. Verify XFCE login, network, audio, display, keyboard, pointer and live-session behaviour.
-8. Run the existing installer and complete an offline installation on a disposable disk.
-9. Confirm the installed package state and boot path; test Secure Boot where available.
-10. Record build duration, ISO size, package manifest, test environment and limitations.
+2. Review the livefs-editor source, dependencies, supported actions and exact revision; install it in an isolated Linux build environment.
+3. First prove that the tool can read and repack the Xubuntu Minimal desktop ISO without breaking its boot structure. Treat any unsupported desktop-specific structure or unexplained warning as a stop condition.
+4. If the no-op/round-trip check is successful, create a minimal customization that changes one harmless file and adds one small package.
+5. Build the output ISO and verify its checksum and internal file/boot structure.
+6. Boot it in UEFI and Legacy BIOS virtual machines.
+7. Boot it on at least one physical reference system.
+8. Verify XFCE login, network, audio, display, keyboard, pointer and live-session behaviour.
+9. Run the existing installer and complete an offline installation on a disposable disk.
+10. Confirm the installed package state and boot path; test Secure Boot where available.
+11. Record build duration, ISO size, package manifest, tool revision, test environment and limitations.
 
 Do not add the complete LawreayOS application set until this minimal prototype passes.
 
 ## Change history
 
 - 2026-12-29: Initial proposal based on Canonical's Ubuntu 26.04 image documentation and published Ubuntu/Xubuntu image sizes.
+- 2026-12-29: Clarified that desktop ISO compatibility is explicitly unverified in the tool README; added a no-op/round-trip integrity gate before any customization.
