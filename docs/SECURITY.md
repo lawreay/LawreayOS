@@ -85,6 +85,15 @@ CI may access only the restricted key through tightly scoped protected environme
 - APT clients must reject expired repository metadata. When offline or unable to refresh metadata, report that updates cannot proceed; do not silently use expired metadata or offer a routine bypass. Existing installed applications and local system functions must remain usable.
 - Test valid metadata, expired metadata, unavailable repositories, routine key overlap and retirement, invalid signatures, unknown keys, and emergency trust reset. Confirm that failures block package updates without making the installed desktop unusable.
 
+### Update failure and interruption recovery
+
+- Use APT's established package repair and dependency recovery mechanisms. Do not implement a separate package-repair engine or run custom automatic repair routines.
+- Detect interrupted package operations on the next boot and present recovery guidance. Do not automatically execute package repair or system rollback during startup.
+- Provide a graphical recovery assistant as the normal user path and an advanced terminal option. Both must invoke supported APT mechanisms and require administrator authorization for privileged operations.
+- Explain the failure, the proposed action and any expected consequences before the user authorizes recovery. Preserve useful diagnostic output without automatically uploading it.
+- Test interrupted `dpkg` operations, dependency errors, unavailable repositories, expired metadata and recovery attempts that fail. Confirm the desktop remains usable when updates cannot be repaired immediately.
+- A dedicated recovery environment and automatic filesystem rollback are not part of the first-release recovery design unless later evidence demonstrates a critical requirement.
+
 ## 6. Installer safety
 
 Disk installation is a high-impact operation. The installer must:
