@@ -8,7 +8,7 @@ WORK_ROOT="${1:-.build/upstream/tinycore/${VERSION}}"
 ISO_PATH="${WORK_ROOT}/downloads/TinyCorePure64-${VERSION}.iso"
 ISO_ROOT="${WORK_ROOT}/iso-root"
 OUTPUT="${2:-dist/LawreayOS-0.1.0-dev-x86_64.iso}"
-OVERLAY=".build/lawreayos-overlay/lawreay-overlay.gz"
+OVERLAY=".build/lawreayos-overlay/lawreay.gz"
 
 for command in bash python3 xorriso gzip cpio find sha256sum; do
     command -v "$command" >/dev/null 2>&1 || {
@@ -25,8 +25,14 @@ CORE_ARCHIVE="$(find "$ISO_ROOT" -type f -name 'corepure64.gz' -print -quit)"
 [[ -n "$CORE_ARCHIVE" ]] || { echo "corepure64.gz not found in extracted ISO." >&2; exit 1; }
 CORE_REL="${CORE_ARCHIVE#"$ISO_ROOT"}"
 CORE_DIR="$(dirname "$CORE_REL")"
-OVERLAY_REL="$CORE_DIR/lawreay-overlay.gz"
+OVERLAY_REL="$CORE_DIR/lawreay.gz"
 OVERLAY_ISO_PATH="/${OVERLAY_REL#/}"
+OVERLAY_BASENAME="$(basename "$OVERLAY_ISO_PATH")"
+OVERLAY_STEM="${OVERLAY_BASENAME%%.*}"
+if [[ ${#OVERLAY_STEM} -gt 8 ]]; then
+    printf "Boot overlay filename must use an 8-character-or-shorter stem: %s\\n" "$OVERLAY_BASENAME" >&2
+    exit 1
+fi
 
 bash scripts/build-lawreayos-overlay.sh "$CORE_ARCHIVE" "$OVERLAY"
 
@@ -66,7 +72,7 @@ for path in root.rglob("*"):
             nonlocal_dummy = match.group(0)
             value = match.group(1)
             parts = value.split(",")
-            if any("lawreay-overlay.gz" in part for part in parts):
+            if any("lawreay.gz" in part for part in parts):
                 return nonlocal_dummy
             return "initrd=" + value + "," + overlay
 
@@ -80,7 +86,7 @@ for path in root.rglob("*"):
         match = re.match(r"^(\s*initrd\s+)([^\s#]+)(.*)$", line, flags=re.I)
         if match and "corepure64.gz" in match.group(2):
             value = match.group(2)
-            if "lawreay-overlay.gz" not in value:
+            if "lawreay.gz" not in value:
                 value = value + "," + overlay
             updated = match.group(1) + value + match.group(3)
             output.append(updated)
@@ -116,7 +122,7 @@ rm -f "$OUTPUT"
 # plus the new overlay. All original ISO files are taken from the source ISO.
 CONFIGS=()
 while IFS= read -r -d '' config; do
-    if grep -q 'lawreay-overlay.gz' "$config"; then
+    if grep -q 'lawreay.gz' "$config"; then
         rel="${config#"$ISO_ROOT"}"
         CONFIGS+=("$rel")
     fi
