@@ -17,7 +17,7 @@ done
 [[ -f "$CORE_ARCHIVE" ]] || { printf 'Core archive not found: %s\n' "$CORE_ARCHIVE" >&2; exit 1; }
 
 ROOT="$STAGE/root"
-mkdir -p "$ROOT/etc" "$ROOT/usr/local/bin" "$ROOT/opt"
+mkdir -p "$ROOT/etc" "$ROOT/usr/local/bin" "$ROOT/usr/local/share/lawreayos/branding" "$ROOT/opt"
 
 cat > "$ROOT/etc/lawreayos-release" <<'EOF'
 NAME="LawreayOS"
@@ -35,6 +35,7 @@ cat > "$ROOT/usr/local/bin/lawreayos-version" <<'EOF'
 if [ -r /etc/lawreayos-release ]; then
     . /etc/lawreayos-release
     printf '%s\n' "$PRETTY_NAME"
+    printf 'Tagline: Less weight. More possibility.\n'
     printf 'Base: %s %s (%s)\n' "$BASE_NAME" "$BASE_VERSION" "$ARCH"
 else
     echo "LawreayOS release metadata is missing." >&2
@@ -43,15 +44,18 @@ fi
 EOF
 chmod 755 "$ROOT/usr/local/bin/lawreayos-version"
 
-# Preserve an upstream bootlocal hook if the base contains one. Tiny Core
-# executes /opt/bootlocal.sh through its normal bootsync mechanism.
+# Install the approved vector identity into the live filesystem.
+cp branding/lawreayos-logo.svg "$ROOT/usr/local/share/lawreayos/branding/"
+cp branding/lawreayos-mark.svg "$ROOT/usr/local/share/lawreayos/branding/"
+
+# Preserve an upstream bootlocal hook if the base contains one.
 UPSTREAM="$STAGE/upstream"
 mkdir -p "$UPSTREAM"
 PATTERNS="$STAGE/bootlocal.patterns"
 printf '*opt/bootlocal.sh\\n' > "$PATTERNS"
 gzip -dc "$CORE_ARCHIVE" | (
     cd "$UPSTREAM"
-    cpio -id --quiet --no-absolute-filenames --no-preserve-owner --pattern-file="$PATTERNS"
+    cpio -id --quiet --no-absolute-paths --no-preserve-owner --pattern-file="$PATTERNS"
 ) 2>/dev/null || true
 if [[ -f "$UPSTREAM/opt/bootlocal.sh" ]]; then
     cp "$UPSTREAM/opt/bootlocal.sh" "$ROOT/opt/bootlocal.sh"
