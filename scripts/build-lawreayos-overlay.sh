@@ -4,7 +4,6 @@ set -euo pipefail
 
 CORE_ARCHIVE="${1:?Usage: build-lawreayos-overlay.sh /path/to/corepure64.gz [output.gz]}"
 OUTPUT="${2:-.build/lawreayos-overlay/lawreay-overlay.gz}"
-VERSION="0.1.0-dev"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
@@ -47,6 +46,10 @@ chmod 755 "$ROOT/usr/local/bin/lawreayos-version"
 # Install the approved vector identity into the live filesystem.
 cp branding/lawreayos-logo.svg "$ROOT/usr/local/share/lawreayos/branding/"
 cp branding/lawreayos-mark.svg "$ROOT/usr/local/share/lawreayos/branding/"
+
+# Install the About application and its setup helper.
+install -m 755 scripts/lawreayos-about "$ROOT/usr/local/bin/lawreayos-about"
+install -m 755 scripts/lawreayos-about-setup "$ROOT/usr/local/bin/lawreayos-about-setup"
 
 # Preserve an upstream bootlocal hook if the base contains one.
 UPSTREAM="$STAGE/upstream"
