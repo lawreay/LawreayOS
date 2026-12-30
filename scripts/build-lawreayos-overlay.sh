@@ -48,6 +48,10 @@ chmod 755 "$ROOT/usr/local/bin/lawreayos-version"
 cp branding/lawreayos-logo.svg "$ROOT/usr/local/share/lawreayos/branding/"
 cp branding/lawreayos-mark.svg "$ROOT/usr/local/share/lawreayos/branding/"
 
+# Install the clipboard GUI and its one-time extension setup command.
+install -m 755 scripts/lawreayos-clipboard "$ROOT/usr/local/bin/lawreayos-clipboard"
+install -m 755 scripts/lawreayos-clipboard-setup "$ROOT/usr/local/bin/lawreayos-clipboard-setup"
+
 # Preserve an upstream bootlocal hook if the base contains one.
 UPSTREAM="$STAGE/upstream"
 mkdir -p "$UPSTREAM"

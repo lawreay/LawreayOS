@@ -1,0 +1,52 @@
+#!/bin/sh
+# Install the small GUI dependencies and add the clipboard utility to FLWM.
+set -eu
+
+SCRIPT_DIR="/usr/local/bin"
+APP="$SCRIPT_DIR/lawreayos-clipboard"
+TCE_DIR_FILE="/etc/sysconfig/tcedir"
+
+if [ "$(id -u)" -eq 0 ]; then
+    echo "Run this command as the normal desktop user, not root." >&2
+    exit 1
+fi
+
+if [ ! -x "$APP" ]; then
+    echo "Clipboard application is missing: $APP" >&2
+    exit 1
+fi
+
+if [ ! -r "$TCE_DIR_FILE" ]; then
+    echo "Tiny Core extension directory is not configured." >&2
+    echo "Configure persistent TCE storage before installing desktop utilities." >&2
+    exit 1
+fi
+
+TCE_DIR="$(cat "$TCE_DIR_FILE")"
+case "$TCE_DIR" in
+    /*) ;;
+    *)
+        echo "Invalid TCE directory in $TCE_DIR_FILE: $TCE_DIR" >&2
+        exit 1
+        ;;
+esac
+
+mkdir -p "$TCE_DIR"
+tce-load -wi Xdialog xclip
+
+ONBOOT="$TCE_DIR/onboot.lst"
+touch "$ONBOOT"
+for extension in Xdialog.tcz xclip.tcz; do
+    if ! grep -Fqx "$extension" "$ONBOOT"; then
+        printf '%s\n' "$extension" >> "$ONBOOT"
+    fi
+done
+
+WMX="$HOME/.wmx"
+mkdir -p "$WMX"
+ln -sf "$APP" "$WMX/LawreayOS-Clipboard"
+
+echo "Clipboard GUI installed."
+echo "Open the FLWM desktop menu by right-clicking an empty area, then select LawreayOS-Clipboard."
+echo "Text can be copied from this window; paste into other GUI applications with Ctrl+V."
+echo "The clipboard history is not saved by this utility."
