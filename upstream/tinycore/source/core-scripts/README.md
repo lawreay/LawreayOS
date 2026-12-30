@@ -11,7 +11,7 @@ This directory contains a vendored subset of upstream Tiny Core Core-scripts for
 - License: GNU General Public License version 2; see [LICENSE](LICENSE).
 - Upstream copyright notices are retained in the imported files.
 
-The first seven files imported earlier were checked against this exact commit. Their Git blob IDs match exactly, confirming that the existing files are from the pinned upstream snapshot.
+All 17 imported source files were checked against this exact commit. Their Git blob IDs match the corresponding upstream blobs, confirming that the imported files are byte-for-byte copies of that pinned source snapshot.
 
 ## Imported source files
 
