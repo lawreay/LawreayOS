@@ -1,6 +1,6 @@
 # Tiny Core Upstream Import and Build Workspace
 
-**Status:** Initial import workflow; not yet executed or validated.
+**Status:** Pinned base and Core-scripts release comparison verified.
 **Pinned baseline:** TinyCorePure64 16.2, x86_64.
 **Purpose:** Stage the official release image for inspection and remastering without polluting the LawreayOS Git history with generated binaries.
 
@@ -37,6 +37,37 @@ Expected workspace:
 
 The script checks that the extracted image contains `vmlinuz64` and `corepure64.gz`. It does not modify upstream files or create a LawreayOS remaster.
 
+## Phase 2: Core-scripts source reconciliation
+
+The vendored subset under `upstream/tinycore/source/core-scripts/` is an exact snapshot of Core-scripts Git commit `dd2d15f6d8dc65517ff75fb088df0fd54d926c62`. That Git snapshot is intentionally kept unchanged.
+
+The verified TinyCorePure64 16.2 release contains 17 of the tracked runtime paths. The comparison result is:
+
+| Result | Files |
+|---|---:|
+| Exact byte-for-byte matches | 15 |
+| Different contents | 2 |
+| Missing | 0 |
+
+The two release/runtime differences are:
+
+- `etc/init.d/tc-functions`
+- `usr/bin/tce-update`
+
+These differences do not indicate a failed ISO download or missing runtime files. They show that the pinned Git snapshot is not byte-for-byte identical to the two versions shipped in the 16.2 release image. In particular, the Git snapshot contains later/different mirror handling logic in `tc-functions` and a different zsync protocol check in `tce-update`. The release copies are preserved by CI as generated comparison artifacts, with unified diffs and SHA-256 values.
+
+The exact release-runtime files are pinned by SHA-256 in [`upstream/tinycore/releases/16.2/CORE-SCRIPTS-SHA256SUMS`](../upstream/tinycore/releases/16.2/CORE-SCRIPTS-SHA256SUMS). This record identifies the files extracted from the verified release image; it does not claim to identify the exact upstream Git commit used to build that image.
+
+**Decision:** retain both source records separately. Do not overwrite the pinned Git snapshot, do not replace the release files in the core archive, and do not patch either runtime file unless a demonstrated LawreayOS requirement and a test justify it. For the first remaster, use the official release runtime as-is and implement additive customizations in a separate overlay or extension.
+
+The verifier now:
+- Re-extracts the 17 selected paths from the pinned release archive.
+- Confirms the two release-runtime SHA-256 values.
+- Generates a TSV comparison report and unified diffs.
+- Fails CI if the expected 15/2/0 comparison totals change.
+
+The workflow publishes the comparison report, release-runtime copies, hashes and diffs as the `tinycore-16.2-source-verification` artifact.
+
 ## Remastering strategy
 
 Prefer a separate LawreayOS initramfs overlay for additive early-boot customizations, leaving the upstream core archive intact. This makes the changes easier to audit and reduces the work needed when the pinned upstream base is updated. It requires a bootloader configuration that supports loading multiple initramfs images.
@@ -45,17 +76,17 @@ Keep ordinary applications as Tiny Core extensions in the TCE system rather than
 
 ## Next engineering gates
 
-1. Execute the fetch script and retain its checksum output.
-2. Inventory the extracted ISO tree, boot configuration, kernel, core archive, included extensions and licence notices.
-3. Extract the actual `corepure64.gz` and compare the 17 vendored Core-scripts files against the files shipped in the image. The first automated comparison completed successfully: 15 files match exactly, two differ (`etc/init.d/tc-functions` and `usr/bin/tce-update`), and none are missing. The workflow preserves the two runtime versions as artifacts for review. Resolve these differences before claiming complete source alignment.
-4. Identify the exact Tiny Core 16.2 x86_64 extension repository and record the kernel/module ABI.
-5. Compare the staged files with the already booted VM baseline.
-6. Only then create a minimal LawreayOS overlay and a reproducible remaster script.
+1. Inventory the extracted ISO tree, boot configuration, kernel, core archive, included extensions and licence notices.
+2. Identify the exact Tiny Core 16.2 x86_64 extension repository and record the kernel/module ABI.
+3. Compare the staged files with the already booted VM baseline.
+4. Create a minimal LawreayOS overlay and a reproducible remaster script.
+5. Produce and boot the first customized ISO in VirtualBox.
 
 Do not bulk-copy extension repositories or source archives into the main repository. Select extensions through a reviewed manifest and fetch the exact dependency closure during builds. Keep upstream components intact unless a documented patch is necessary.
 
 ## Upstream references
 
+- [Tiny Core 16.2 release announcement](https://forum.tinycorelinux.net/index.php?topic=27807.0)
 - [Tiny Core 16.x x86_64 release directory](https://distro.ibiblio.org/tinycorelinux/16.x/x86_64/release/)
 - [Tiny Core project downloads and edition descriptions](https://distro.ibiblio.org/tinycorelinux/downloads.html)
 - [Tiny Core remastering guide](https://wiki.tinycorelinux.net/doku.php?id=wiki:remastering)
