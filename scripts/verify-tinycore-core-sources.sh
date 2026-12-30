@@ -38,7 +38,10 @@ gzip -dc "$CORE_ARCHIVE" | (
 )
 
 REPORT="$WORK_ROOT/source-comparison.tsv"
-mkdir -p "$WORK_ROOT"
+DIFFERENCES="$WORK_ROOT/source-differences"
+mkdir -p "$WORK_ROOT" "$DIFFERENCES"
+rm -rf "$DIFFERENCES"
+mkdir -p "$DIFFERENCES"
 printf 'status\tpath\n' > "$REPORT"
 
 matches=0
@@ -60,6 +63,8 @@ while IFS=$'\t' read -r path expected_blob; do
         ((matches += 1))
     else
         printf 'different\t%s\n' "$path" >> "$REPORT"
+        mkdir -p "$DIFFERENCES/$(dirname "$path")"
+        cp "$shipped" "$DIFFERENCES/$path"
         ((mismatches += 1))
     fi
 done < "$MANIFEST"
