@@ -47,7 +47,7 @@ Keep ordinary applications as Tiny Core extensions in the TCE system rather than
 
 1. Execute the fetch script and retain its checksum output.
 2. Inventory the extracted ISO tree, boot configuration, kernel, core archive, included extensions and licence notices.
-3. Extract the actual `corepure64.gz` and compare the 17 vendored Core-scripts files against the files shipped in the image. The source snapshot is verified against its Git commit, but exact release alignment remains unproven.
+3. Extract the actual `corepure64.gz` and compare the 17 vendored Core-scripts files against the files shipped in the image. The first automated comparison completed successfully: 15 files match exactly, two differ (`etc/init.d/tc-functions` and `usr/bin/tce-update`), and none are missing. The workflow preserves the two runtime versions as artifacts for review. Resolve these differences before claiming complete source alignment.
 4. Identify the exact Tiny Core 16.2 x86_64 extension repository and record the kernel/module ABI.
 5. Compare the staged files with the already booted VM baseline.
 6. Only then create a minimal LawreayOS overlay and a reproducible remaster script.
