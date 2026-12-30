@@ -13,7 +13,7 @@ if [[ -z "$CORE_ARCHIVE" ]]; then
     exit 1
 fi
 
-for command in gzip cpio cmp; do
+for command in gzip cpio cmp grep; do
     command -v "$command" >/dev/null 2>&1 || {
         printf 'Missing required command: %s\n' "$command" >&2
         exit 1
@@ -25,8 +25,18 @@ trap 'rm -rf "$TMP_ROOT"' EXIT
 ROOTFS="$TMP_ROOT/rootfs"
 mkdir -p "$ROOTFS"
 
-printf 'Extracting %s for read-only source comparison...\n' "$CORE_ARCHIVE"
-gzip -dc "$CORE_ARCHIVE" | (cd "$ROOTFS" && cpio -id --quiet --no-absolute-filenames)
+# Tiny Core's core archive contains device nodes. GitHub-hosted runners do not
+# permit creating them, and they are irrelevant to comparing regular source
+# files, so exclude /dev from extraction.
+ARCHIVE_LIST="$TMP_ROOT/archive.list"
+gzip -dc "$CORE_ARCHIVE" | cpio -it --quiet > "$ARCHIVE_LIST"
+grep -Ev '^\.?/?dev(/|$)' "$ARCHIVE_LIST" > "$TMP_ROOT/extract.list"
+
+printf 'Extracting regular core files from %s...\n' "$CORE_ARCHIVE"
+gzip -dc "$CORE_ARCHIVE" | (
+    cd "$ROOTFS"
+    cpio -id --quiet --no-absolute-filenames --no-preserve-owner < "$TMP_ROOT/extract.list"
+)
 
 REPORT="$WORK_ROOT/source-comparison.tsv"
 mkdir -p "$WORK_ROOT"
