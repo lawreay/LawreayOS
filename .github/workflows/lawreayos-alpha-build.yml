@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - build/phase-3-lawreayos-overlay
+      - branding/lawreayos-identity
   workflow_dispatch:
 
 permissions:

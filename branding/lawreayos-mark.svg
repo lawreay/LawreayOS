@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">LawreayOS symbol</title>
+  <rect width="256" height="256" rx="42" fill="#171717"/>
+  <path fill="#F7F4ED" d="M42 38 112 24v96l68-14L42 198z"/>
+  <path fill="#F7F4ED" d="M137 76 213 111v42h-76z"/>
+  <path fill="#F47721" d="m112 120 101 33v45H42z"/>
+</svg>
