@@ -8,7 +8,7 @@ WORK_ROOT="${1:-.build/upstream/tinycore/${VERSION}}"
 ISO_PATH="${WORK_ROOT}/downloads/TinyCorePure64-${VERSION}.iso"
 ISO_ROOT="${WORK_ROOT}/iso-root"
 OUTPUT="${2:-dist/LawreayOS-0.1.0-dev-x86_64.iso}"
-OVERLAY=".build/lawreayos-overlay/lawreay.gz"
+OVERLAY=".build/lawreayos-overlay/lawreay-overlay.gz"
 
 for command in bash python3 xorriso gzip cpio find sha256sum; do
     command -v "$command" >/dev/null 2>&1 || {
