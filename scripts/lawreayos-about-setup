@@ -3,7 +3,7 @@
 set -eu
 
 APP="/usr/local/bin/lawreayos-about"
-TCE_DIR_FILE="/etc/sysconfig/tcedir"
+TCE_DIR="/etc/sysconfig/tcedir"
 
 if [ "$(id -u)" -eq 0 ]; then
     echo "Run this command as the normal desktop user, not root." >&2
@@ -15,22 +15,12 @@ if [ ! -x "$APP" ]; then
     exit 1
 fi
 
-if [ ! -r "$TCE_DIR_FILE" ]; then
-    echo "Tiny Core extension storage is not configured." >&2
-    echo "Configure persistent TCE storage before installing desktop utilities." >&2
+# In Tiny Core this path is the TCE directory itself, not a text file.
+if [ ! -d "$TCE_DIR" ]; then
+    echo "Persistent extension storage is not configured at $TCE_DIR." >&2
     exit 1
 fi
 
-TCE_DIR="$(cat "$TCE_DIR_FILE")"
-case "$TCE_DIR" in
-    /*) ;;
-    *)
-        echo "Invalid TCE directory: $TCE_DIR" >&2
-        exit 1
-        ;;
-esac
-
-mkdir -p "$TCE_DIR"
 tce-load -wi Xdialog
 
 ONBOOT="$TCE_DIR/onboot.lst"
@@ -44,4 +34,4 @@ mkdir -p "$WMX"
 ln -sf "$APP" "$WMX/About-LawreayOS"
 
 echo "About LawreayOS is installed."
-echo "Right-click an empty area of the desktop and choose About-LawreayOS."
+echo "Right-click the desktop and choose About-LawreayOS."

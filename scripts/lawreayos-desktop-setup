@@ -1,0 +1,50 @@
+#!/bin/sh
+# Apply the approved LawreayOS desktop identity to the current user's FLWM session.
+set -eu
+
+WALLPAPER="/opt/backgrounds/lawreayos-wallpaper.png"
+SETBACKGROUND="$HOME/.setbackground"
+WMX="$HOME/.wmx"
+
+if [ "$(id -u)" -eq 0 ]; then
+    echo "Run this command as the normal desktop user, not root." >&2
+    exit 1
+fi
+
+if [ ! -s "$WALLPAPER" ]; then
+    echo "LawreayOS wallpaper is missing: $WALLPAPER" >&2
+    exit 1
+fi
+
+if ! command -v setbackground >/dev/null 2>&1; then
+    echo "The Tiny Core desktop wallpaper utility is unavailable." >&2
+    echo "The desktop has not been changed." >&2
+    exit 1
+fi
+
+mkdir -p "$WMX"
+
+# Keep the previous user background command so the change can be reversed.
+if [ -f "$SETBACKGROUND" ] && [ ! -f "$HOME/.setbackground.lawreayos-backup" ]; then
+    cp -p "$SETBACKGROUND" "$HOME/.setbackground.lawreayos-backup"
+fi
+
+cat > "$SETBACKGROUND" <<'EOF'
+#!/bin/sh
+setbackground image /opt/backgrounds/lawreayos-wallpaper.png
+EOF
+chmod 755 "$SETBACKGROUND"
+
+# FLWM discovers applications and scripts through symlinks in ~/.wmx.
+ln -sf /usr/local/bin/lawreayos-about "$WMX/About-LawreayOS"
+ln -sf /usr/local/bin/lawreayos-desktop-setup "$WMX/LawreayOS-Desktop-Setup"
+
+"$SETBACKGROUND"
+
+if command -v filetool.sh >/dev/null 2>&1; then
+    filetool.sh -b
+fi
+
+echo "LawreayOS desktop identity applied."
+echo "Your previous background command is backed up as .setbackground.lawreayos-backup."
+echo "The wallpaper and FLWM menu entries are saved through Tiny Core backup."

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Graphical About dialog for LawreayOS on the Tiny Core desktop.
+# Graphical About dialog for LawreayOS.
 set -eu
 
 APP_TITLE="About LawreayOS"
@@ -16,8 +16,6 @@ else
     NAME="LawreayOS"
     PRETTY_NAME="LawreayOS (development build)"
     VERSION="development"
-    BASE_NAME="Tiny Core Linux"
-    BASE_VERSION="unknown"
     ARCH="$(uname -m)"
 fi
 
@@ -28,12 +26,11 @@ Less weight. More possibility.
 
 A lightweight, independent Linux desktop project.
 
-Base system:  $BASE_NAME $BASE_VERSION
 Architecture: $ARCH
-Kernel:       $(uname -r)
+Kernel:      $(uname -r)
 
 Project: github.com/lawreay/LawreayOS
 
-LawreayOS builds on the Tiny Core Linux project.
+Third-party components and licence notices are retained in the system documentation.
 "
 exec Xdialog --title "$APP_TITLE" --msgbox "$ABOUT_TEXT" 18 64

@@ -11,18 +11,28 @@
 
 - `lawreayos-logo.svg`: horizontal logo lockup with tagline.
 - `lawreayos-mark.svg`: square symbol for application icons and compact placements.
+- `lawreayos-wallpaper.svg`: source artwork for the 1920×1080 desktop wallpaper.
 
 ## Runtime installation
 
-The ISO overlay installs both SVG assets at:
+The ISO overlay installs the vector assets and third-party notices at:
 
-`/usr/local/share/lawreayos/branding/`
+`/usr/local/share/lawreayos/`
 
-This phase makes the approved identity available inside the system and includes the tagline in `lawreayos-version`. It does not yet change the desktop wallpaper, bootloader artwork, or window-manager theme. Those should be implemented only after the ISO passes its first VirtualBox boot test, so branding work does not obscure boot regressions.
+The wallpaper source is rendered during the reproducible build and installed at:
+
+`/opt/backgrounds/lawreayos-wallpaper.png`
+
+Run `lawreayos-desktop-setup` as the normal desktop user to apply the wallpaper and add LawreayOS entries to the FLWM menu. The setup keeps a backup of an existing `.setbackground` file and saves the new setting through Tiny Core's normal backup mechanism.
+
+The desktop continues to use the lightweight upstream FLWM window manager. This phase changes the desktop identity without introducing a heavier desktop environment or background service.
+
+## Upstream attribution
+
+The visible desktop and Linux release identity use LawreayOS branding. The technical foundation and third-party licence obligations remain documented in `THIRD-PARTY-NOTICES.md` and the repository's upstream records.
 
 ## Usage
 
 - Use the full lockup on website, documentation and promotional material.
 - Use the square mark for application icons and compact system surfaces.
 - Keep clear space around the mark; do not stretch, rotate or add effects.
-- On dark backgrounds, use a light/white wordmark variant in a future asset update. Do not approximate it with CSS filters in production.

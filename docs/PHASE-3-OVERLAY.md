@@ -1,6 +1,6 @@
 # Phase 3: LawreayOS overlay and first customized ISO
 
-**Status:** Implementation committed; automated build and VM validation pending.
+**Status:** First branded image has booted in the owner's VirtualBox VM. Persistence, networking and applications have also been confirmed by the owner.
 **Base:** TinyCorePure64 16.2 x86_64.
 
 ## Design
@@ -8,53 +8,42 @@
 LawreayOS customizations are delivered as a separate gzip-compressed CPIO newc
 initramfs. Tiny Core's original ISO, kernel and `corepure64.gz` remain
 unchanged. The bootloader loads the overlay after the upstream core archive.
-This follows Tiny Core's documented dynamic-root-filesystem remaster method.
 
 ## Implemented
 
-1. `scripts/build-lawreayos-overlay.sh` creates the overlay deterministically
-   from tracked inputs and the pinned upstream core archive.
-2. The overlay adds `/etc/lawreayos-release` and
-   `/usr/local/bin/lawreayos-version`.
-3. It preserves an upstream `/opt/bootlocal.sh` if present and appends a
-   small LawreayOS startup marker.
-4. `scripts/build-lawreayos-iso.sh` fetches/verifies the pinned ISO when
-   needed, locates the real core archive, updates boot config entries to load
-   the extra initramfs, and rebuilds the ISO with xorriso El Torito replay.
-5. `.github/workflows/lawreayos-alpha-build.yml` builds and publishes the
-   ISO, overlay and SHA-256 manifest as a GitHub Actions artifact.
+1. `scripts/build-lawreayos-overlay.sh` creates the overlay from tracked inputs.
+2. The overlay provides LawreayOS release identity files and a version command.
+3. The overlay installs the approved logo, mark, wallpaper source output and third-party notices.
+4. The overlay includes About and desktop setup utilities.
+5. `scripts/build-lawreayos-iso.sh` rebuilds the pinned image and updates both bootloader configurations.
+6. GitHub Actions builds the ISO and publishes a checksum manifest.
 
-## Boot and startup behavior
+## Desktop identity
 
-Tiny Core's documented dynamic remaster syntax supports multiple initramfs
-images with Syslinux/ISOLINUX using a comma-separated `initrd=` list. The
-overlay is listed after the original core image so its files are added on top
-of the base filesystem. The script refuses to create an ISO if it cannot find
-and update a boot configuration entry referencing `corepure64.gz`.
+The default desktop wallpaper uses the approved charcoal and orange palette.
+The `lawreayos-desktop-setup` command applies it to the current user's FLWM
+session, adds LawreayOS entries to the desktop menu and saves the configuration
+using Tiny Core's standard backup mechanism. It preserves the previous
+`.setbackground` command as a backup.
 
-Tiny Core restores the user's `mydata.tgz` before invoking
-`/opt/bootsync.sh`. The overlay preserves the bootlocal file in the upstream
-core, but an existing restored user backup can supersede it. This is documented
-rather than silently discarding user startup customizations.
+The desktop remains intentionally lightweight. FLWM is retained rather than
+adding XFCE or another desktop environment before its resource cost and benefit
+have been measured.
 
-## Build locally
+## Build
 
-Requirements: Bash, Python 3, curl, md5sum, 7z, cpio, gzip, xorriso and
-sha256sum.
+Requirements: Bash, Python 3, curl, md5sum, 7z, cpio, gzip, xorriso, rsvg-convert
+and sha256sum.
 
 ```sh
 sh scripts/fetch-tinycore-base.sh
 bash scripts/build-lawreayos-iso.sh
 ```
 
-Output:
-- `dist/LawreayOS-0.1.0-dev-x86_64.iso`
-- `.build/lawreayos-overlay/lawreay-overlay.gz`
-
 ## Validation boundary
 
-The CI workflow checks shell syntax, downloads and verifies the upstream ISO,
-checks the overlay CPIO archive, builds the ISO, confirms the overlay exists
-inside the image and reports El Torito boot metadata. A successful CI build
-does not prove the image boots in VirtualBox or on physical hardware. Those
-remain required manual tests before calling this an Alpha release.
+CI verifies shell syntax, the generated PNG, LawreayOS identity files, upstream
+attribution, the overlay archive, the ISO and boot metadata. The owner has
+confirmed that an earlier branded ISO boots and that persistence, networking
+and applications work. The new desktop wallpaper and menu changes still require
+a fresh VM test before being called visually validated.
