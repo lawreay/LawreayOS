@@ -40,15 +40,17 @@ All 17 imported source files were checked against this exact commit. Their Git b
 
 ## Scope and release alignment
 
-This is a useful source subset, **not the complete Tiny Core source tree**. The pinned Git commit is a reproducible snapshot of the upstream Core-scripts repository, but it has not yet been proven to be the exact source revision used to build TinyCorePure64 16.2.
+This is a useful source subset, **not the complete Tiny Core source tree**. The pinned Git commit is a reproducible source snapshot, but it is not byte-for-byte identical to every corresponding file in TinyCorePure64 16.2.
+
+The actual 16.2 core archive comparison found 15 exact matches, two different files (`etc/init.d/tc-functions` and `usr/bin/tce-update`), and no missing files. The release copies are separately identified by SHA-256 in [the 16.2 release record](../../releases/16.2/README.md). CI preserves the extracted copies and unified diffs as artifacts. Do not replace either source snapshot with the other.
 
 The Linux kernel, BusyBox, toolchain, FLWM/FLTK desktop components, libraries, and individual extension sources are maintained separately and are not included here. They require separate source inventories and license review.
 
 ## LawreayOS handling rules
 
-1. Keep upstream files in this directory, separate from LawreayOS-owned code.
+1. Keep upstream Git files in this directory, separate from release-runtime records and LawreayOS-owned code.
 2. Do not remove copyright or license notices.
 3. Record every modification with a clear change notice and date.
 4. Keep corresponding-source records for redistributed binary components.
-5. Compare these scripts against the pinned Tiny Core 16.2 image before changing runtime behavior.
+5. Use the verified 16.2 release runtime as the initial boot baseline; do not patch it without a demonstrated requirement and test.
 6. Do not copy these files into a boot image until dependency and VM tests have been completed.
