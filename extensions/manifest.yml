@@ -1,0 +1,15 @@
+# LawreayOS extension manifest
+# Target: TinyCorePure64 16.2 / x86_64
+# No additional extensions are approved by this manifest yet.
+# Add an entry only after checking the matching repository's .info and .dep files,
+# licence, dependency closure, size, load mode, and actual VM/hardware need.
+
+schema_version: 1
+upstream:
+  distribution: Tiny Core Linux
+  edition: TinyCorePure64
+  version: "16.2"
+  architecture: x86_64
+  extension_repository: "https://distro.ibiblio.org/tinycorelinux/16.x/x86_64/tcz/"
+
+extensions: []

@@ -1,0 +1,13 @@
+# LawreayOS upstream baseline
+Distro=Tiny Core Linux
+Edition=TinyCorePure64
+Version=16.2
+Architecture=x86_64
+Kernel=6.12.11-tinycore64
+ISO=TinyCorePure64-16.2.iso
+ISO_URL=https://distro.ibiblio.org/tinycorelinux/16.x/x86_64/release/TinyCorePure64-16.2.iso
+CHECKSUM_URL=https://distro.ibiblio.org/tinycorelinux/16.x/x86_64/release/TinyCorePure64-16.2.iso.md5.txt
+
+# This pin reflects the VM baseline currently under evaluation.
+# Do not update it automatically to the newest upstream release.
+# Change only after a deliberate compatibility review and recorded test.
