@@ -55,7 +55,7 @@ PATTERNS="$STAGE/bootlocal.patterns"
 printf '*opt/bootlocal.sh\\n' > "$PATTERNS"
 gzip -dc "$CORE_ARCHIVE" | (
     cd "$UPSTREAM"
-    cpio -id --quiet --no-absolute-paths --no-preserve-owner --pattern-file="$PATTERNS"
+    cpio -id --quiet --no-absolute-filenames --no-preserve-owner --pattern-file="$PATTERNS"
 ) 2>/dev/null || true
 if [[ -f "$UPSTREAM/opt/bootlocal.sh" ]]; then
     cp "$UPSTREAM/opt/bootlocal.sh" "$ROOT/opt/bootlocal.sh"
