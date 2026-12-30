@@ -42,6 +42,8 @@ jobs:
           path: |
             .build/upstream/tinycore/16.2/SHA256SUMS
             .build/upstream/tinycore/16.2/source-comparison.tsv
+            .build/upstream/tinycore/16.2/release-runtime-sha256.txt
             .build/upstream/tinycore/16.2/source-differences/
+            .build/upstream/tinycore/16.2/source-diffs/
           if-no-files-found: warn
           retention-days: 14
