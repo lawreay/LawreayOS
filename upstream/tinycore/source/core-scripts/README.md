@@ -1,39 +1,54 @@
 # Tiny Core upstream source snapshot
 
-This directory contains a **vendored subset of upstream Tiny Core Core-scripts** for inspection and controlled modification while developing LawreayOS.
+This directory contains a vendored subset of upstream Tiny Core Core-scripts for inspection and controlled modification while developing LawreayOS.
 
 ## Upstream provenance
 
 - Upstream repository: https://github.com/tinycorelinux/Core-scripts
-- Retrieved ref: `master`
+- Pinned upstream commit: `dd2d15f6d8dc65517ff75fb088df0fd54d926c62`
+- Retrieved ref: `master` at the pinned commit above
 - Retrieval date: 2026-12-30
 - License: GNU General Public License version 2; see [LICENSE](LICENSE).
-- These files retain their upstream copyright notices.
+- Upstream copyright notices are retained in the imported files.
 
-## Imported files
+The first seven files imported earlier were checked against this exact commit. Their Git blob IDs match exactly, confirming that the existing files are from the pinned upstream snapshot.
 
-| Upstream path | Upstream Git blob |
-|---|---|
-| `etc/init.d/tc-functions` | `dddce2b244748f2117ca4a6e87f6eed12a0ef837` |
-| `etc/init.d/tc-config` | `3d00fc71b2716125ed2d30bc6e78775e23e763ce` |
-| `usr/bin/tce-load` | `8684c6439cd7957047769337f8e6152d7c1cb6c9` |
-| `usr/bin/tce-setup` | `7b25bf5e23e7c57784b3dcbec8af3285d38620d5` |
-| `usr/bin/filetool.sh` | `8c5c2967a3cfb8318195543463a5382e52bc8f03` |
-| `usr/bin/tce-update` | `cb04f9b3f560d17f1a52bf3c791baf691deed93b` |
-| `usr/bin/tce-audit` | `fcb169dfead134ad5cb69d095d1b33a7a798a951` |
+## Imported source files
 
-## Scope and version warning
+### Boot and startup
+- `init`
+- `etc/init.d/rcS`
+- `etc/init.d/tc-config`
+- `etc/init.d/dhcp.sh`
+- `etc/init.d/rc.shutdown`
+- `etc/init.d/tc-restore.sh`
+- `etc/init.d/tc-functions`
 
-This is real upstream source code, not a copy of the complete Tiny Core operating system. It covers important boot configuration, extension loading, extension management, and backup/restore scripts.
+### Extension and persistence management
+- `usr/bin/tce-load`
+- `usr/bin/tce-setup`
+- `usr/bin/tce-update`
+- `usr/bin/tce-audit`
+- `usr/bin/tce-remove`
+- `usr/bin/tce-run`
+- `usr/bin/filetool.sh`
+- `usr/bin/backup`
 
-**Release alignment is not yet verified.** The source files were retrieved from the upstream `master` ref. Do not treat them as an exact source snapshot for TinyCorePure64 16.2 until they are compared with the files shipped in the pinned 16.2 image and its release source archives.
+### System utility
+- `usr/bin/version`
+- `usr/bin/exitcheck.sh`
 
-The Linux kernel, BusyBox, toolchain, FLWM/FLTK desktop components, libraries, and individual extension sources are not included here. They have separate upstream projects and/or source packages and licenses. They must be inventoried and imported separately when needed.
+## Scope and release alignment
+
+This is a useful source subset, **not the complete Tiny Core source tree**. The pinned Git commit is a reproducible snapshot of the upstream Core-scripts repository, but it has not yet been proven to be the exact source revision used to build TinyCorePure64 16.2.
+
+The Linux kernel, BusyBox, toolchain, FLWM/FLTK desktop components, libraries, and individual extension sources are maintained separately and are not included here. They require separate source inventories and license review.
 
 ## LawreayOS handling rules
 
 1. Keep upstream files in this directory, separate from LawreayOS-owned code.
 2. Do not remove copyright or license notices.
 3. Record every modification with a clear change notice and date.
-4. Keep a corresponding-source inventory for every redistributed binary component.
-5. Before using or modifying these scripts in a remaster, compare them with the pinned Tiny Core 16.2 image and test their behavior in the VM.
+4. Keep corresponding-source records for redistributed binary components.
+5. Compare these scripts against the pinned Tiny Core 16.2 image before changing runtime behavior.
+6. Do not copy these files into a boot image until dependency and VM tests have been completed.
