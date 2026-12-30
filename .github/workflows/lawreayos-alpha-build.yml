@@ -43,8 +43,8 @@ jobs:
         run: |
           gzip -t .build/lawreayos-overlay/lawreay-overlay.gz
           gzip -dc .build/lawreayos-overlay/lawreay-overlay.gz | cpio -it | tee .build/overlay-files.txt
-          grep -qx './usr/local/bin/lawreayos-about' .build/overlay-files.txt
-          grep -qx './usr/local/bin/lawreayos-about-setup' .build/overlay-files.txt
+          grep -qx 'usr/local/bin/lawreayos-about' .build/overlay-files.txt
+          grep -qx 'usr/local/bin/lawreayos-about-setup' .build/overlay-files.txt
           test -s dist/LawreayOS-0.1.0-dev-x86_64.iso
           xorriso -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -ls /boot/lawreay.gz
           python3 - <<'PY'
@@ -63,7 +63,7 @@ jobs:
               for line in config.read_text(errors="ignore").splitlines():
                   if "corepure64.gz" in line and line.lstrip().lower().startswith("initrd "):
                       assert re.search(
-                          r"initrd\s+/boot/corepure64\.gz\s+/boot/lawreay\.gz",
+                          r"initrd\\s+/boot/corepure64\\.gz\\s+/boot/lawreay\\.gz",
                           line,
                           re.IGNORECASE,
                       ), f"Incorrect GRUB initrd syntax in {config}: {line}"
