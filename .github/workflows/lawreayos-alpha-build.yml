@@ -58,7 +58,7 @@ jobs:
               for line in config.read_text(errors="ignore").splitlines():
                   if "corepure64.gz" in line and line.lstrip().lower().startswith("initrd "):
                       assert re.search(
-                          r"initrd\\s+/boot/corepure64\\.gz\\s+/boot/lawreay\\.gz",
+                          r"initrd\s+/boot/corepure64\.gz\s+/boot/lawreay\.gz",
                           line,
                           re.IGNORECASE,
                       ), f"Incorrect GRUB initrd syntax in {config}: {line}"
