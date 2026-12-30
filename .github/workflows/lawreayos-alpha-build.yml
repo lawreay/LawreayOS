@@ -6,6 +6,7 @@ on:
       - build/phase-3-lawreayos-overlay
       - branding/lawreayos-identity
       - fix/boot-initramfs-filename
+      - feature/about-section-gui
   workflow_dispatch:
 
 permissions:
@@ -29,6 +30,8 @@ jobs:
           bash -n scripts/build-lawreayos-overlay.sh
           bash -n scripts/build-lawreayos-iso.sh
           sh -n scripts/fetch-tinycore-base.sh
+          sh -n scripts/lawreayos-about
+          sh -n scripts/lawreayos-about-setup
 
       - name: Fetch and verify pinned Tiny Core base
         run: sh scripts/fetch-tinycore-base.sh
@@ -39,7 +42,9 @@ jobs:
       - name: Verify overlay archive and ISO boot metadata
         run: |
           gzip -t .build/lawreayos-overlay/lawreay-overlay.gz
-          gzip -dc .build/lawreayos-overlay/lawreay-overlay.gz | cpio -it
+          gzip -dc .build/lawreayos-overlay/lawreay-overlay.gz | cpio -it | tee .build/overlay-files.txt
+          grep -qx './usr/local/bin/lawreayos-about' .build/overlay-files.txt
+          grep -qx './usr/local/bin/lawreayos-about-setup' .build/overlay-files.txt
           test -s dist/LawreayOS-0.1.0-dev-x86_64.iso
           xorriso -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -ls /boot/lawreay.gz
           python3 - <<'PY'
@@ -72,6 +77,7 @@ jobs:
             echo "Base: TinyCorePure64 16.2 x86_64"
             echo "Build commit: $GITHUB_SHA"
             echo "Boot overlay path: /boot/lawreay.gz (short filename for Syslinux compatibility)"
+            echo "About GUI: Xdialog, installed on demand with lawreayos-about-setup"
             sha256sum .build/lawreayos-overlay/lawreay-overlay.gz
             sha256sum dist/LawreayOS-0.1.0-dev-x86_64.iso
             echo "Status: ISO build checks passed; VirtualBox boot test not yet performed."
