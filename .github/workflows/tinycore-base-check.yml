@@ -3,14 +3,9 @@ name: Tiny Core 16.2 source verification
 on:
   push:
     branches:
+      - main
       - build/import-tinycore-16.2-base
   workflow_dispatch:
-  pull_request:
-    paths:
-      - "scripts/**"
-      - "upstream/tinycore/source/core-scripts/**"
-      - "docs/UPSTREAM-IMPORT.md"
-      - ".github/workflows/tinycore-base-check.yml"
 
 permissions:
   contents: read
