@@ -13,7 +13,7 @@ if [[ -z "$CORE_ARCHIVE" ]]; then
     exit 1
 fi
 
-for command in gzip cpio cmp grep; do
+for command in gzip cpio cmp awk; do
     command -v "$command" >/dev/null 2>&1 || {
         printf 'Missing required command: %s\n' "$command" >&2
         exit 1
@@ -25,17 +25,16 @@ trap 'rm -rf "$TMP_ROOT"' EXIT
 ROOTFS="$TMP_ROOT/rootfs"
 mkdir -p "$ROOTFS"
 
-# Tiny Core's core archive contains device nodes. GitHub-hosted runners do not
-# permit creating them, and they are irrelevant to comparing regular source
-# files, so exclude /dev from extraction.
-ARCHIVE_LIST="$TMP_ROOT/archive.list"
-gzip -dc "$CORE_ARCHIVE" | cpio -it --quiet > "$ARCHIVE_LIST"
-grep -Ev '^\.?/?dev(/|$)' "$ARCHIVE_LIST" > "$TMP_ROOT/extract.list"
+# Extract only the 17 files under review. This avoids attempting to create
+# device nodes from the upstream core archive on restricted CI runners.
+PATTERNS="$TMP_ROOT/extract.patterns"
+awk -F '\t' '!/^#/ && $1 != "LICENSE" { print "*" $1 }' "$MANIFEST" > "$PATTERNS"
 
-printf 'Extracting regular core files from %s...\n' "$CORE_ARCHIVE"
+printf 'Extracting the 17 vendored source paths from %s...\n' "$CORE_ARCHIVE"
 gzip -dc "$CORE_ARCHIVE" | (
     cd "$ROOTFS"
-    cpio -id --quiet --no-absolute-filenames --no-preserve-owner < "$TMP_ROOT/extract.list"
+    cpio -id --quiet --no-absolute-filenames --no-preserve-owner \
+        --pattern-file="$PATTERNS"
 )
 
 REPORT="$WORK_ROOT/source-comparison.tsv"
