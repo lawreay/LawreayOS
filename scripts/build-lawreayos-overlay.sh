@@ -94,11 +94,35 @@ fi
 
 cat >> "$ROOT/opt/bootlocal.sh" <<'EOF'
 
-# LawreayOS additive startup marker.
+# LawreayOS startup marker.
 if [ -r /etc/lawreayos-release ]; then
     . /etc/lawreayos-release
     echo "[LawreayOS] $PRETTY_NAME startup complete"
     echo "$PRETTY_NAME startup complete" > /tmp/lawreayos-startup.log
+fi
+
+# Apply LawreayOS desktop identity once, after the user's backup is restored.
+LAWREAY_HOME="/home/tc"
+if [ -d "$LAWREAY_HOME" ] && [ ! -e "$LAWREAY_HOME/.lawreayos-desktop-enabled" ]; then
+    if command -v setbackground >/dev/null 2>&1; then
+        if [ -f "$LAWREAY_HOME/.setbackground" ] && ! grep -q 'lawreayos-wallpaper' "$LAWREAY_HOME/.setbackground"; then
+            if [ ! -f "$LAWREAY_HOME/.setbackground.lawreayos-backup" ]; then
+                cp -p "$LAWREAY_HOME/.setbackground" "$LAWREAY_HOME/.setbackground.lawreayos-backup"
+            fi
+        fi
+        cat > "$LAWREAY_HOME/.setbackground" <<'LAWREAY_BACKGROUND'
+#!/bin/sh
+setbackground image /opt/backgrounds/lawreayos-wallpaper.png
+LAWREAY_BACKGROUND
+        chmod 755 "$LAWREAY_HOME/.setbackground"
+        mkdir -p "$LAWREAY_HOME/.wmx"
+        ln -sf /usr/local/bin/lawreayos-desktop-setup "$LAWREAY_HOME/.wmx/LawreayOS-Desktop-Setup"
+        touch "$LAWREAY_HOME/.lawreayos-desktop-enabled"
+        chown tc "$LAWREAY_HOME/.setbackground" "$LAWREAY_HOME/.lawreayos-desktop-enabled" 2>/dev/null || true
+        echo "[LawreayOS] desktop identity configured for the first session"
+    else
+        echo "[LawreayOS] wallpaper utility unavailable; desktop identity setup skipped"
+    fi
 fi
 EOF
 chmod 755 "$ROOT/opt/bootlocal.sh"

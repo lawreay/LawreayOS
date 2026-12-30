@@ -5,55 +5,50 @@
 
 # LawreayOS
 
-**A minimal, personally customised Linux system built around Tiny Core Linux.**
+**Less weight. More possibility.**
 
-**Current status:** Tiny Core x86_64 baseline work. No LawreayOS image has yet been validated.
+**Current status:** The TinyCorePure64 16.2-based prototype has booted in the owner's VirtualBox VM. The owner has confirmed persistence, networking and applications. LawreayOS release identity and desktop branding are being implemented; the updated wallpaper still requires a fresh VM check.
 
 ## Purpose
 
-LawreayOS is a personal-use operating-system project for the owner's hardware, daily needs and technical learning. The goal is to understand how a Linux distribution is assembled while producing a practical system with low storage use, low RAM use and only the software the owner actually wants.
+LawreayOS is a personal-use operating system for the owner's hardware, daily needs and technical learning. It aims to provide a practical, lightweight Linux desktop with low storage use, low RAM use and only the software the owner actually needs.
 
-This is not currently a public general-purpose distribution. Broad hardware support, public release engineering and universal application compatibility are not goals for this phase.
+This is not currently a public general-purpose distribution. Broad hardware support and universal application compatibility are not release claims.
 
-## Foundation
+## Foundation and attribution
 
-- Tiny Core Linux, fully 64-bit x86_64 userspace.
-- Matching Tiny Core kernel modules and x86_64 extension repository.
-- Preserve upstream boot, startup, extension and persistence mechanisms.
-- Do not mix Debian, Ubuntu, Fedora, Arch or other distribution packages.
-- Begin with the minimal graphical environment supplied by the selected Tiny Core image. Do not install XFCE or another heavier desktop unless measured usability justifies its resource cost.
+The current prototype uses **TinyCorePure64 16.2 x86_64** as its technical foundation. It retains the upstream kernel, core runtime, boot mechanism, extension system and persistence model. LawreayOS supplies its own release identity, configuration, branding and selected utilities.
+
+The desktop and operating-system identity are presented as LawreayOS. Upstream origin, copyright notices and third-party licence obligations remain documented in [third-party notices](branding/THIRD-PARTY-NOTICES.md) and the upstream records. Distinct product branding does not remove third-party obligations.
 
 ## Functionality priorities
 
-1. Bootable, stable base and persistent user configuration.
-2. Graphics, keyboard, pointer, storage and working Ethernet/Wi-Fi on the owner's hardware.
-3. Minimal native Linux applications from Tiny Core extensions.
-4. Windows application experiment using Wine, selected by actual owner need.
-5. Android runtime feasibility study after the basic desktop is stable.
+1. Stable boot, persistence and system recovery.
+2. Graphics, keyboard, pointer, storage, Ethernet and Wi-Fi on the owner's hardware.
+3. A branded, usable desktop with a minimal set of native applications.
+4. A selected Windows application experiment using Wine, only after the base desktop is stable.
+5. Android runtime feasibility study after the core system is reliable.
 6. macOS application compatibility is out of scope.
 
-Wine and Android support are not guaranteed. They may be impractical because of extension availability, kernel requirements, RAM, graphics, storage or maintenance.
+Wine and Android support are experiments, not guaranteed features.
 
 ## Resource policy
 
-Keep the ISO, installed extensions, background services and idle RAM as small as practical. Do not set an arbitrary ISO-size target before the required functionality is known. Measure the base and every addition.
-
-Earlier 4 GB minimum and 8 GB recommended RAM figures are unvalidated hypotheses for Tiny Core. Test the actual reference hardware before publishing a minimum.
+Keep the ISO, installed extensions, background services and idle RAM as small as practical. Measure the base and every addition. Earlier 4 GB minimum and 8 GB recommended targets remain unvalidated hypotheses.
 
 ## Engineering sequence
 
-- **TC-0:** authenticate and boot an unmodified Tiny Core x86_64 image in the existing VM.
-- **TC-1:** apply basic LawreayOS branding and produce a reproducible remaster.
-- **TC-2:** validate persistence, networking, graphics, audio, storage and a minimal daily-use application set.
-- **TC-3:** test one selected Windows application with Wine.
-- **TC-4:** investigate Android runtime feasibility.
+- **Foundation:** boot, persistence, networking and basic applications. Owner-confirmed in the current VM.
+- **Desktop identity:** LawreayOS release metadata, wallpaper, About utility and menu integration. Implementation in progress.
+- **Daily-use validation:** test file management, browser, terminal, audio, USB, Wi-Fi and backup/restore.
+- **Compatibility experiments:** evaluate one required Windows application with Wine, then assess Android runtime feasibility.
 
-See [Tiny Core evaluation](docs/TINY-CORE-EVALUATION.md), [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md) and [documentation index](docs/README.md).
+See [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md), [testing](docs/TESTING.md) and [documentation index](docs/README.md).
 
 ## Deliberate non-goals
 
 - Custom kernel, package manager, driver framework, network stack or installer.
-- Large desktop environment without measured justification.
+- A large desktop environment without measured justification.
 - Universal Windows or Android compatibility.
 - macOS application support.
 - Public stable release or broad hardware support claims.
