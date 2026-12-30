@@ -84,7 +84,7 @@ for path in root.rglob("*"):
 
         # INITRD directive form. Syslinux uses a comma-separated list;
         # GRUB requires separate, space-delimited paths on its initrd line.
-        match = re.match(r"^(\\s*initrd\\s+)([^\\s#]+)(.*)$", line, flags=re.I)
+        match = re.match(r"^(\s*initrd\s+)([^\s#]+)(.*)$", line, flags=re.I)
         if match and "corepure64.gz" in match.group(2):
             value = match.group(2)
             is_grub = path.name.lower().startswith("grub") or any(
