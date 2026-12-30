@@ -82,12 +82,17 @@ for path in root.rglob("*"):
             touched = touched or updated != line
             continue
 
-        # Syslinux INITRD directive form: INITRD /boot/corepure64.gz
-        match = re.match(r"^(\s*initrd\s+)([^\s#]+)(.*)$", line, flags=re.I)
+        # INITRD directive form. Syslinux uses a comma-separated list;
+        # GRUB requires separate, space-delimited paths on its initrd line.
+        match = re.match(r"^(\\s*initrd\\s+)([^\\s#]+)(.*)$", line, flags=re.I)
         if match and "corepure64.gz" in match.group(2):
             value = match.group(2)
+            is_grub = path.name.lower().startswith("grub") or any(
+                part.lower() == "grub" for part in path.parts
+            )
+            separator = " " if is_grub else ","
             if "lawreay.gz" not in value:
-                value = value + "," + overlay
+                value = value + separator + overlay
             updated = match.group(1) + value + match.group(3)
             output.append(updated)
             touched = touched or updated != line
