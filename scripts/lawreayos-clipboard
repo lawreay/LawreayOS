@@ -1,0 +1,65 @@
+#!/bin/sh
+# Lightweight text clipboard utility for the Tiny Core / FLWM desktop.
+set -eu
+
+APP_TITLE="LawreayOS Clipboard"
+TMP_FILE="$(mktemp /tmp/lawreayos-clipboard.XXXXXX)"
+trap 'rm -f "$TMP_FILE"' EXIT HUP INT TERM
+
+for command in Xdialog xclip; do
+    command -v "$command" >/dev/null 2>&1 || {
+        printf '%s is required. Run lawreayos-clipboard-setup first.\n' "$command" >&2
+        exit 1
+    }
+done
+
+show_error() {
+    Xdialog --title "$APP_TITLE" --msgbox "$1" 8 58
+}
+
+while :; do
+    ACTION="$(
+        Xdialog --stdout --title "$APP_TITLE" \
+            --menu "Manage text on your clipboard." 14 58 4 \
+            copy "Copy new text" \
+            view "View current clipboard" \
+            clear "Clear clipboard" \
+            close "Close"
+    )" || exit 0
+
+    case "$ACTION" in
+        copy)
+            TEXT="$(
+                Xdialog --stdout --title "$APP_TITLE" \
+                    --inputbox "Enter the text to copy:" 10 64
+            )" || continue
+            if printf '%s' "$TEXT" | xclip -selection clipboard -i; then
+                Xdialog --title "$APP_TITLE" --infobox "Text copied to the clipboard." 6 48 1200
+            else
+                show_error "Could not write to the clipboard."
+            fi
+            ;;
+        view)
+            if ! xclip -selection clipboard -o > "$TMP_FILE" 2>/dev/null; then
+                : > "$TMP_FILE"
+            fi
+            if [ ! -s "$TMP_FILE" ]; then
+                Xdialog --title "$APP_TITLE" --msgbox "The clipboard is empty or does not contain text." 8 58
+            else
+                Xdialog --title "$APP_TITLE" --textbox "$TMP_FILE" 20 72
+            fi
+            ;;
+        clear)
+            if Xdialog --title "$APP_TITLE" --yesno "Clear the current text clipboard?" 8 58; then
+                if xclip -selection clipboard -i /dev/null; then
+                    Xdialog --title "$APP_TITLE" --infobox "Clipboard cleared." 6 40 1000
+                else
+                    show_error "Could not clear the clipboard."
+                fi
+            fi
+            ;;
+        close)
+            exit 0
+            ;;
+    esac
+done
