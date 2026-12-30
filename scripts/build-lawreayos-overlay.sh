@@ -47,10 +47,14 @@ chmod 755 "$ROOT/usr/local/bin/lawreayos-version"
 # executes /opt/bootlocal.sh through its normal bootsync mechanism.
 UPSTREAM="$STAGE/upstream"
 mkdir -p "$UPSTREAM"
-if gzip -dc "$CORE_ARCHIVE" | (cd "$UPSTREAM" && cpio -id --quiet --no-absolute-filenames --no-preserve-owner opt/bootlocal.sh) 2>/dev/null; then
-    if [[ -f "$UPSTREAM/opt/bootlocal.sh" ]]; then
-        cp "$UPSTREAM/opt/bootlocal.sh" "$ROOT/opt/bootlocal.sh"
-    fi
+PATTERNS="$STAGE/bootlocal.patterns"
+printf '*opt/bootlocal.sh\\n' > "$PATTERNS"
+gzip -dc "$CORE_ARCHIVE" | (
+    cd "$UPSTREAM"
+    cpio -id --quiet --no-absolute-filenames --no-preserve-owner --pattern-file="$PATTERNS"
+) 2>/dev/null || true
+if [[ -f "$UPSTREAM/opt/bootlocal.sh" ]]; then
+    cp "$UPSTREAM/opt/bootlocal.sh" "$ROOT/opt/bootlocal.sh"
 fi
 
 if [[ ! -f "$ROOT/opt/bootlocal.sh" ]]; then
