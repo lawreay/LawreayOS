@@ -25,8 +25,14 @@ CORE_ARCHIVE="$(find "$ISO_ROOT" -type f -name 'corepure64.gz' -print -quit)"
 [[ -n "$CORE_ARCHIVE" ]] || { echo "corepure64.gz not found in extracted ISO." >&2; exit 1; }
 CORE_REL="${CORE_ARCHIVE#"$ISO_ROOT"}"
 CORE_DIR="$(dirname "$CORE_REL")"
-OVERLAY_REL="$CORE_DIR/lawreay-overlay.gz"
+OVERLAY_REL="$CORE_DIR/lawreay.gz"
 OVERLAY_ISO_PATH="/${OVERLAY_REL#/}"
+OVERLAY_BASENAME="$(basename "$OVERLAY_ISO_PATH")"
+OVERLAY_STEM="${OVERLAY_BASENAME%%.*}"
+if [[ ${#OVERLAY_STEM} -gt 8 ]]; then
+    printf "Boot overlay filename must use an 8-character-or-shorter stem: %s\\n" "$OVERLAY_BASENAME" >&2
+    exit 1
+fi
 
 bash scripts/build-lawreayos-overlay.sh "$CORE_ARCHIVE" "$OVERLAY"
 
@@ -66,7 +72,7 @@ for path in root.rglob("*"):
             nonlocal_dummy = match.group(0)
             value = match.group(1)
             parts = value.split(",")
-            if any("lawreay-overlay.gz" in part for part in parts):
+            if any("lawreay.gz" in part for part in parts):
                 return nonlocal_dummy
             return "initrd=" + value + "," + overlay
 
@@ -76,12 +82,17 @@ for path in root.rglob("*"):
             touched = touched or updated != line
             continue
 
-        # Syslinux INITRD directive form: INITRD /boot/corepure64.gz
+        # INITRD directive form. Syslinux uses a comma-separated list;
+        # GRUB requires separate, space-delimited paths on its initrd line.
         match = re.match(r"^(\s*initrd\s+)([^\s#]+)(.*)$", line, flags=re.I)
         if match and "corepure64.gz" in match.group(2):
             value = match.group(2)
-            if "lawreay-overlay.gz" not in value:
-                value = value + "," + overlay
+            is_grub = path.name.lower().startswith("grub") or any(
+                part.lower() == "grub" for part in path.parts
+            )
+            separator = " " if is_grub else ","
+            if "lawreay.gz" not in value:
+                value = value + separator + overlay
             updated = match.group(1) + value + match.group(3)
             output.append(updated)
             touched = touched or updated != line
@@ -116,7 +127,7 @@ rm -f "$OUTPUT"
 # plus the new overlay. All original ISO files are taken from the source ISO.
 CONFIGS=()
 while IFS= read -r -d '' config; do
-    if grep -q 'lawreay-overlay.gz' "$config"; then
+    if grep -q 'lawreay.gz' "$config"; then
         rel="${config#"$ISO_ROOT"}"
         CONFIGS+=("$rel")
     fi

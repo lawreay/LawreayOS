@@ -5,6 +5,7 @@ on:
     branches:
       - build/phase-3-lawreayos-overlay
       - branding/lawreayos-identity
+      - fix/boot-initramfs-filename
   workflow_dispatch:
 
 permissions:
@@ -40,6 +41,28 @@ jobs:
           gzip -t .build/lawreayos-overlay/lawreay-overlay.gz
           gzip -dc .build/lawreayos-overlay/lawreay-overlay.gz | cpio -it
           test -s dist/LawreayOS-0.1.0-dev-x86_64.iso
+          xorriso -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -ls /boot/lawreay.gz
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path(".build/upstream/tinycore/16.2/iso-root")
+          grub_configs = [
+              p for p in root.rglob("*")
+              if p.is_file() and (
+                  p.name.lower().startswith("grub")
+                  or any(part.lower() == "grub" for part in p.parts)
+              )
+          ]
+          for config in grub_configs:
+              for line in config.read_text(errors="ignore").splitlines():
+                  if "corepure64.gz" in line and line.lstrip().lower().startswith("initrd "):
+                      assert re.search(
+                          r"initrd\s+/boot/corepure64\.gz\s+/boot/lawreay\.gz",
+                          line,
+                          re.IGNORECASE,
+                      ), f"Incorrect GRUB initrd syntax in {config}: {line}"
+          PY
           xorriso -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -report_el_torito plain
 
       - name: Write build manifest
@@ -48,6 +71,7 @@ jobs:
             echo "LawreayOS 0.1.0-dev"
             echo "Base: TinyCorePure64 16.2 x86_64"
             echo "Build commit: $GITHUB_SHA"
+            echo "Boot overlay path: /boot/lawreay.gz (short filename for Syslinux compatibility)"
             sha256sum .build/lawreayos-overlay/lawreay-overlay.gz
             sha256sum dist/LawreayOS-0.1.0-dev-x86_64.iso
             echo "Status: ISO build checks passed; VirtualBox boot test not yet performed."
