@@ -1,0 +1,6 @@
+# Generated upstream downloads and extracted build workspaces
+/.build/
+
+# Generated remaster artifacts
+/dist/
+*.iso

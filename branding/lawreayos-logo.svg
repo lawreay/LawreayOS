@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="title desc">
+  <title id="title">LawreayOS</title>
+  <desc id="desc">Geometric black and orange L-shaped forward path symbol beside the LawreayOS wordmark and the tagline Less weight. More possibility.</desc>
+  <g transform="translate(18 18)">
+    <path fill="#171717" d="M22 10 112 0v119l84-17-174 91z"/>
+    <path fill="#171717" d="M145 54 228 91v48h-83z"/>
+    <path fill="#F47721" d="m112 119 116 20v52H22z"/>
+  </g>
+  <text x="286" y="116" font-family="Inter,Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="-4" fill="#171717">Lawreay</text>
+  <text x="624" y="116" font-family="Inter,Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="-4" fill="#F47721">OS</text>
+  <path d="M288 145h42" stroke="#F47721" stroke-width="4"/>
+  <text x="346" y="158" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="400" fill="#171717">Less weight. More possibility.</text>
+</svg>

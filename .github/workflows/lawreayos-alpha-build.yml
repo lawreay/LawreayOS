@@ -1,0 +1,102 @@
+name: LawreayOS Alpha ISO build
+
+on:
+  push:
+    branches:
+      - build/phase-3-lawreayos-overlay
+      - branding/lawreayos-identity
+      - fix/boot-initramfs-filename
+      - feature/about-section-gui
+      - feature/lawreayos-desktop-identity
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-alpha-iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install remaster and SVG tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes p7zip-full cpio xorriso librsvg2-bin
+
+      - name: Check script syntax
+        run: |
+          bash -n scripts/build-lawreayos-overlay.sh
+          bash -n scripts/build-lawreayos-iso.sh
+          sh -n scripts/fetch-tinycore-base.sh
+          sh -n scripts/lawreayos-about
+          sh -n scripts/lawreayos-about-setup
+          sh -n scripts/lawreayos-desktop-setup
+
+      - name: Fetch and verify pinned Tiny Core base
+        run: sh scripts/fetch-tinycore-base.sh
+
+      - name: Build LawreayOS overlay and ISO
+        run: bash scripts/build-lawreayos-iso.sh
+
+      - name: Verify overlay archive, identity and boot metadata
+        run: |
+          gzip -t .build/lawreayos-overlay/lawreay-overlay.gz
+          mkdir -p .build/overlay-root
+          gzip -dc .build/lawreayos-overlay/lawreay-overlay.gz | (cd .build/overlay-root && cpio -id --quiet)
+          test -s .build/overlay-root/opt/backgrounds/lawreayos-wallpaper.png
+          grep -q '^NAME="LawreayOS"$' .build/overlay-root/etc/os-release
+          grep -q '^PRETTY_NAME="LawreayOS 0.1.0-dev"$' .build/overlay-root/etc/os-release
+          grep -q 'Tiny Core Linux 16.2' .build/overlay-root/usr/local/share/lawreayos/THIRD-PARTY-NOTICES.md
+          test -x .build/overlay-root/usr/local/bin/lawreayos-desktop-setup
+          test -s dist/LawreayOS-0.1.0-dev-x86_64.iso
+          xorriso -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -ls /boot/lawreay.gz
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path(".build/upstream/tinycore/16.2/iso-root")
+          grub_configs = [
+              p for p in root.rglob("*")
+              if p.is_file() and (
+                  p.name.lower().startswith("grub")
+                  or any(part.lower() == "grub" for part in p.parts)
+              )
+          ]
+          for config in grub_configs:
+              for line in config.read_text(errors="ignore").splitlines():
+                  if "corepure64.gz" in line and line.lstrip().lower().startswith("initrd "):
+                      assert re.search(
+                          r"initrd\s+/boot/corepure64\.gz\s+/boot/lawreay\.gz",
+                          line,
+                          re.IGNORECASE,
+                      ), f"Incorrect GRUB initrd syntax in {config}: {line}"
+          PY
+          xorriso -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -report_el_torito plain
+
+      - name: Write build manifest
+        run: |
+          {
+            echo "LawreayOS 0.1.0-dev"
+            echo "System identity: LawreayOS"
+            echo "Upstream foundation: TinyCorePure64 16.2 x86_64 (see third-party notices)"
+            echo "Build commit: $GITHUB_SHA"
+            echo "Boot overlay path: /boot/lawreay.gz"
+            echo "Desktop identity: charcoal and orange wallpaper, LawreayOS FLWM menu entries"
+            sha256sum .build/lawreayos-overlay/lawreay-overlay.gz
+            sha256sum dist/LawreayOS-0.1.0-dev-x86_64.iso
+            echo "Status: automated image checks passed; VM desktop appearance must still be verified."
+          } > dist/BUILD-MANIFEST.txt
+
+      - name: Upload Alpha ISO and overlay
+        uses: actions/upload-artifact@v4
+        with:
+          name: lawreayos-0.1.0-dev-alpha-x86_64
+          path: |
+            dist/LawreayOS-0.1.0-dev-x86_64.iso
+            dist/BUILD-MANIFEST.txt
+            .build/lawreayos-overlay/lawreay-overlay.gz
+          if-no-files-found: error
+          retention-days: 30

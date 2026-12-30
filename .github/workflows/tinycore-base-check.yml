@@ -1,0 +1,49 @@
+name: Tiny Core 16.2 source verification
+
+on:
+  push:
+    branches:
+      - main
+      - build/import-tinycore-16.2-base
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-pinned-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install image and archive tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes p7zip-full cpio
+
+      - name: Check shell syntax
+        run: |
+          sh -n scripts/fetch-tinycore-base.sh
+          bash -n scripts/verify-tinycore-core-sources.sh
+
+      - name: Fetch and verify Tiny Core 16.2 ISO
+        run: sh scripts/fetch-tinycore-base.sh
+
+      - name: Compare vendored scripts with shipped core archive
+        run: bash scripts/verify-tinycore-core-sources.sh
+
+      - name: Publish verification reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tinycore-16.2-source-verification
+          path: |
+            .build/upstream/tinycore/16.2/SHA256SUMS
+            .build/upstream/tinycore/16.2/source-comparison.tsv
+            .build/upstream/tinycore/16.2/release-runtime-sha256.txt
+            .build/upstream/tinycore/16.2/source-differences/
+            .build/upstream/tinycore/16.2/source-diffs/
+          if-no-files-found: warn
+          retention-days: 14

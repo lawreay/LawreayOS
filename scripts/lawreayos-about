@@ -1,0 +1,36 @@
+#!/bin/sh
+# Graphical About dialog for LawreayOS.
+set -eu
+
+APP_TITLE="About LawreayOS"
+RELEASE_FILE="/etc/lawreayos-release"
+
+if ! command -v Xdialog >/dev/null 2>&1; then
+    printf 'Xdialog is not installed. Run lawreayos-about-setup first.\n' >&2
+    exit 1
+fi
+
+if [ -r "$RELEASE_FILE" ]; then
+    . "$RELEASE_FILE"
+else
+    NAME="LawreayOS"
+    PRETTY_NAME="LawreayOS (development build)"
+    VERSION="development"
+    ARCH="$(uname -m)"
+fi
+
+ABOUT_TEXT="
+$PRETTY_NAME
+
+Less weight. More possibility.
+
+A lightweight, independent Linux desktop project.
+
+Architecture: $ARCH
+Kernel:      $(uname -r)
+
+Project: github.com/lawreay/LawreayOS
+
+Third-party components and licence notices are retained in the system documentation.
+"
+exec Xdialog --title "$APP_TITLE" --msgbox "$ABOUT_TEXT" 18 64
