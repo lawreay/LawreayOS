@@ -1,6 +1,9 @@
 name: Tiny Core 16.2 source verification
 
 on:
+  push:
+    branches:
+      - build/import-tinycore-16.2-base
   workflow_dispatch:
   pull_request:
     paths:
