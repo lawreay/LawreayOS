@@ -42,6 +42,27 @@ jobs:
           gzip -dc .build/lawreayos-overlay/lawreay-overlay.gz | cpio -it
           test -s dist/LawreayOS-0.1.0-dev-x86_64.iso
           xorriso -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -ls /boot/lawreay.gz
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path(".build/upstream/tinycore/16.2/iso-root")
+          grub_configs = [
+              p for p in root.rglob("*")
+              if p.is_file() and (
+                  p.name.lower().startswith("grub")
+                  or any(part.lower() == "grub" for part in p.parts)
+              )
+          ]
+          for config in grub_configs:
+              for line in config.read_text(errors="ignore").splitlines():
+                  if "corepure64.gz" in line and line.lstrip().lower().startswith("initrd "):
+                      assert re.search(
+                          r"initrd\\s+/boot/corepure64\\.gz\\s+/boot/lawreay\\.gz",
+                          line,
+                          re.IGNORECASE,
+                      ), f"Incorrect GRUB initrd syntax in {config}: {line}"
+          PY
           xorriso -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -report_el_torito plain
 
       - name: Write build manifest
