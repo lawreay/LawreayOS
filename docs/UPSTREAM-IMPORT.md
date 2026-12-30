@@ -2,7 +2,7 @@
 
 **Status:** Initial import workflow; not yet executed or validated.
 **Pinned baseline:** TinyCorePure64 16.2, x86_64.
-**Purpose:** Stage the complete official release image for inspection and remastering without polluting the LawreayOS Git history with generated binaries.
+**Purpose:** Stage the official release image for inspection and remastering without polluting the LawreayOS Git history with generated binaries.
 
 ## What is upstream and what is ours
 
@@ -35,15 +35,22 @@ Expected workspace:
 └── SHA256SUMS
 ```
 
-The script checks that the extracted image contains `vmlinuz64` and `corepure64.gz`. It does not modify upstream files or create a LawreayOS ISO.
+The script checks that the extracted image contains `vmlinuz64` and `corepure64.gz`. It does not modify upstream files or create a LawreayOS remaster.
+
+## Remastering strategy
+
+Prefer a separate LawreayOS initramfs overlay for additive early-boot customizations, leaving the upstream core archive intact. This makes the changes easier to audit and reduces the work needed when the pinned upstream base is updated. It requires a bootloader configuration that supports loading multiple initramfs images.
+
+Keep ordinary applications as Tiny Core extensions in the TCE system rather than baking every application into the core image. Only rebuild the upstream core archive if a required change cannot be expressed as an overlay or extension. Removing upstream components to reduce size requires a separate dependency and boot test.
 
 ## Next engineering gates
 
 1. Execute the fetch script and retain its checksum output.
 2. Inventory the extracted ISO tree, boot configuration, kernel, core archive, included extensions and licence notices.
-3. Identify the exact Tiny Core 16.2 x86_64 extension repository and record the kernel/module ABI.
-4. Compare the staged files with the already booted VM baseline.
-5. Only then create a minimal LawreayOS overlay and a reproducible remaster script.
+3. Extract the actual `corepure64.gz` and compare the 17 vendored Core-scripts files against the files shipped in the image. The source snapshot is verified against its Git commit, but exact release alignment remains unproven.
+4. Identify the exact Tiny Core 16.2 x86_64 extension repository and record the kernel/module ABI.
+5. Compare the staged files with the already booted VM baseline.
+6. Only then create a minimal LawreayOS overlay and a reproducible remaster script.
 
 Do not bulk-copy extension repositories or source archives into the main repository. Select extensions through a reviewed manifest and fetch the exact dependency closure during builds. Keep upstream components intact unless a documented patch is necessary.
 
