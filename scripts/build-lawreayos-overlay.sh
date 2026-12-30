@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# Build an additive LawreayOS initramfs overlay for Tiny Core 16.2.
+set -euo pipefail
+
+CORE_ARCHIVE="${1:?Usage: build-lawreayos-overlay.sh /path/to/corepure64.gz [output.gz]}"
+OUTPUT="${2:-.build/lawreayos-overlay/lawreay-overlay.gz}"
+VERSION="0.1.0-dev"
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
+
+for command in gzip cpio find chmod sha256sum; do
+    command -v "$command" >/dev/null 2>&1 || {
+        printf 'Missing required command: %s\n' "$command" >&2
+        exit 1
+    }
+done
+[[ -f "$CORE_ARCHIVE" ]] || { printf 'Core archive not found: %s\n' "$CORE_ARCHIVE" >&2; exit 1; }
+
+ROOT="$STAGE/root"
+mkdir -p "$ROOT/etc" "$ROOT/usr/local/bin" "$ROOT/opt"
+
+cat > "$ROOT/etc/lawreayos-release" <<'EOF'
+NAME="LawreayOS"
+ID=lawreayos
+PRETTY_NAME="LawreayOS 0.1.0-dev"
+VERSION="0.1.0-dev"
+VERSION_ID="0.1.0"
+BASE_NAME="Tiny Core Linux"
+BASE_VERSION="16.2"
+ARCH="x86_64"
+EOF
+
+cat > "$ROOT/usr/local/bin/lawreayos-version" <<'EOF'
+#!/bin/sh
+if [ -r /etc/lawreayos-release ]; then
+    . /etc/lawreayos-release
+    printf '%s\n' "$PRETTY_NAME"
+    printf 'Base: %s %s (%s)\n' "$BASE_NAME" "$BASE_VERSION" "$ARCH"
+else
+    echo "LawreayOS release metadata is missing." >&2
+    exit 1
+fi
+EOF
+chmod 755 "$ROOT/usr/local/bin/lawreayos-version"
+
+# Preserve an upstream bootlocal hook if the base contains one. Tiny Core
+# executes /opt/bootlocal.sh through its normal bootsync mechanism.
+UPSTREAM="$STAGE/upstream"
+mkdir -p "$UPSTREAM"
+if gzip -dc "$CORE_ARCHIVE" | (cd "$UPSTREAM" && cpio -id --quiet --no-absolute-filenames --no-preserve-owner opt/bootlocal.sh) 2>/dev/null; then
+    if [[ -f "$UPSTREAM/opt/bootlocal.sh" ]]; then
+        cp "$UPSTREAM/opt/bootlocal.sh" "$ROOT/opt/bootlocal.sh"
+    fi
+fi
+
+if [[ ! -f "$ROOT/opt/bootlocal.sh" ]]; then
+    cat > "$ROOT/opt/bootlocal.sh" <<'EOF'
+#!/bin/sh
+# LawreayOS startup hook. Keep user-specific startup commands below.
+EOF
+fi
+
+cat >> "$ROOT/opt/bootlocal.sh" <<'EOF'
+
+# LawreayOS additive startup marker.
+if [ -r /etc/lawreayos-release ]; then
+    . /etc/lawreayos-release
+    echo "[LawreayOS] $PRETTY_NAME startup complete"
+    echo "$PRETTY_NAME startup complete" > /tmp/lawreayos-startup.log
+fi
+EOF
+chmod 755 "$ROOT/opt/bootlocal.sh"
+
+mkdir -p "$(dirname "$OUTPUT")"
+(
+    cd "$ROOT"
+    find . -print0 | cpio --null --quiet -o -H newc | gzip -9 > "$OUTPUT"
+)
+
+gzip -t "$OUTPUT"
+printf 'LawreayOS overlay built: %s\n' "$OUTPUT"
+printf 'SHA-256: '
+sha256sum "$OUTPUT"
+printf 'Overlay contents:\n'
+gzip -dc "$OUTPUT" | cpio -it --quiet
