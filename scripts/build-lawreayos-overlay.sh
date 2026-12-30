@@ -76,6 +76,7 @@ EOF
 chmod 755 "$ROOT/opt/bootlocal.sh"
 
 mkdir -p "$(dirname "$OUTPUT")"
+OUTPUT="$(cd "$(dirname "$OUTPUT")" && pwd)/$(basename "$OUTPUT")"
 (
     cd "$ROOT"
     find . -print0 | cpio --null --quiet -o -H newc | gzip -9 > "$OUTPUT"
