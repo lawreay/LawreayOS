@@ -8,6 +8,7 @@ on:
       - fix/boot-initramfs-filename
       - feature/about-section-gui
       - feature/lawreayos-desktop-identity
+      - experiment/jwm-desktop-audit
   workflow_dispatch:
 
 permissions:
@@ -34,6 +35,10 @@ jobs:
           sh -n scripts/lawreayos-about
           sh -n scripts/lawreayos-about-setup
           sh -n scripts/lawreayos-desktop-setup
+          python3 -m py_compile scripts/audit-tinycore-desktop-extensions.py
+
+      - name: Test desktop extension audit helper
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
 
       - name: Fetch and verify pinned Tiny Core base
         run: sh scripts/fetch-tinycore-base.sh

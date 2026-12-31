@@ -1,6 +1,6 @@
 # Desktop stack decision and integration plan
 
-**Status:** Recommended direction for a controlled experiment. Initial package-catalogue audit completed; full dependency and runtime validation remain.
+**Status:** Proposed experiment only. The current confirmed decision D-122 still starts with the desktop supplied by Tiny Core. No desktop replacement is approved for the default image.
 **Base system:** TinyCorePure64 16.2 x86_64.
 **Priority:** Distinct LawreayOS identity and a fast, familiar desktop with minimal resource cost.
 
@@ -23,7 +23,7 @@ Checked the Tiny Core 16.x x86_64 stable extension index on the University of Ca
 | `lxpanel.tcz` | No match in stable index | — | Do not depend on it |
 | `lxtask.tcz` | No match in stable index | — | Do not depend on it |
 
-The index also lists dependency metadata for JWM, PCManFM and Openbox. Their full `.info`, `.dep`, `.md5.txt` and recursive dependency closure still need to be inspected and validated before packaging. Catalogue presence is not proof that an extension loads or works on our exact image.
+The official index lists the JWM, PCManFM and htop packages and their metadata sidecars. The actual metadata contents and dependency closure have not yet been retrieved and verified in this work session. Catalogue presence is not proof that an extension loads or works on our exact image. The read-only audit helper added in this experiment fetches `.info`, `.dep`, `.tree` and `.md5.txt`, then reports missing dependencies without installing anything.
 
 ## Revised component direction
 
@@ -54,11 +54,11 @@ Openbox remains a fallback candidate only if JWM fails a real usability test. Do
 7. Keep the LawreayOS charcoal/orange identity through wallpaper, panel configuration, menu entries and icons. Do not fork upstream applications to change their appearance.
 8. Preserve upstream notices and each extension's licence information.
 
-## Remaining package audit before implementation
+## Known upstream risk\n\nA Tiny Core forum report from July 2025 identifies a potential ownership-command issue in `jwm_initmenu` for the JWM and JWM-full extensions on Tiny Core 16.x. This report is not proof that every current image is affected, but it is a mandatory inspection item. Do not patch or override the upstream script until the exact current extension contents and impact are verified. Source: https://forum.tinycorelinux.net/index.php?topic=27663.0\n\n## Remaining package audit before implementation
 
 For JWM, PCManFM and htop:
 
-- Read exact `.info`, `.dep` and `.md5.txt` metadata from the 16.x x86_64 repository.
+- Run `python3 scripts/audit-tinycore-desktop-extensions.py --extensions jwm.tcz pcmanfm.tcz htop.tcz openbox.tcz lxpanel.tcz lxtask.tcz --output desktop-extension-audit.json` from a network-connected development environment.\n- Review the generated report and manually verify metadata fields and the recursive dependency tree against the upstream repository before any package is added to the manifest.\n- Read exact `.info`, `.dep`, `.tree` and `.md5.txt` metadata from the 16.x x86_64 repository.
 - Resolve the complete dependency closure recursively.
 - Record upstream version, architecture, licence, compressed size and dependency count.
 - Check GTK, Xorg, D-Bus, udev, mount and removable-media integration requirements.
@@ -125,4 +125,4 @@ The dCore migration guide documents Openbox, LXPanel and PCManFM as a possible c
 
 ## Current decision
 
-**Proceed with JWM + PCManFM as the first desktop prototype, with htop as the initial process monitor.** Finish the dependency audit, then test JWM in a reversible build while retaining FLWM. Do not add the proposed stack to the default ISO or claim a GUI Task Manager until a compatible extension is verified.
+**Investigate JWM + PCManFM as an optional desktop prototype, with htop only as a terminal process monitor.** This remains a proposal pending the D-122 scope gate, full dependency audit, JWM startup-script inspection and VM test. Do not add these packages to the default ISO or claim a GUI Task Manager.
