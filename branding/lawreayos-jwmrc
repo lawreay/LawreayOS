@@ -10,14 +10,16 @@
     <ResizeMode>opaque</ResizeMode>
     <DoubleClickSpeed>400</DoubleClickSpeed>
     <DoubleClickDelta>2</DoubleClickDelta>
-    <Tray x="0" y="-1" width="100%" height="34" autohide="false" valign="bottom" halign="center" layout="horizontal">
-        <TrayButton label="LawreayOS" action="root:3"/>
+
+    <Tray x="0" y="-1" width="-1" height="34" autohide="off" valign="bottom" halign="center" layout="horizontal">
+        <TrayButton label="LawreayOS">root:3</TrayButton>
         <Spacer width="8"/>
         <TaskList maxwidth="220"/>
         <Spacer width="8"/>
-        <Pager/>
+        <Pager labeled="true"/>
         <Clock format="%H:%M"/>
     </Tray>
+
     <RootMenu onroot="3" label="LawreayOS">
         <Program label="File Manager">pcmanfm</Program>
         <Program label="Terminal">aterm</Program>
@@ -25,24 +27,46 @@
         <Separator/>
         <Restart label="Restart Window Manager"/>
     </RootMenu>
+
     <WindowStyle>
         <Font>sans-10</Font>
         <Width>2</Width>
-        <Active><Text>#F7F4ED</Text><Title>#F47721</Title><Outline>#F47721</Outline></Active>
-        <Inactive><Text>#F7F4ED</Text><Title>#303030</Title><Outline>#171717</Outline></Inactive>
+        <Foreground>#F7F4ED</Foreground>
+        <Background>#303030</Background>
+        <Outline>#171717</Outline>
+        <Active>
+            <Foreground>#171717</Foreground>
+            <Background>#F47721</Background>
+            <Outline>#F47721</Outline>
+        </Active>
     </WindowStyle>
+
     <TaskListStyle>
         <Font>sans-9</Font>
-        <Active><Text>#171717</Text><Background>#F47721</Background></Active>
-        <Inactive><Text>#F7F4ED</Text><Background>#303030</Background></Inactive>
+        <Foreground>#F7F4ED</Foreground>
+        <Background>#303030</Background>
+        <Active>
+            <Foreground>#171717</Foreground>
+            <Background>#F47721</Background>
+        </Active>
     </TaskListStyle>
-    <TrayStyle><Font>sans-9</Font><Foreground>#F7F4ED</Foreground><Background>#171717</Background></TrayStyle>
+
+    <TrayStyle>
+        <Font>sans-9</Font>
+        <Foreground>#F7F4ED</Foreground>
+        <Background>#171717</Background>
+    </TrayStyle>
+
     <MenuStyle>
         <Font>sans-10</Font>
         <Foreground>#F7F4ED</Foreground>
         <Background>#171717</Background>
-        <Active><Foreground>#171717</Foreground><Background>#F47721</Background></Active>
+        <Active>
+            <Foreground>#171717</Foreground>
+            <Background>#F47721</Background>
+        </Active>
     </MenuStyle>
+
     <Key key="A-F4">close</Key>
     <Key key="A-Tab">next</Key>
 </JWM>

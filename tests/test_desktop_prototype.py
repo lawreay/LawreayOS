@@ -15,6 +15,19 @@ class DesktopPrototypeTests(unittest.TestCase):
         self.assertIsNotNone(root.find("RootMenu"))
         self.assertIsNotNone(root.find("WindowStyle"))
 
+    def test_jwm_configuration_uses_jwm_23_syntax(self):
+        root = ET.parse(ROOT / "branding" / "lawreayos-jwmrc").getroot()
+        tray = root.find("Tray")
+        self.assertEqual(tray.attrib["autohide"], "off")
+        self.assertEqual(tray.attrib["width"], "-1")
+        button = tray.find("TrayButton")
+        self.assertEqual(button.text, "root:3")
+        self.assertNotIn("action", button.attrib)
+        window_style = root.find("WindowStyle")
+        self.assertIsNotNone(window_style.find("Foreground"))
+        self.assertIsNotNone(window_style.find("Background"))
+        self.assertIsNone(window_style.find("Inactive"))
+
     def test_jwm_configuration_has_file_manager_and_branding(self):
         content = (ROOT / "branding" / "lawreayos-jwmrc").read_text()
         self.assertIn("pcmanfm", content)
