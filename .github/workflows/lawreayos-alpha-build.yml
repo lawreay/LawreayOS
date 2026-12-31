@@ -120,7 +120,7 @@ jobs:
             echo "Upstream foundation: TinyCorePure64 16.2 x86_64 (see third-party notices)"
             echo "Build commit: $GITHUB_SHA"
             echo "Boot initramfs: /boot/corepure64.gz (Tiny Core base plus LawreayOS overlay)"
-            echo "Desktop identity: charcoal and orange wallpaper, LawreayOS FLWM menu entries"
+            echo "Desktop startup: /home/tc/.X.d/10-lawreayos-desktop (hsetroot wallpaper and FLWM menu links)"
             sha256sum .build/lawreayos-overlay/lawreay-overlay.gz
             sha256sum .build/lawreayos-overlay/corepure64-lawreayos.gz
             sha256sum dist/LawreayOS-0.1.0-dev-x86_64.iso
