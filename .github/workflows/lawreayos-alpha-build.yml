@@ -43,7 +43,7 @@ jobs:
       - name: Audit Tiny Core desktop extension metadata
         run: |
           mkdir -p dist
-          python3 scripts/audit-tinycore-desktop-extensions.py --extensions jwm.tcz fluff.tcz emelfm.tcz pcmanfm.tcz htop.tcz gnome-system-monitor.tcz openbox.tcz --output dist/desktop-extension-audit.json
+          python3 scripts/audit-tinycore-desktop-extensions.py --extensions jwm.tcz fluff.tcz emelfm.tcz pcmanfm.tcz htop.tcz openbox.tcz --output dist/desktop-extension-audit.json
 
       - name: Fetch and verify pinned Tiny Core base
         run: sh scripts/fetch-tinycore-base.sh

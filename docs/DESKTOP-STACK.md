@@ -14,34 +14,37 @@ Do not write replacements for these applications from scratch. This implementati
 
 Checked the Tiny Core 16.x x86_64 stable extension index on the University of Calgary mirror, which mirrors the Tiny Core repository.
 
-| Extension | Catalogue result | Compressed size | Initial decision |
-| --- | --- | ---: | --- |
-| `jwm.tcz` | Present | 100 KiB | Preferred panel + window-manager candidate |
-| `pcmanfm.tcz` | Present | 128 KiB | Preferred graphical file-manager candidate |
-| `htop.tcz` | Present | 152 KiB | Available process monitor; terminal-based, not a GUI Task Manager |
-| `openbox.tcz` | Present | 260 KiB | Available, but not preferred unless paired with a suitable panel |
-| `lxpanel.tcz` | No match in stable index | — | Do not depend on it |
-| `lxtask.tcz` | No match in stable index | — | Do not depend on it |
+| Extension | Version | Reported package size | Recursive dependency entries | Result |
+| --- | --- | ---: | ---: | --- |
+| `jwm.tcz` | 2.3.7 | 100 KiB | 37 | Available; all metadata and dependencies resolve |
+| `fluff.tcz` | 1.0.9 | 60 KiB | 31 | Available; all metadata and dependencies resolve |
+| `emelfm.tcz` | 0.9.2 | 98 KiB | 2 | Available, but depends on legacy GTK1/GLib1 |
+| `pcmanfm.tcz` | 1.3.2 | 128 KiB | 58 | Available; all metadata and dependencies resolve |
+| `htop.tcz` | 3.3.0-dev | 152 KiB | 1 | Available; terminal-based, not a GUI Task Manager |
+| `openbox.tcz` | 3.6.1 | 260 KiB | 40 | Available, but JWM already supplies a panel/task list |
+| `gnome-system-monitor.tcz` | 45.0.2 | 220 KiB | 68 | Reject for now: dependency tree references missing `libsigc++.tcz` |
+| `lxpanel.tcz` | — | — | — | No match in stable index |
+| `lxtask.tcz` | — | — | — | No match in stable index |
 
-The official index lists the JWM, PCManFM and htop packages and their metadata sidecars. The actual metadata contents and dependency closure have not yet been retrieved and verified in this work session. Catalogue presence is not proof that an extension loads or works on our exact image. The read-only audit helper added in this experiment fetches `.info`, `.dep`, `.tree` and `.md5.txt`, then reports missing dependencies without installing anything.
+The read-only CI audit fetched each candidate's `.info`, `.dep`, `.tree` and `.md5.txt` metadata and checked recursive dependency names against the official index. JWM + Fluff have 43 unique dependency entries between them, compared with 65 for JWM + PCManFM. These are repository dependency counts, not a measurement of additional packages needed on the current VM: some libraries may already be loaded by Tiny Core's existing desktop. GNOME System Monitor's dependency closure is incomplete in the current index because `libsigc++.tcz` is missing; it must not be included in the image. Catalogue metadata is not proof of runtime compatibility.
 
 ## Revised component direction
 
 The original Openbox + LXPanel + PCManFM + LXTask proposal is rejected as the default plan because two of its four named extensions were not found in the current stable x86_64 catalogue.
 
-The simpler candidate is:
+The proposed optional desktop experiment is:
 
 | User-facing capability | Candidate project | Responsibility |
 | --- | --- | --- |
 | Taskbar, Start-style menu and windows | JWM | Window management, bottom tray, task list, root menu, clock and virtual desktop pager |
-| File Explorer | PCManFM | File browsing, locations, mounts and file operations |
+| File Explorer | Fluff first; PCManFM only if required | Fluff is the smaller tested candidate; PCManFM has a substantially larger dependency closure |
 | Task/process monitor | htop initially | Process and resource monitoring in a terminal; a graphical task-manager extension remains unresolved |
 
-JWM is particularly promising because its own documented default tray includes a menu button, task list, pager and clock. This removes the need to add a separate panel application. It is configurable through an XML file and supports custom root menus and tray placement.
+JWM is a possible taskbar/window-manager experiment because its tray can provide a menu button, task list, pager and clock without a separate panel. It is configurable through XML. However, JWM adds a 37-entry dependency tree, so compare it against the existing FLWM + Wbar baseline before choosing it.
 
 Openbox remains a fallback candidate only if JWM fails a real usability test. Do not install Openbox and JWM together in the default boot list.
 
-**Task Manager caveat:** htop is not a graphical replacement for Windows Task Manager. Do not mislabel it as one. First validate the JWM + PCManFM desktop; then assess whether a suitable GUI process manager exists in the matching repository without dragging in an oversized dependency stack. A GUI process manager can be deferred if no lightweight compatible candidate exists.
+**Task Manager caveat:** htop is not a graphical replacement for Windows Task Manager. Do not mislabel it as one. GNOME System Monitor is present in the index but its dependency tree references the missing `libsigc++.tcz`, so it is not a valid candidate until upstream fixes the repository. Defer a GUI process manager rather than importing foreign packages or building one.
 
 ## Integration rules
 
@@ -82,7 +85,7 @@ For JWM, PCManFM and htop:
 - Add PCManFM after JWM is stable.
 - Test local disks, removable USB media, mount/unmount, file operations, hidden files and launching applications.
 - Check whether it requires any additional volume-management service. Do not add one without evidence.
-- Set it as the default file manager only after these tests pass.
+- Prefer Fluff for the first test because it has already been launched in the owner's VM and has a smaller dependency closure than PCManFM. Keep PCManFM as a fallback only if Fluff fails required usability tests.
 
 ### Desktop experiment C: process monitoring
 
@@ -125,4 +128,4 @@ The dCore migration guide documents Openbox, LXPanel and PCManFM as a possible c
 
 ## Current decision
 
-**Investigate JWM + PCManFM as an optional desktop prototype, with htop only as a terminal process monitor.** This remains a proposal pending the D-122 scope gate, full dependency audit, JWM startup-script inspection and VM test. Do not add these packages to the default ISO or claim a GUI Task Manager.
+**Keep FLWM + Wbar as the measured baseline. Investigate JWM + Fluff as an optional desktop prototype, with htop as the available process monitor.** The JWM + Fluff combination has a smaller dependency closure than JWM + PCManFM. This remains a proposal pending the D-122 scope gate, JWM startup-script inspection and VM test. Do not add these packages to the default ISO or claim a GUI Task Manager.
