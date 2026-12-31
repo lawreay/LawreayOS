@@ -58,6 +58,7 @@ The exact JWM 2.3.7 startup script from Tiny Core 16.x was inspected in CI. It c
 - htop 3.3.0-dev is available with one dependency-tree entry, but it is terminal-based.
 - htop is not a graphical Task Manager. Do not label it as one.
 - GNOME System Monitor 45.0.2 is blocked because its dependency tree references missing libsigc++.tcz. Do not bundle it.
+- LXTask and XFCE Task Manager are not listed in the stable Tiny Core 16.x x86_64 extension index. htop remains a terminal fallback, not a graphical replacement.
 
 ## Prototype implementation
 
