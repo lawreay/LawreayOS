@@ -45,6 +45,7 @@ class ExtensionAudit:
     licence: str | None
     direct_dependencies: list[str]
     dependency_tree_entries: list[str]
+    package_files: list[str]
     missing_dependencies: list[str]
     metadata: dict[str, bool]
     errors: list[str]
@@ -73,6 +74,10 @@ def parse_dependencies(content):
     return dependencies
 
 
+def parse_file_list(content):
+    return list(dict.fromkeys(line.strip().lstrip("./") for line in content.splitlines() if line.strip()))
+
+
 def parse_tree(content, root_extension):
     found = []
     for line in content.splitlines():
@@ -96,14 +101,15 @@ def audit_extension(repository, extension, index_files):
     version = licence = reported_size = None
     direct_dependencies = []
     dependency_tree_entries = []
+    package_files = []
 
     if not available:
         return ExtensionAudit(
-            extension, False, None, None, None, [], [], [],
+            extension, False, None, None, None, [], [], [], [],
             {}, ["Extension is not listed in the selected repository index."],
         )
 
-    for suffix in (".info", ".dep", ".tree", ".md5.txt"):
+    for suffix in (".info", ".dep", ".tree", ".list", ".md5.txt"):
         name = extension + suffix
         try:
             body = fetch_text(base + name)
@@ -114,6 +120,8 @@ def audit_extension(repository, extension, index_files):
                 direct_dependencies = parse_dependencies(body)
             elif suffix == ".tree":
                 dependency_tree_entries = parse_tree(body, extension)
+            elif suffix == ".list":
+                package_files = parse_file_list(body)
             elif suffix == ".md5.txt" and not re.search(r"\b[0-9a-fA-F]{32}\b", body):
                 errors.append("Checksum metadata exists but contains no recognizable MD5 digest.")
         except (HTTPError, URLError, TimeoutError, UnicodeError, ValueError) as exc:
@@ -133,6 +141,7 @@ def audit_extension(repository, extension, index_files):
         licence=licence,
         direct_dependencies=direct_dependencies,
         dependency_tree_entries=dependency_tree_entries,
+        package_files=package_files,
         missing_dependencies=missing_dependencies,
         metadata=metadata,
         errors=errors,

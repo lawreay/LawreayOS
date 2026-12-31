@@ -32,6 +32,12 @@ class DesktopExtensionAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             AUDIT.parse_dependencies("../foreign-package.deb")
 
+    def test_file_list_parser_normalizes_and_deduplicates_paths(self):
+        self.assertEqual(
+            AUDIT.parse_file_list("./usr/local/bin/jwm\nusr/local/bin/jwm\nusr/local/bin/jwm_initmenu\n"),
+            ["usr/local/bin/jwm", "usr/local/bin/jwm_initmenu"],
+        )
+
     def test_tree_parser_deduplicates_and_excludes_root(self):
         self.assertEqual(
             AUDIT.parse_tree("jwm.tcz\nXlibs.tcz\nglib2.tcz\nXlibs.tcz\n", "jwm.tcz"),
