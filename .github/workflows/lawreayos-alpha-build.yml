@@ -12,6 +12,7 @@ on:
       - experiment/lawreayos-jwm-pcmanfm
       - fix/boot-single-initramfs
       - fix/desktop-branding-x-session
+      - fix/jwm-keybinding-syntax
   workflow_dispatch:
 
 permissions:
