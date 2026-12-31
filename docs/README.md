@@ -14,6 +14,7 @@ Start with the [project README](../README.md). The active implementation directi
 | [Copyright and Ownership Policy](../COPYRIGHT.md) | Project ownership, permissions, public-repository limits and third-party licence boundaries |
 | [Decision Register](DECISIONS.md) | Confirmed decisions, unresolved questions and change procedure |
 | [Architecture](ARCHITECTURE.md) | Platform layers, component boundaries and technical constraints |
+| [Desktop Stack](DESKTOP-STACK.md) | Tiny Core desktop component decision, extension audit and reversible prototype plan |
 | [Package Plan](PACKAGE-PLAN.md) | Proposed package tiers, selection rules and validation evidence |
 | [Prototype Execution Runbook](PROTOTYPE-EXECUTION-RUNBOOK.md) | Safe Tiny Core source verification, VM baseline, remaster and test evidence |
 | [Roadmap](ROADMAP.md) | Phases, sequencing and exit gates |
