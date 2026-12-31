@@ -128,8 +128,7 @@ jobs:
             dist/BUILD-MANIFEST.txt
             dist/desktop-extension-audit.json
             dist/jwm_initmenu-tinycore-16x.txt
-            dist/jwm_*_tinycore-16x.txt
-            dist/jwm-*-tinycore-16x.txt
+            dist/jwm*-tinycore-16x.txt
             .build/lawreayos-overlay/lawreay-overlay.gz
           if-no-files-found: error
           retention-days: 30
