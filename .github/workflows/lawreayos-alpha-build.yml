@@ -12,6 +12,7 @@ on:
       - experiment/lawreayos-jwm-pcmanfm
       - fix/boot-single-initramfs
       - fix/desktop-branding-x-session
+      - audit/daily-app-extensions
   workflow_dispatch:
 
 permissions:
@@ -48,7 +49,7 @@ jobs:
       - name: Audit Tiny Core desktop extension metadata
         run: |
           mkdir -p dist
-          python3 scripts/audit-tinycore-desktop-extensions.py --extensions jwm.tcz pcmanfm.tcz xfe.tcz rox-filer.tcz emelfm2.tcz emelfm3.tcz nautilus.tcz htop.tcz openbox.tcz --output dist/desktop-extension-audit.json
+          python3 scripts/audit-tinycore-desktop-extensions.py --extensions jwm.tcz pcmanfm.tcz xfe.tcz rox-filer.tcz emelfm2.tcz emelfm3.tcz nautilus.tcz htop.tcz openbox.tcz firefox-ESR.tcz leafpad.tcz xpopple-xpdf.tcz xarchiver.tcz gpicview.tcz mtpaint.tcz mpv.tcz audacious.tcz scrot.tcz galculator.tcz --output dist/desktop-extension-audit.json
 
       - name: Inspect exact JWM startup script from Tiny Core 16.x
         run: |
