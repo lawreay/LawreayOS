@@ -12,7 +12,7 @@ Do not write replacements for these applications from scratch. This implementati
 
 ## Initial repository audit
 
-Checked the Tiny Core 16.x x86_64 stable extension index on the University of Calgary mirror, which mirrors the Tiny Core repository.
+Checked the official Tiny Core 16.x x86_64 extension index on ibiblio; the University of Calgary mirror was used as a cross-check.
 
 | Extension | Version | Reported package size | Recursive dependency entries | Result |
 | --- | --- | ---: | ---: | --- |
@@ -59,11 +59,11 @@ Openbox remains a fallback candidate only if JWM fails a real usability test. Do
 
 ## Known upstream risk
 
-A Tiny Core forum report from July 2025 identifies a potential ownership-command issue in `jwm_initmenu` for the JWM and JWM-full extensions on Tiny Core 16.x. This report is not proof that every current image is affected, but it is a mandatory inspection item. Do not patch or override the upstream script until the exact current extension contents and impact are verified. Source: https://forum.tinycorelinux.net/index.php?topic=27663.0
+A Tiny Core forum report from July 2025 notes the `chown "$USER".staff ...` line in the JWM extension's `jwm_initmenu`. A separate Tiny Core discussion notes that the dot separator is accepted legacy syntax, so this is not a confirmed defect by itself. Inspect the exact 16.x x86_64 package file and verify ownership behaviour on TinyCorePure64 16.2 before changing anything. Do not patch or override upstream code without reproducing a real failure. Sources: https://forum.tinycorelinux.net/index.php?topic=27663.0 and https://forum.tinycorelinux.net/index.php?topic=6311.0
 
 ## Remaining runtime validation before implementation
 
-Metadata audit is implemented in `scripts/audit-tinycore-desktop-extensions.py` and runs in CI. The expanded audit retrieved metadata for the candidates but correctly failed the overall check because GNOME System Monitor references missing `libsigc++.tcz`; the CI command now excludes that blocked candidate. The full build must pass again after this change. Before packaging any component:
+Metadata audit is implemented in `scripts/audit-tinycore-desktop-extensions.py`. It reads `.info`, `.dep`, `.tree`, `.list` and `.md5.txt`, checks dependency names against the repository index, and never installs packages. The expanded audit found GNOME System Monitor references missing `libsigc++.tcz`; the CI candidate set excludes that blocked package. The helper's unit tests and the full image pipeline passed on the preceding candidate set; the `.list` inspection addition is undergoing a fresh CI run. Before packaging any component:
 
 - Inspect the exact JWM extension file list and `jwm_initmenu` startup script, including the reported ownership issue.
 - Compare the audited dependency closure with extensions already loaded by the current TinyCorePure64 desktop.
