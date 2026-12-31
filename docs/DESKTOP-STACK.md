@@ -57,17 +57,20 @@ Openbox remains a fallback candidate only if JWM fails a real usability test. Do
 7. Keep the LawreayOS charcoal/orange identity through wallpaper, panel configuration, menu entries and icons. Do not fork upstream applications to change their appearance.
 8. Preserve upstream notices and each extension's licence information.
 
-## Known upstream risk\n\nA Tiny Core forum report from July 2025 identifies a potential ownership-command issue in `jwm_initmenu` for the JWM and JWM-full extensions on Tiny Core 16.x. This report is not proof that every current image is affected, but it is a mandatory inspection item. Do not patch or override the upstream script until the exact current extension contents and impact are verified. Source: https://forum.tinycorelinux.net/index.php?topic=27663.0\n\n## Remaining package audit before implementation
+## Known upstream risk
 
-For JWM, PCManFM and htop:
+A Tiny Core forum report from July 2025 identifies a potential ownership-command issue in `jwm_initmenu` for the JWM and JWM-full extensions on Tiny Core 16.x. This report is not proof that every current image is affected, but it is a mandatory inspection item. Do not patch or override the upstream script until the exact current extension contents and impact are verified. Source: https://forum.tinycorelinux.net/index.php?topic=27663.0
 
-- Run `python3 scripts/audit-tinycore-desktop-extensions.py --extensions jwm.tcz pcmanfm.tcz htop.tcz openbox.tcz lxpanel.tcz lxtask.tcz --output desktop-extension-audit.json` from a network-connected development environment.\n- Review the generated report and manually verify metadata fields and the recursive dependency tree against the upstream repository before any package is added to the manifest.\n- Read exact `.info`, `.dep`, `.tree` and `.md5.txt` metadata from the 16.x x86_64 repository.
-- Resolve the complete dependency closure recursively.
-- Record upstream version, architecture, licence, compressed size and dependency count.
-- Check GTK, Xorg, D-Bus, udev, mount and removable-media integration requirements.
-- Confirm every dependency exists in the same 16.x x86_64 repository.
-- Compare the packages with extensions already present in the current TinyCorePure64 image to avoid duplicates.
-- Use Tiny Core's own extension tools to load packages and verify integrity; do not manually copy binaries into the root filesystem.
+## Remaining runtime validation before implementation
+
+Metadata audit is implemented in `scripts/audit-tinycore-desktop-extensions.py` and runs in CI for the available candidates. The generated JSON report is attached to the workflow artifact. Before packaging any component:
+
+- Inspect the exact JWM extension file list and `jwm_initmenu` startup script, including the reported ownership issue.
+- Compare the audited dependency closure with extensions already loaded by the current TinyCorePure64 desktop.
+- Verify Fluff's mount, removable-media, file-association and hidden-file behaviour on the rebuilt ISO.
+- Load JWM only in a reversible VM experiment, keeping FLWM available.
+- Measure idle RAM, boot time, and extension storage impact against the FLWM + Wbar baseline.
+- Do not add a GUI system monitor until its upstream dependency closure is complete and verified. GNOME System Monitor is currently blocked by the missing `libsigc++.tcz` entry.
 
 ## Controlled implementation sequence
 
@@ -80,12 +83,12 @@ For JWM, PCManFM and htop:
 - Verify X startup, keyboard/mouse input, window decorations, focus, move/resize, maximize, close and shutdown.
 - Record boot time, idle RAM and loaded extensions.
 
-### Desktop experiment B: PCManFM
+### Desktop experiment B: Fluff
 
-- Add PCManFM after JWM is stable.
+- Use the existing Fluff extension first; the owner previously reported that it launched and persisted in the working VM. Repeat that check on the new ISO.
 - Test local disks, removable USB media, mount/unmount, file operations, hidden files and launching applications.
 - Check whether it requires any additional volume-management service. Do not add one without evidence.
-- Prefer Fluff for the first test because it has already been launched in the owner's VM and has a smaller dependency closure than PCManFM. Keep PCManFM as a fallback only if Fluff fails required usability tests.
+- Keep PCManFM as a fallback only if Fluff fails required usability tests; its dependency tree is 58 entries compared with Fluff's 31.
 
 ### Desktop experiment C: process monitoring
 
@@ -128,4 +131,4 @@ The dCore migration guide documents Openbox, LXPanel and PCManFM as a possible c
 
 ## Current decision
 
-**Keep FLWM + Wbar as the measured baseline. Investigate JWM + Fluff as an optional desktop prototype, with htop as the available process monitor.** The JWM + Fluff combination has a smaller dependency closure than JWM + PCManFM. This remains a proposal pending the D-122 scope gate, JWM startup-script inspection and VM test. Do not add these packages to the default ISO or claim a GUI Task Manager.
+**Keep FLWM + Wbar as the measured baseline. Investigate JWM + Fluff as an optional desktop prototype, with htop as the available process monitor.** JWM + Fluff has 43 unique dependency entries, versus 65 for JWM + PCManFM. This remains a proposal pending the D-122 scope gate, JWM startup-script inspection and VM test. Do not add these packages to the default ISO or claim a GUI Task Manager.
