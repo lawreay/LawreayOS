@@ -43,15 +43,13 @@ jobs:
       - name: Audit Tiny Core desktop extension metadata
         run: |
           mkdir -p dist
-          python3 scripts/audit-tinycore-desktop-extensions.py --extensions jwm.tcz fluff.tcz emelfm.tcz pcmanfm.tcz htop.tcz openbox.tcz --output dist/desktop-extension-audit.json
+          python3 scripts/audit-tinycore-desktop-extensions.py --extensions jwm.tcz pcmanfm.tcz xfe.tcz rox-filer.tcz emelfm2.tcz emelfm3.tcz nautilus.tcz htop.tcz openbox.tcz --output dist/desktop-extension-audit.json
 
       - name: Inspect exact JWM startup script from Tiny Core 16.x
         run: |
           set -eu
           mkdir -p .build/jwm-package dist
-          curl --fail --location --retry 3 --silent --show-error \\
-            https://distro.ibiblio.org/tinycorelinux/16.x/x86_64/tcz/jwm.tcz \\
-            --output .build/jwm.tcz
+          curl --fail --location --retry 3 --silent --show-error https://distro.ibiblio.org/tinycorelinux/16.x/x86_64/tcz/jwm.tcz --output .build/jwm.tcz
           unsquashfs -no-progress -d .build/jwm-package .build/jwm.tcz
           test -s .build/jwm-package/usr/local/bin/jwm_initmenu
           cp .build/jwm-package/usr/local/bin/jwm_initmenu dist/jwm_initmenu-tinycore-16x.txt

@@ -14,9 +14,9 @@ from urllib.request import Request, urlopen
 
 DEFAULT_REPOSITORY = "https://distro.ibiblio.org/tinycorelinux/16.x/x86_64/tcz/"
 DEFAULT_EXTENSIONS = (
-    "jwm.tcz", "fluff.tcz", "emelfm.tcz", "pcmanfm.tcz",
-    "htop.tcz", "gnome-system-monitor.tcz", "openbox.tcz",
-    "lxpanel.tcz", "lxtask.tcz",
+    "jwm.tcz", "pcmanfm.tcz", "xfe.tcz", "rox-filer.tcz",
+    "emelfm2.tcz", "emelfm3.tcz", "nautilus.tcz", "htop.tcz",
+    "gnome-system-monitor.tcz", "openbox.tcz",
 )
 EXTENSION_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]*\.tcz$")
 

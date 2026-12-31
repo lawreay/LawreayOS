@@ -1,134 +1,138 @@
 # Desktop stack decision and integration plan
 
-**Status:** Proposed experiment only. The current confirmed decision D-122 still starts with the desktop supplied by Tiny Core. No desktop replacement is approved for the default image.
+**Status:** Desktop replacement remains an optional experiment. The current Tiny Core desktop stays as the fallback and default until a candidate passes VM validation.
 **Base system:** TinyCorePure64 16.2 x86_64.
-**Priority:** Distinct LawreayOS identity and a fast, familiar desktop with minimal resource cost.
+**Priority:** Distinct LawreayOS identity, familiar desktop usability, and low resource cost.
 
 ## Product requirement
 
-The desktop should feel familiar to a Windows user without LawreayOS reimplementing mature desktop software. Use established open-source projects for file management, window management, the taskbar/menu and process monitoring. LawreayOS work is limited to selecting compatible extensions, configuration, branding, desktop entries and small integration scripts.
+LawreayOS needs a conventional graphical file manager that feels closer to Windows File Explorer than a bare file browser. It must support:
 
-Do not write replacements for these applications from scratch. This implementation rule is recorded as D-124 in the decision register.
+- Sidebar or directory tree and clear folder navigation.
+- Icon and detailed-list views, sorting, and useful file properties.
+- Copy, move, rename, delete, and multi-selection.
+- Hidden files and readable file extensions.
+- Open-with/application associations.
+- Removable storage visibility and safe mount/unmount integration.
+- Archive handling where supported by the selected package ecosystem.
 
-## Initial repository audit
+The file manager must be an established open-source project. Do not write a replacement. Fluff is explicitly excluded from the candidate list. Package size alone is not a product requirement.
 
-Checked the official Tiny Core 16.x x86_64 extension index on ibiblio; the University of Calgary mirror was used as a cross-check.
+## Desktop integration rule
 
-| Extension | Version | Reported package size | Recursive dependency entries | Result |
-| --- | --- | ---: | ---: | --- |
-| `jwm.tcz` | 2.3.7 | 100 KiB | 37 | Available; all metadata and dependencies resolve |
-| `fluff.tcz` | 1.0.9 | 60 KiB | 31 | Available; all metadata and dependencies resolve |
-| `emelfm.tcz` | 0.9.2 | 98 KiB | 2 | Available, but depends on legacy GTK1/GLib1 |
-| `pcmanfm.tcz` | 1.3.2 | 128 KiB | 58 | Available; all metadata and dependencies resolve |
-| `htop.tcz` | 3.3.0-dev | 152 KiB | 1 | Available; terminal-based, not a GUI Task Manager |
-| `openbox.tcz` | 3.6.1 | 260 KiB | 40 | Available, but JWM already supplies a panel/task list |
-| `gnome-system-monitor.tcz` | 45.0.2 | 220 KiB | 68 | Reject for now: dependency tree references missing `libsigc++.tcz` |
-| `lxpanel.tcz` | — | — | — | No match in stable index |
-| `lxtask.tcz` | — | — | — | No match in stable index |
+Use established open-source projects for file management, window management, taskbar/panel, application menu and process monitoring. LawreayOS work is limited to selecting compatible extensions, configuration, branding, desktop entries and small integration scripts. This is recorded as D-124 in the decision register.
 
-The read-only CI audit fetched each candidate's `.info`, `.dep`, `.tree` and `.md5.txt` metadata and checked recursive dependency names against the official index. JWM + Fluff have 43 unique dependency entries between them, compared with 65 for JWM + PCManFM. These are repository dependency counts, not a measurement of additional packages needed on the current VM: some libraries may already be loaded by Tiny Core's existing desktop. GNOME System Monitor's dependency closure is incomplete in the current index because `libsigc++.tcz` is missing; it must not be included in the image. Catalogue metadata is not proof of runtime compatibility.
+## Current baseline
 
-## Revised component direction
+- Keep the Tiny Core supplied FLWM + Wbar desktop as the fallback.
+- Preserve its boot and persistence behaviour.
+- Do not remove or overwrite its startup configuration while experimenting.
+- Compare alternatives against the same VM configuration.
 
-The original Openbox + LXPanel + PCManFM + LXTask proposal is rejected as the default plan because two of its four named extensions were not found in the current stable x86_64 catalogue.
+## File manager candidates in Tiny Core 16.x x86_64
 
-The proposed optional desktop experiment is:
+The official stable extension index currently lists the following relevant candidates:
 
-| User-facing capability | Candidate project | Responsibility |
-| --- | --- | --- |
-| Taskbar, Start-style menu and windows | JWM | Window management, bottom tray, task list, root menu, clock and virtual desktop pager |
-| File Explorer | Fluff first; PCManFM only if required | Fluff is the smaller tested candidate; PCManFM has a substantially larger dependency closure |
-| Task/process monitor | htop initially | Process and resource monitoring in a terminal; a graphical task-manager extension remains unresolved |
+| Candidate | Package size in index | Initial assessment |
+| --- | ---: | --- |
+| PCManFM | 128 KiB | First modern GTK file-manager candidate to audit. Familiar sidebar-and-folder workflow; dependency closure previously measured at 58 entries. |
+| Xfe | 2.2 MiB | Strong Windows Explorer-style candidate. Worth serious consideration; its dependency metadata and runtime behaviour must be measured. |
+| ROX-Filer | 592 KiB | Established graphical file manager, but its desktop-oriented workflow may differ from the desired Explorer-style experience. |
+| emelFM2 | 616 KiB | Dual-pane manager; capable but its two-pane workflow is less familiar to many desktop users. |
+| emelFM3 | 612 KiB | Another maintained repository candidate to inspect; do not assume it is interchangeable with emelFM2. |
+| Nautilus | 592 KiB | Familiar modern file-manager concept, but likely carries a heavier GNOME-oriented dependency footprint. Audit before considering. |
 
-JWM is a possible taskbar/window-manager experiment because its tray can provide a menu button, task list, pager and clock without a separate panel. It is configurable through XML. However, JWM adds a 37-entry dependency tree, so compare it against the existing FLWM + Wbar baseline before choosing it.
+Package sizes are compressed extension sizes, not installed memory cost. Dependency-tree entry counts are not equivalent to additional packages or RAM because the base desktop may already provide shared libraries. The new CI audit will collect exact version, licence, direct/transitive dependencies, missing dependency names, and package file lists for each candidate.
 
-Openbox remains a fallback candidate only if JWM fails a real usability test. Do not install Openbox and JWM together in the default boot list.
+**No file manager is selected yet.** The previous Fluff proposal is removed. Do not add any of these candidates to the default ISO until the comparison and runtime tests are complete.
 
-**Task Manager caveat:** htop is not a graphical replacement for Windows Task Manager. Do not mislabel it as one. GNOME System Monitor is present in the index but its dependency tree references the missing `libsigc++.tcz`, so it is not a valid candidate until upstream fixes the repository. Defer a GUI process manager rather than importing foreign packages or building one.
+## Window manager and panel candidates
+
+JWM remains a possible combined window-manager and panel experiment. Its tray can provide a menu button, task list, pager and clock without adding a separate panel. The official repository metadata previously reported JWM 2.3.7 and 37 dependency entries.
+
+Openbox remains a fallback only if JWM fails usability tests. Openbox does not supply a complete taskbar/menu by itself, so combining it with another panel adds moving parts. Do not install JWM and Openbox together in the default boot list.
+
+## Process monitoring
+
+- htop is available as a terminal process monitor.
+- htop is not a graphical Task Manager. Do not label it as one.
+- GNOME System Monitor is currently blocked because its dependency tree references missing `libsigc++.tcz`. Do not bundle it until the repository closure is repaired or independently resolved.
 
 ## Integration rules
 
-1. Keep Tiny Core 16.2 x86_64 as the only package ecosystem. Install only matching `.tcz` extensions and their repository-declared dependencies.
-2. Do not use Debian, Ubuntu, Arch, Fedora or dCore `.deb`/SCE package instructions as a substitute for Tiny Core extensions.
-3. Preserve Tiny Core's boot, extension, home backup and persistence mechanisms.
-4. Keep the existing FLWM desktop available as a recovery path until the replacement has passed repeated VM boots.
-5. Do not make optional applications boot-critical. Start with the minimum required desktop components.
+1. Keep Tiny Core 16.2 x86_64 as the package ecosystem. Use only matching `.tcz` extensions and their repository-declared dependencies.
+2. Do not use Debian, Ubuntu, Arch, Fedora or dCore packages as substitutes.
+3. Preserve Tiny Core boot, extension, home backup and persistence mechanisms.
+4. Keep FLWM available as a recovery path until a replacement passes repeated VM boots.
+5. Do not make optional applications boot-critical.
 6. Avoid a display manager, session manager, compositor, desktop portal or background service unless a verified dependency requires it.
-7. Keep the LawreayOS charcoal/orange identity through wallpaper, panel configuration, menu entries and icons. Do not fork upstream applications to change their appearance.
-8. Preserve upstream notices and each extension's licence information.
+7. Apply the LawreayOS charcoal/orange identity through configuration, wallpaper, menus and icons. Do not fork upstream applications merely to change their appearance.
+8. Preserve upstream copyright notices and package licence information.
+9. Prefer one well-integrated file manager over bundling several alternatives.
 
-## Known upstream risk
+## JWM startup-script inspection
 
-A Tiny Core forum report from July 2025 notes the `chown "$USER".staff ...` line in the JWM extension's `jwm_initmenu`. A separate Tiny Core discussion notes that the dot separator is accepted legacy syntax, so this is not a confirmed defect by itself. Inspect the exact 16.x x86_64 package file and verify ownership behaviour on TinyCorePure64 16.2 before changing anything. Do not patch or override upstream code without reproducing a real failure. Sources: https://forum.tinycorelinux.net/index.php?topic=27663.0 and https://forum.tinycorelinux.net/index.php?topic=6311.0
-
-## Remaining runtime validation before implementation
-
-Metadata audit is implemented in `scripts/audit-tinycore-desktop-extensions.py`. It reads `.info`, `.dep`, `.tree`, `.list` and `.md5.txt`, checks dependency names against the repository index, and never installs packages. The expanded audit found GNOME System Monitor references missing `libsigc++.tcz`; the CI candidate set excludes that blocked package. The helper's unit tests and the full image pipeline passed on the preceding candidate set; the `.list` inspection addition is undergoing a fresh CI run. Before packaging any component:
-
-- Inspect the exact JWM extension file list and `jwm_initmenu` startup script, including the reported ownership issue.
-- Compare the audited dependency closure with extensions already loaded by the current TinyCorePure64 desktop.
-- Verify Fluff's mount, removable-media, file-association and hidden-file behaviour on the rebuilt ISO.
-- Load JWM only in a reversible VM experiment, keeping FLWM available.
-- Measure idle RAM, boot time, and extension storage impact against the FLWM + Wbar baseline.
-- Do not add a GUI system monitor until its upstream dependency closure is complete and verified. GNOME System Monitor is currently blocked by the missing `libsigc++.tcz` entry.
+A Tiny Core forum report raised a question about ownership handling in JWM's `jwm_initmenu`. A separate discussion notes that the dot separator in `chown "$USER".staff` is accepted legacy syntax. This is not a confirmed defect. CI now downloads the exact JWM package from the Tiny Core 16.x x86_64 repository and inspects the packaged script. Review the resulting artifact before making any patch. Do not modify upstream code without reproducing a real failure.
 
 ## Controlled implementation sequence
 
-### Desktop experiment A: JWM session
+### 1. Candidate metadata audit
 
-- Inspect the JWM extension and dependency closure.
-- Add it to an isolated experimental build configuration, not the default production extension list.
-- Configure a LawreayOS bottom tray with a clearly labelled menu button, task list, clock and pager.
-- Configure the menu with existing applications and LawreayOS utilities.
+- Audit PCManFM, Xfe, ROX-Filer, emelFM2, emelFM3 and Nautilus.
+- Compare dependency closures and package file lists.
+- Verify candidate executable paths, file associations, MIME integration and any volume-management requirements.
+- Exclude candidates with missing dependencies or unsupported package assumptions.
+- Select one candidate for a reversible VM prototype.
+
+### 2. File manager runtime test
+
+On the same VM and ISO baseline, test:
+
+- Home, root and mounted-volume navigation.
+- Directory tree/sidebar and list/icon views.
+- Copy, move, rename, delete and multi-select.
+- Hidden files, permissions and file properties.
+- Open-with and launching installed applications.
+- USB/removable-media detection, mount, unmount and safe removal.
+- Persistence after reboot and backup/restore.
+
+Do not claim removable-media support based only on the file manager opening local folders. Mounting is a system integration responsibility and must be tested.
+
+### 3. JWM session experiment
+
+- Inspect the exact packaged startup script.
+- Add JWM only to an isolated experimental build configuration.
+- Configure a LawreayOS bottom tray with menu button, task list, clock and pager.
 - Verify X startup, keyboard/mouse input, window decorations, focus, move/resize, maximize, close and shutdown.
-- Record boot time, idle RAM and loaded extensions.
+- Keep FLWM selectable as rollback.
 
-### Desktop experiment B: Fluff
+### 4. Measure and compare
 
-- Use the existing Fluff extension first; the owner previously reported that it launched and persisted in the working VM. Repeat that check on the new ISO.
-- Test local disks, removable USB media, mount/unmount, file operations, hidden files and launching applications.
-- Check whether it requires any additional volume-management service. Do not add one without evidence.
-- Keep PCManFM as a fallback only if Fluff fails required usability tests; its dependency tree is 58 entries compared with Fluff's 31.
+Compare baseline and candidate under the same VM configuration:
 
-### Desktop experiment C: process monitoring
+- Cold boot reliability.
+- Time from boot to usable desktop.
+- Idle RAM after settling.
+- Extension storage footprint.
+- File-manager launch time.
+- Stability during 30 minutes of basic use.
+- Configuration persistence and recovery.
 
-- Validate htop as a lightweight process monitor.
-- Keep it accessible from the JWM menu.
-- Continue looking for a compatible graphical task manager only if the user experience genuinely needs one.
-
-## Acceptance criteria
-
-Compare the candidate with the current FLWM baseline in the same VM configuration.
-
-| Measure | Required evidence |
-| --- | --- |
-| Boot reliability | 5 consecutive cold boots without a blank screen or manual repair |
-| Recovery | FLWM can still be selected if the candidate session fails |
-| Core usability | Menu, tray, task list, window operations and file manager all work |
-| Persistence | Desktop configuration survives reboot and backup/restore |
-| Resource use | Idle RAM, boot time and total extension footprint recorded against FLWM |
-| Stability | No repeated window-manager or file-manager crashes during a 30-minute basic-use test |
-| Maintainability | Exact extension versions, dependency closure and configuration files documented |
-
-No fixed RAM threshold is invented before measuring the baseline and candidate. If the desktop adds substantial idle memory or boot delay for little usability benefit, reduce the component set or retain FLWM.
+Require five consecutive cold boots without a blank screen or manual repair before considering a default switch. Do not invent a RAM threshold before measuring the baseline.
 
 ## Rollback
 
-- Keep the current FLWM startup configuration and its extension set intact.
+- Keep FLWM startup configuration and its extension set intact.
 - Put experimental extensions and session configuration in a separate manifest/build option.
-- Do not remove or overwrite the working boot configuration during the experiment.
-- A failed candidate must be removable by disabling the experimental manifest and rebuilding the ISO.
+- A failed candidate must be removable by disabling that manifest and rebuilding the ISO.
+- No default ISO change until owner VM testing and explicit approval.
 
 ## Sources and limits
 
-- Tiny Core 16.x x86_64 stable extension index: https://mirror.cpsc.ucalgary.ca/mirror/tinycorelinux/16.x/x86_64/tcz/
+- Tiny Core 16.x x86_64 stable extension index: https://distro.ibiblio.org/tinycorelinux/16.x/x86_64/tcz/
 - Tiny Core extension installation and dependency guidance: https://wiki.tinycorelinux.net/doku.php?id=wiki:install_apps
-- JWM official configuration guide: https://joewing.net/projects/jwm/guide.html
-- JWM official configuration reference: https://joewing.net/projects/jwm/config.html
-- Tiny Core dCore FLWM-to-LXDE migration: https://wiki.tinycorelinux.net/doku.php?id=dcore:migrating_from_flwm_to_lxde
+- Tiny Core app selection describes PCManFM as a file manager/explorer: https://wiki.tinycorelinux.net/doku.php?id=wiki:a_selection_of_useful_apps
+- Xfe project description and upstream source should be checked before any adoption.
+- JWM configuration guide: https://joewing.net/projects/jwm/guide.html
 
-The dCore migration guide documents Openbox, LXPanel and PCManFM as a possible composition and mentions LXTask. It explicitly describes a dCore/SCE workflow. Its package names, `sce-import` commands, boot settings and session setup must not be copied into TinyCorePure64 without independent verification.
-
-## Current decision
-
-**Keep FLWM + Wbar as the measured baseline. Investigate JWM + Fluff as an optional desktop prototype, with htop as the available process monitor.** JWM + Fluff has 43 unique dependency entries, versus 65 for JWM + PCManFM. This remains a proposal pending the D-122 scope gate, JWM startup-script inspection and VM test. Do not add these packages to the default ISO or claim a GUI Task Manager.
+The current metadata audit is read-only. It does not download or install candidate packages into the VM or the default ISO. Repository metadata is a screening step, not proof of runtime compatibility.
