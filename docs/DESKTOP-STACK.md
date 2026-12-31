@@ -8,7 +8,7 @@
 
 The desktop should feel familiar to a Windows user without LawreayOS reimplementing mature desktop software. Use established open-source projects for file management, window management, the taskbar/menu and process monitoring. LawreayOS work is limited to selecting compatible extensions, configuration, branding, desktop entries and small integration scripts.
 
-Do not write replacements for these applications from scratch.
+Do not write replacements for these applications from scratch. This implementation rule is recorded as D-124 in the decision register.
 
 ## Initial repository audit
 
