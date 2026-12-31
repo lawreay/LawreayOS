@@ -51,8 +51,9 @@ class DesktopExtensionAuditTests(unittest.TestCase):
                 ".info": "Version: 1.0\nCopying-policy: GPL\nSize: 10K\n",
                 ".dep": "Xlibs.tcz\n",
                 ".tree": "jwm.tcz\nXlibs.tcz\nmissing-lib.tcz\n",
+                ".list": "usr/local/bin/jwm\n",
                 ".md5.txt": "0123456789abcdef0123456789abcdef  jwm.tcz\n",
-            }[next(s for s in (".info", ".dep", ".tree", ".md5.txt") if url.endswith("jwm.tcz" + s))]
+            }[next(s for s in (".info", ".dep", ".tree", ".list", ".md5.txt") if url.endswith("jwm.tcz" + s))]
             result = AUDIT.audit_extension("https://example.invalid/tcz", "jwm.tcz", {"jwm.tcz", "Xlibs.tcz"})
             self.assertEqual(result.missing_dependencies, ["missing-lib.tcz"])
             self.assertTrue(result.errors)
