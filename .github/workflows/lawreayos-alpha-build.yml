@@ -11,6 +11,7 @@ on:
       - experiment/jwm-desktop-audit
       - experiment/lawreayos-jwm-pcmanfm
       - fix/boot-single-initramfs
+      - fix/desktop-branding-x-session
   workflow_dispatch:
 
 permissions:
@@ -37,6 +38,7 @@ jobs:
           sh -n scripts/lawreayos-about
           sh -n scripts/lawreayos-about-setup
           sh -n scripts/lawreayos-desktop-setup
+          sh -n scripts/lawreayos-desktop-session
           sh -n scripts/lawreayos-desktop-prototype
           python3 -m py_compile scripts/audit-tinycore-desktop-extensions.py
 
@@ -69,7 +71,7 @@ jobs:
       - name: Build LawreayOS overlay and ISO
         run: bash scripts/build-lawreayos-iso.sh
 
-      - name: Verify merged initramfs and preserved boot configuration
+      - name: Verify merged initramfs and desktop session integration
         run: |
           set -eu
           gzip -t .build/lawreayos-overlay/lawreay-overlay.gz
@@ -81,6 +83,9 @@ jobs:
           grep -q '^PRETTY_NAME="LawreayOS 0.1.0-dev"$' .build/overlay-root/etc/os-release
           grep -q 'Tiny Core Linux 16.2' .build/overlay-root/usr/local/share/lawreayos/THIRD-PARTY-NOTICES.md
           test -x .build/overlay-root/usr/local/bin/lawreayos-desktop-setup
+          test -x .build/overlay-root/usr/local/bin/lawreayos-desktop-session
+          test -x .build/overlay-root/home/tc/.X.d/10-lawreayos-desktop
+          grep -Fq 'hsetroot -full /opt/backgrounds/lawreayos-wallpaper.png' .build/overlay-root/usr/local/bin/lawreayos-desktop-setup
           test -x .build/overlay-root/usr/local/bin/lawreayos-desktop-prototype
           test -s .build/overlay-root/usr/local/share/lawreayos/branding/lawreayos-jwmrc
           xorriso -osirrox on -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -extract /boot/corepure64.gz .build/verify/corepure64.gz
@@ -115,11 +120,11 @@ jobs:
             echo "Upstream foundation: TinyCorePure64 16.2 x86_64 (see third-party notices)"
             echo "Build commit: $GITHUB_SHA"
             echo "Boot initramfs: /boot/corepure64.gz (Tiny Core base plus LawreayOS overlay)"
-            echo "Desktop identity: charcoal and orange wallpaper, LawreayOS FLWM menu entries"
+            echo "Desktop startup: /home/tc/.X.d/10-lawreayos-desktop (hsetroot wallpaper and FLWM menu links)"
             sha256sum .build/lawreayos-overlay/lawreay-overlay.gz
             sha256sum .build/lawreayos-overlay/corepure64-lawreayos.gz
             sha256sum dist/LawreayOS-0.1.0-dev-x86_64.iso
-            echo "Status: automated archive and ISO checks passed; VM boot still requires owner validation."
+            echo "Status: automated archive and ISO checks passed; owner VM testing is still required."
           } > dist/BUILD-MANIFEST.txt
 
       - name: Upload Alpha ISO and overlay

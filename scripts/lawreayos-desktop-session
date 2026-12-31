@@ -1,0 +1,6 @@
+#!/bin/sh
+# Tiny Core sources this file after X and the window manager are running.
+# Apply the LawreayOS wallpaper and FLWM menu entries without blocking X startup.
+if [ -x /usr/local/bin/lawreayos-desktop-setup ]; then
+    /usr/local/bin/lawreayos-desktop-setup > "$HOME/.lawreayos-desktop-setup.log" 2>&1 &
+fi
