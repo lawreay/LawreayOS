@@ -71,6 +71,8 @@ rsvg-convert -w 1920 -h 1080 branding/lawreayos-wallpaper.svg -o "$ROOT/opt/back
 install -m 755 scripts/lawreayos-about "$ROOT/usr/local/bin/lawreayos-about"
 install -m 755 scripts/lawreayos-about-setup "$ROOT/usr/local/bin/lawreayos-about-setup"
 install -m 755 scripts/lawreayos-desktop-setup "$ROOT/usr/local/bin/lawreayos-desktop-setup"
+install -m 755 scripts/lawreayos-desktop-prototype "$ROOT/usr/local/bin/lawreayos-desktop-prototype"
+install -m 644 branding/lawreayos-jwmrc "$ROOT/usr/local/share/lawreayos/branding/lawreayos-jwmrc"
 
 # Preserve an upstream bootlocal hook if the base contains one.
 UPSTREAM="$STAGE/upstream"

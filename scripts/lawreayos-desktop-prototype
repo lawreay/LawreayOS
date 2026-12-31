@@ -1,0 +1,86 @@
+#!/bin/sh
+# Reversible, current-session JWM + PCManFM experiment.
+# This does not modify boot configuration or the default ISO.
+set -eu
+
+usage() {
+    cat <<'EOF'
+LawreayOS desktop prototype
+
+Usage:
+  lawreayos-desktop-prototype --apply
+
+Downloads and loads JWM and PCManFM for this session, initializes Tiny Core's
+native application and OnDemand menus, backs up any existing ~/.jwmrc, applies
+the LawreayOS JWM configuration, and replaces the current window manager.
+
+Packages are not added to OnBoot. Rebooting returns to the default FLWM desktop.
+EOF
+}
+
+case "${1:-}" in
+    --apply) ;;
+    -h|--help|"") usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+esac
+
+if [ "$(id -u)" -eq 0 ]; then
+    echo "Run this as the normal desktop user, not root." >&2
+    exit 1
+fi
+
+if [ -z "${DISPLAY:-}" ]; then
+    echo "No graphical X session detected. Start this from the desktop terminal." >&2
+    exit 1
+fi
+
+for tool in tce-load cp install jwm_initmenu; do
+    command -v "$tool" >/dev/null 2>&1 || {
+        echo "Required command is missing: $tool" >&2
+        exit 1
+    }
+done
+
+CONFIG_SOURCE="/usr/local/share/lawreayos/branding/lawreayos-jwmrc"
+CONFIG_TARGET="$HOME/.jwmrc"
+CONFIG_BACKUP="$HOME/.jwmrc.lawreayos-prototype-backup"
+
+if [ ! -r "$CONFIG_SOURCE" ]; then
+    echo "LawreayOS JWM configuration is not installed: $CONFIG_SOURCE" >&2
+    echo "This prototype must be run from a build that includes the project files." >&2
+    exit 1
+fi
+
+echo "Loading JWM and PCManFM without adding them to OnBoot..."
+tce-load -wil jwm pcmanfm
+
+for tool in jwm pcmanfm; do
+    command -v "$tool" >/dev/null 2>&1 || {
+        echo "$tool did not become available after extension loading." >&2
+        exit 1
+    }
+done
+
+# Reuse Tiny Core's own menu generator so installed and OnDemand applications
+# remain available in the LawreayOS root menu.
+jwm_initmenu
+
+if [ -e "$CONFIG_TARGET" ] && [ ! -e "$CONFIG_BACKUP" ]; then
+    cp -p "$CONFIG_TARGET" "$CONFIG_BACKUP"
+fi
+
+install -m 600 "$CONFIG_SOURCE" "$CONFIG_TARGET"
+
+if ! jwm -p; then
+    echo "JWM rejected the prototype configuration. Existing FLWM session is unchanged." >&2
+    if [ -e "$CONFIG_BACKUP" ]; then
+        cp -p "$CONFIG_BACKUP" "$CONFIG_TARGET"
+    else
+        rm -f "$CONFIG_TARGET"
+    fi
+    exit 1
+fi
+
+echo "Launching PCManFM, then replacing FLWM with JWM..."
+pcmanfm "$HOME" >/tmp/lawreayos-pcmanfm.log 2>&1 &
+exec jwm -replace

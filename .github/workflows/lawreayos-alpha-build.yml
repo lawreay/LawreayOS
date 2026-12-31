@@ -9,6 +9,7 @@ on:
       - feature/about-section-gui
       - feature/lawreayos-desktop-identity
       - experiment/jwm-desktop-audit
+      - experiment/lawreayos-jwm-pcmanfm
   workflow_dispatch:
 
 permissions:
@@ -35,6 +36,7 @@ jobs:
           sh -n scripts/lawreayos-about
           sh -n scripts/lawreayos-about-setup
           sh -n scripts/lawreayos-desktop-setup
+          sh -n scripts/lawreayos-desktop-prototype
           python3 -m py_compile scripts/audit-tinycore-desktop-extensions.py
 
       - name: Test desktop extension audit helper
@@ -53,6 +55,8 @@ jobs:
           unsquashfs -no-progress -d .build/jwm-package .build/jwm.tcz
           test -s .build/jwm-package/usr/local/bin/jwm_initmenu
           cp .build/jwm-package/usr/local/bin/jwm_initmenu dist/jwm_initmenu-tinycore-16x.txt
+          for name in jwm_makemenu jwm_menu_common jwm_ondemand; do cp ".build/jwm-package/usr/local/bin/$name" "dist/$name-tinycore-16x.txt"; done
+          for name in .jwmrc .jwmrc-keys .jwmrc-theme .jwmrc-tray menu_template; do cp ".build/jwm-package/usr/local/share/jwm/tce/$name" "dist/jwm-${name#.}-tinycore-16x.txt"; done
           echo "JWM package format:"
           unsquashfs -s .build/jwm.tcz | head -n 12
           echo "JWM init script ownership and menu setup lines:"
@@ -74,6 +78,8 @@ jobs:
           grep -q '^PRETTY_NAME="LawreayOS 0.1.0-dev"$' .build/overlay-root/etc/os-release
           grep -q 'Tiny Core Linux 16.2' .build/overlay-root/usr/local/share/lawreayos/THIRD-PARTY-NOTICES.md
           test -x .build/overlay-root/usr/local/bin/lawreayos-desktop-setup
+          test -x .build/overlay-root/usr/local/bin/lawreayos-desktop-prototype
+          test -s .build/overlay-root/usr/local/share/lawreayos/branding/lawreayos-jwmrc
           test -s dist/LawreayOS-0.1.0-dev-x86_64.iso
           xorriso -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -ls /boot/lawreay.gz
           python3 - <<'PY'
@@ -122,6 +128,7 @@ jobs:
             dist/BUILD-MANIFEST.txt
             dist/desktop-extension-audit.json
             dist/jwm_initmenu-tinycore-16x.txt
+            dist/jwm*-tinycore-16x.txt
             .build/lawreayos-overlay/lawreay-overlay.gz
           if-no-files-found: error
           retention-days: 30

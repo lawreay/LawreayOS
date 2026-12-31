@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<JWM>
+    <Desktops width="2" height="1">
+        <Desktop name="Workspace 1"/>
+        <Desktop name="Workspace 2"/>
+    </Desktops>
+    <FocusModel>click</FocusModel>
+    <SnapMode distance="10">border</SnapMode>
+    <MoveMode>opaque</MoveMode>
+    <ResizeMode>opaque</ResizeMode>
+    <DoubleClickSpeed>400</DoubleClickSpeed>
+    <DoubleClickDelta>2</DoubleClickDelta>
+
+    <Tray x="0" y="-1" width="-1" height="34" autohide="off" valign="bottom" halign="center" layout="horizontal">
+        <TrayButton label="LawreayOS">root:3</TrayButton>
+        <TrayButton label="_">showdesktop</TrayButton>
+        <Spacer width="8"/>
+        <TaskList maxwidth="220"/>
+        <Spacer width="8"/>
+        <Pager labeled="true"/>
+        <Clock format="%H:%M"/>
+        <Dock/>
+    </Tray>
+
+    <RootMenu onroot="3" label="LawreayOS">
+        <Program label="File Manager" icon="pcmanfm.png">pcmanfm</Program>
+        <Program label="Terminal">aterm</Program>
+        <Program label="About LawreayOS">lawreayos-about</Program>
+        <Separator/>
+        <Include>/usr/local/tce.jwm</Include>
+        <Include>./.jwmrc-ondemand</Include>
+        <Include>/tmp/.jwm-sysmenu</Include>
+        <Separator/>
+        <Program label="Exit Options">exittc</Program>
+        <Restart label="Restart Window Manager"/>
+    </RootMenu>
+
+    <IconPath>/usr/local/share/pixmaps</IconPath>
+
+    <WindowStyle>
+        <Font>sans-10</Font>
+        <Width>2</Width>
+        <Foreground>#F7F4ED</Foreground>
+        <Background>#303030</Background>
+        <Outline>#171717</Outline>
+        <Active>
+            <Foreground>#171717</Foreground>
+            <Background>#F47721</Background>
+            <Outline>#F47721</Outline>
+        </Active>
+    </WindowStyle>
+
+    <TaskListStyle>
+        <Font>sans-9</Font>
+        <Foreground>#F7F4ED</Foreground>
+        <Background>#303030</Background>
+        <Active>
+            <Foreground>#171717</Foreground>
+            <Background>#F47721</Background>
+        </Active>
+    </TaskListStyle>
+
+    <TrayStyle>
+        <Font>sans-9</Font>
+        <Foreground>#F7F4ED</Foreground>
+        <Background>#171717</Background>
+    </TrayStyle>
+
+    <MenuStyle>
+        <Font>sans-10</Font>
+        <Foreground>#F7F4ED</Foreground>
+        <Background>#171717</Background>
+        <Active>
+            <Foreground>#171717</Foreground>
+            <Background>#F47721</Background>
+        </Active>
+    </MenuStyle>
+
+    <Key key="A-F4">close</Key>
+    <Key key="A-Tab">next</Key>
+    <Key mask="4" key="e">exec:pcmanfm</Key>
+    <Key mask="4" key="d">showdesktop</Key>
+</JWM>
