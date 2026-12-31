@@ -34,7 +34,7 @@ Wine and Android support are experiments, not guaranteed features.
 
 ## Resource policy
 
-Keep the ISO, installed extensions, background services and idle RAM as small as practical. Measure the base and every addition. Earlier 4 GB minimum and 8 GB recommended targets remain unvalidated hypotheses.
+Keep the ISO, installed extensions, background services and idle RAM as small as practical. There is no enforced minimum RAM requirement. Do not reject a machine based on an arbitrary memory threshold; test practical usability on lower-memory hardware and publish recommendations only after measuring the actual system.
 
 ## Engineering sequence
 
