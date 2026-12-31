@@ -174,6 +174,7 @@ This document records decisions explicitly confirmed by the project owner. It is
 | D-121 | Networking | Ethernet and Wi-Fi on the owner's reference hardware are core usability requirements. Select matching drivers, firmware and tools after hardware inspection. | Confirmed requirement; implementation pending |
 | D-122 | Desktop | Start with the desktop supplied by the selected Tiny Core image. Do not install XFCE or another heavier desktop unless measured usability justifies its resource cost. | Confirmed direction; validation pending |
 | D-123 | Sequence | Complete baseline boot, branded remaster, persistence and networking before Wine or Android experiments. | Confirmed |
+| D-124 | Desktop implementation approach | Use established open-source projects for file management, taskbar/panel, window management, application menu and process monitoring. Integrate and brand existing software; do not write replacement desktop applications from scratch. Specific components remain proposals until Tiny Core 16.2 compatibility, dependency cost and runtime behaviour are validated. | Confirmed approach; component selection and validation pending |
 
 ## Proposed or unresolved items
 
