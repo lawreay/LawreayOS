@@ -40,6 +40,11 @@ jobs:
       - name: Test desktop extension audit helper
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
 
+      - name: Audit Tiny Core desktop extension metadata
+        run: |
+          mkdir -p dist
+          python3 scripts/audit-tinycore-desktop-extensions.py --extensions jwm.tcz pcmanfm.tcz htop.tcz openbox.tcz --output dist/desktop-extension-audit.json
+
       - name: Fetch and verify pinned Tiny Core base
         run: sh scripts/fetch-tinycore-base.sh
 
@@ -102,6 +107,7 @@ jobs:
           path: |
             dist/LawreayOS-0.1.0-dev-x86_64.iso
             dist/BUILD-MANIFEST.txt
+            dist/desktop-extension-audit.json
             .build/lawreayos-overlay/lawreay-overlay.gz
           if-no-files-found: error
           retention-days: 30
