@@ -76,8 +76,8 @@
         </Active>
     </MenuStyle>
 
-    <Key key="A-F4">close</Key>
-    <Key key="A-Tab">next</Key>
+    <Key mask="A" key="F4">close</Key>
+    <Key mask="A" key="Tab">next</Key>
     <Key mask="4" key="e">exec:pcmanfm</Key>
     <Key mask="4" key="d">showdesktop</Key>
 </JWM>

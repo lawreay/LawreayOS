@@ -41,6 +41,14 @@ class DesktopPrototypeTests(unittest.TestCase):
         self.assertIn("TaskList", content)
         self.assertIn("Pager", content)
 
+    def test_jwm_shortcuts_use_documented_modifier_attributes(self):
+        root = ET.parse(ROOT / "branding" / "lawreayos-jwmrc").getroot()
+        keys = {(node.attrib.get("mask", ""), node.attrib.get("key", "")): node.text for node in root.findall("Key")}
+        self.assertEqual(keys.get(("A", "F4")), "close")
+        self.assertEqual(keys.get(("A", "Tab")), "next")
+        self.assertNotIn(("","A-F4"), keys)
+        self.assertNotIn(("","A-Tab"), keys)
+
     def test_prototype_is_session_only_and_has_rollback_path(self):
         script = (ROOT / "scripts" / "lawreayos-desktop-prototype").read_text()
         self.assertIn("tce-load -wil jwm pcmanfm", script)
