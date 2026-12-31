@@ -9,11 +9,11 @@ trap 'rm -rf "$STAGE"' EXIT
 
 for command in gzip cpio find chmod sha256sum rsvg-convert; do
     command -v "$command" >/dev/null 2>&1 || {
-        printf 'Missing required command: %s\\n' "$command" >&2
+        printf 'Missing required command: %s\n' "$command" >&2
         exit 1
     }
 done
-[[ -f "$CORE_ARCHIVE" ]] || { printf 'Core archive not found: %s\\n' "$CORE_ARCHIVE" >&2; exit 1; }
+[[ -f "$CORE_ARCHIVE" ]] || { printf 'Core archive not found: %s\n' "$CORE_ARCHIVE" >&2; exit 1; }
 
 ROOT="$STAGE/root"
 mkdir -p "$ROOT/etc" "$ROOT/usr/local/bin" "$ROOT/usr/local/share/lawreayos/branding" "$ROOT/opt/backgrounds" "$ROOT/home/tc/.X.d"
@@ -39,7 +39,7 @@ ARCH="x86_64"
 EOF
 
 cat > "$ROOT/etc/issue" <<'EOF'
-LawreayOS 0.1.0-dev \\n \\l
+LawreayOS 0.1.0-dev \n \l
 
 EOF
 cp "$ROOT/etc/issue" "$ROOT/etc/issue.net"
@@ -48,10 +48,10 @@ cat > "$ROOT/usr/local/bin/lawreayos-version" <<'EOF'
 #!/bin/sh
 if [ -r /etc/lawreayos-release ]; then
     . /etc/lawreayos-release
-    printf '%s\\n' "$PRETTY_NAME"
-    printf 'Tagline: Less weight. More possibility.\\n'
-    printf 'Architecture: %s\\n' "$ARCH"
-    printf 'Kernel: %s\\n' "$(uname -r)"
+    printf '%s\n' "$PRETTY_NAME"
+    printf 'Tagline: Less weight. More possibility.\n'
+    printf 'Architecture: %s\n' "$ARCH"
+    printf 'Kernel: %s\n' "$(uname -r)"
 else
     echo "LawreayOS release metadata is missing." >&2
     exit 1
@@ -75,7 +75,7 @@ install -m 644 branding/lawreayos-jwmrc "$ROOT/usr/local/share/lawreayos/brandin
 UPSTREAM="$STAGE/upstream"
 mkdir -p "$UPSTREAM"
 PATTERNS="$STAGE/bootlocal.patterns"
-printf '*opt/bootlocal.sh\\n' > "$PATTERNS"
+printf '*opt/bootlocal.sh\n' > "$PATTERNS"
 gzip -dc "$CORE_ARCHIVE" | (
     cd "$UPSTREAM"
     cpio -id --quiet --no-absolute-filenames --no-preserve-owner --pattern-file="$PATTERNS"
@@ -113,8 +113,8 @@ OUTPUT="$(cd "$(dirname "$OUTPUT")" && pwd)/$(basename "$OUTPUT")"
 )
 
 gzip -t "$OUTPUT"
-printf 'LawreayOS overlay built: %s\\n' "$OUTPUT"
+printf 'LawreayOS overlay built: %s\n' "$OUTPUT"
 printf 'SHA-256: '
 sha256sum "$OUTPUT"
-printf 'Overlay contents:\\n'
+printf 'Overlay contents:\n'
 gzip -dc "$OUTPUT" | cpio -it --quiet
