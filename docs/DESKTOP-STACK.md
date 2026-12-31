@@ -75,7 +75,7 @@ Files:
 - scripts/lawreayos-desktop-prototype: session-only extension loader and launcher.
 - tests/test_desktop_prototype.py: XML and rollback-behaviour checks.
 
-Run lawreayos-desktop-prototype --apply from a terminal inside the graphical VM session. The script uses tce-load -wil, so the extensions are downloaded and loaded for the current session without being added to OnBoot. It backs up an existing ~/.jwmrc, validates the new config with jwm -p, opens PCManFM, then replaces FLWM with JWM.
+Run lawreayos-desktop-prototype --apply from a terminal inside the graphical VM session. The script uses tce-load -wil, so the extensions are downloaded and loaded for the current session without being added to OnBoot. It runs Tiny Core's own jwm_initmenu generator to retain installed-app, system-tool and OnDemand entries, backs up an existing ~/.jwmrc, validates the new config with jwm -p, opens PCManFM, then replaces FLWM with JWM.
 
 **Rollback:** reboot the VM. The default FLWM session remains configured because this prototype does not edit boot scripts, .xsession, bootlocal.sh, or onboot.lst. The previous JWM configuration is retained at ~/.jwmrc.lawreayos-prototype-backup.
 

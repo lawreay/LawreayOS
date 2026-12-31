@@ -10,11 +10,11 @@ LawreayOS desktop prototype
 Usage:
   lawreayos-desktop-prototype --apply
 
-Downloads and loads JWM and PCManFM for this session, backs up any existing
-~/.jwmrc, applies the LawreayOS JWM configuration, and replaces the current
-window manager. It does not add packages to OnBoot or change boot scripts.
+Downloads and loads JWM and PCManFM for this session, initializes Tiny Core's
+native application and OnDemand menus, backs up any existing ~/.jwmrc, applies
+the LawreayOS JWM configuration, and replaces the current window manager.
 
-Rebooting returns to the default Tiny Core FLWM desktop.
+Packages are not added to OnBoot. Rebooting returns to the default FLWM desktop.
 EOF
 }
 
@@ -34,7 +34,7 @@ if [ -z "${DISPLAY:-}" ]; then
     exit 1
 fi
 
-for tool in tce-load cp install; do
+for tool in tce-load cp install jwm_initmenu; do
     command -v "$tool" >/dev/null 2>&1 || {
         echo "Required command is missing: $tool" >&2
         exit 1
@@ -54,14 +54,16 @@ fi
 echo "Loading JWM and PCManFM without adding them to OnBoot..."
 tce-load -wil jwm pcmanfm
 
-command -v jwm >/dev/null 2>&1 || {
-    echo "JWM did not become available after extension loading." >&2
-    exit 1
-}
-command -v pcmanfm >/dev/null 2>&1 || {
-    echo "PCManFM did not become available after extension loading." >&2
-    exit 1
-}
+for tool in jwm pcmanfm; do
+    command -v "$tool" >/dev/null 2>&1 || {
+        echo "$tool did not become available after extension loading." >&2
+        exit 1
+    }
+done
+
+# Reuse Tiny Core's own menu generator so installed and OnDemand applications
+# remain available in the LawreayOS root menu.
+jwm_initmenu
 
 if [ -e "$CONFIG_TARGET" ] && [ ! -e "$CONFIG_BACKUP" ]; then
     cp -p "$CONFIG_TARGET" "$CONFIG_BACKUP"

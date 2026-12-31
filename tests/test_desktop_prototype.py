@@ -15,7 +15,7 @@ class DesktopPrototypeTests(unittest.TestCase):
         self.assertIsNotNone(root.find("RootMenu"))
         self.assertIsNotNone(root.find("WindowStyle"))
 
-    def test_jwm_configuration_uses_jwm_23_syntax(self):
+    def test_jwm_configuration_uses_jwm_23_syntax_and_native_menus(self):
         root = ET.parse(ROOT / "branding" / "lawreayos-jwmrc").getroot()
         tray = root.find("Tray")
         self.assertEqual(tray.attrib["autohide"], "off")
@@ -27,6 +27,11 @@ class DesktopPrototypeTests(unittest.TestCase):
         self.assertIsNotNone(window_style.find("Foreground"))
         self.assertIsNotNone(window_style.find("Background"))
         self.assertIsNone(window_style.find("Inactive"))
+        root_menu = root.find("RootMenu")
+        includes = [node.text for node in root_menu.findall("Include")]
+        self.assertIn("/usr/local/tce.jwm", includes)
+        self.assertIn("./.jwmrc-ondemand", includes)
+        self.assertIn("/tmp/.jwm-sysmenu", includes)
 
     def test_jwm_configuration_has_file_manager_and_branding(self):
         content = (ROOT / "branding" / "lawreayos-jwmrc").read_text()
@@ -39,6 +44,7 @@ class DesktopPrototypeTests(unittest.TestCase):
     def test_prototype_is_session_only_and_has_rollback_path(self):
         script = (ROOT / "scripts" / "lawreayos-desktop-prototype").read_text()
         self.assertIn("tce-load -wil jwm pcmanfm", script)
+        self.assertIn("jwm_initmenu", script)
         self.assertIn("jwm -replace", script)
         self.assertIn(".jwmrc.lawreayos-prototype-backup", script)
         self.assertIn("does not modify boot configuration", script)

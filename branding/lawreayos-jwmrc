@@ -5,7 +5,7 @@
         <Desktop name="Workspace 2"/>
     </Desktops>
     <FocusModel>click</FocusModel>
-    <SnapMode>border</SnapMode>
+    <SnapMode distance="10">border</SnapMode>
     <MoveMode>opaque</MoveMode>
     <ResizeMode>opaque</ResizeMode>
     <DoubleClickSpeed>400</DoubleClickSpeed>
@@ -13,20 +13,29 @@
 
     <Tray x="0" y="-1" width="-1" height="34" autohide="off" valign="bottom" halign="center" layout="horizontal">
         <TrayButton label="LawreayOS">root:3</TrayButton>
+        <TrayButton label="_">showdesktop</TrayButton>
         <Spacer width="8"/>
         <TaskList maxwidth="220"/>
         <Spacer width="8"/>
         <Pager labeled="true"/>
         <Clock format="%H:%M"/>
+        <Dock/>
     </Tray>
 
     <RootMenu onroot="3" label="LawreayOS">
-        <Program label="File Manager">pcmanfm</Program>
+        <Program label="File Manager" icon="pcmanfm.png">pcmanfm</Program>
         <Program label="Terminal">aterm</Program>
         <Program label="About LawreayOS">lawreayos-about</Program>
         <Separator/>
+        <Include>/usr/local/tce.jwm</Include>
+        <Include>./.jwmrc-ondemand</Include>
+        <Include>/tmp/.jwm-sysmenu</Include>
+        <Separator/>
+        <Program label="Exit Options">exittc</Program>
         <Restart label="Restart Window Manager"/>
     </RootMenu>
+
+    <IconPath>/usr/local/share/pixmaps</IconPath>
 
     <WindowStyle>
         <Font>sans-10</Font>
@@ -69,4 +78,6 @@
 
     <Key key="A-F4">close</Key>
     <Key key="A-Tab">next</Key>
+    <Key mask="4" key="e">exec:pcmanfm</Key>
+    <Key mask="4" key="d">showdesktop</Key>
 </JWM>
