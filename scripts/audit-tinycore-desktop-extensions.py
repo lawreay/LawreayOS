@@ -17,6 +17,9 @@ DEFAULT_EXTENSIONS = (
     "jwm.tcz", "pcmanfm.tcz", "xfe.tcz", "rox-filer.tcz",
     "emelfm2.tcz", "emelfm3.tcz", "nautilus.tcz", "htop.tcz",
     "gnome-system-monitor.tcz", "openbox.tcz",
+    "firefox-ESR.tcz", "leafpad.tcz", "xpopple-xpdf.tcz",
+    "xarchiver.tcz", "gpicview.tcz", "mtpaint.tcz",
+    "mpv.tcz", "audacious.tcz", "scrot.tcz", "galculator.tcz",
 )
 EXTENSION_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]*\.tcz$")
 
