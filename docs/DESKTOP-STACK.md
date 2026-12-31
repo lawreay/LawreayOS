@@ -1,6 +1,6 @@
 # Desktop stack decision and integration plan
 
-**Status:** Desktop replacement remains an optional experiment. The current Tiny Core desktop stays as the fallback and default until a candidate passes VM validation.
+**Status:** Reversible JWM + PCManFM prototype prepared; default desktop remains Tiny Core FLWM + Wbar until owner VM validation.
 **Base system:** TinyCorePure64 16.2 x86_64.
 **Priority:** Distinct LawreayOS identity, familiar desktop usability, and low resource cost.
 
@@ -16,7 +16,7 @@ LawreayOS needs a conventional graphical file manager that feels closer to Windo
 - Removable storage visibility and safe mount/unmount integration.
 - Archive handling where supported by the selected package ecosystem.
 
-The file manager must be an established open-source project. Do not write a replacement. Fluff is explicitly excluded from the candidate list. Package size alone is not a product requirement.
+The file manager must be an established open-source project. Do not write a replacement. Fluff is explicitly excluded. Package size alone is not a product requirement.
 
 ## Desktop integration rule
 
@@ -29,84 +29,70 @@ Use established open-source projects for file management, window management, tas
 - Do not remove or overwrite its startup configuration while experimenting.
 - Compare alternatives against the same VM configuration.
 
-## File manager candidates in Tiny Core 16.x x86_64
+## File manager audit: Tiny Core 16.x x86_64
 
-The official stable extension index currently lists the following relevant candidates:
+The CI metadata audit completed successfully on 2026-12-31. All listed candidate extensions and their declared dependency closures were present in the official repository index, with no missing dependencies or metadata errors.
 
-| Candidate | Package size in index | Initial assessment |
-| --- | ---: | --- |
-| PCManFM | 128 KiB | First modern GTK file-manager candidate to audit. Familiar sidebar-and-folder workflow; dependency closure previously measured at 58 entries. |
-| Xfe | 2.2 MiB | Strong Windows Explorer-style candidate. Worth serious consideration; its dependency metadata and runtime behaviour must be measured. |
-| ROX-Filer | 592 KiB | Established graphical file manager, but its desktop-oriented workflow may differ from the desired Explorer-style experience. |
-| emelFM2 | 616 KiB | Dual-pane manager; capable but its two-pane workflow is less familiar to many desktop users. |
-| emelFM3 | 612 KiB | Another maintained repository candidate to inspect; do not assume it is interchangeable with emelFM2. |
-| Nautilus | 592 KiB | Familiar modern file-manager concept, but likely carries a heavier GNOME-oriented dependency footprint. Audit before considering. |
+| Candidate | Version | Compressed package size | Dependency-tree entries | Assessment |
+| --- | ---: | ---: | ---: | --- |
+| PCManFM | 1.3.2 | 128 KiB | 58 | Best first prototype: conventional GTK file manager with familiar sidebar/folder workflow. |
+| Xfe | 1.46.2 | 2.3 MiB | 38 | Strong Explorer-style alternative; larger package, smaller dependency closure, FOX toolkit. |
+| ROX-Filer | 2.11 | 592 KiB | 53 | Established, but desktop-oriented workflow is less familiar. |
+| emelFM2 | 0.9.1 | 616 KiB | 53 | Dual-pane workflow; less familiar for general users. |
+| emelFM3 | 0.9.1.2 | 612 KiB | 59 | GTK3 dual-pane alternative; not interchangeable with emelFM2. |
+| Nautilus | 45.2.1 | 592 KiB | 143 | Reject for this low-resource prototype: very large dependency closure and GNOME-oriented integration. |
 
-Package sizes are compressed extension sizes, not installed memory cost. Dependency-tree entry counts are not equivalent to additional packages or RAM because the base desktop may already provide shared libraries. The new CI audit will collect exact version, licence, direct/transitive dependencies, missing dependency names, and package file lists for each candidate.
+The dependency-tree counts include shared libraries and are not equivalent to extra installed bytes or RAM. The audit is metadata screening, not runtime proof. PCManFM is the first prototype because it offers a conventional graphical folder workflow with a much smaller package and dependency footprint than Nautilus. Xfe remains the next comparison candidate if PCManFM fails the usability or hardware tests.
 
-**No file manager is selected yet.** The previous Fluff proposal is removed. Do not add any of these candidates to the default ISO until the comparison and runtime tests are complete.
+## Window manager and panel audit
 
-## Window manager and panel candidates
+| Component | Version | Compressed size | Dependency-tree entries | Decision |
+| --- | ---: | ---: | ---: | --- |
+| JWM | 2.3.7 | 100 KiB | 37 | First reversible prototype; combines window manager, task list, pager, menu and tray. |
+| Openbox | 3.6.1 | 260 KiB | 40 | Do not pair with JWM; adds a separate panel requirement. |
 
-JWM remains a possible combined window-manager and panel experiment. Its tray can provide a menu button, task list, pager and clock without adding a separate panel. The official repository metadata previously reported JWM 2.3.7 and 37 dependency entries.
-
-Openbox remains a fallback only if JWM fails usability tests. Openbox does not supply a complete taskbar/menu by itself, so combining it with another panel adds moving parts. Do not install JWM and Openbox together in the default boot list.
+The exact JWM 2.3.7 startup script from Tiny Core 16.x was inspected in CI. It copies default user configuration, generates a system menu, invokes OnDemand integration, and sets ownership/permissions. No reproducible defect was found. Do not patch upstream.
 
 ## Process monitoring
 
-- htop is available as a terminal process monitor.
+- htop 3.3.0-dev is available with one dependency-tree entry, but it is terminal-based.
 - htop is not a graphical Task Manager. Do not label it as one.
-- GNOME System Monitor is currently blocked because its dependency tree references missing `libsigc++.tcz`. Do not bundle it until the repository closure is repaired or independently resolved.
+- GNOME System Monitor 45.0.2 is blocked because its dependency tree references missing libsigc++.tcz. Do not bundle it.
 
-## Integration rules
+## Prototype implementation
 
-1. Keep Tiny Core 16.2 x86_64 as the package ecosystem. Use only matching `.tcz` extensions and their repository-declared dependencies.
-2. Do not use Debian, Ubuntu, Arch, Fedora or dCore packages as substitutes.
-3. Preserve Tiny Core boot, extension, home backup and persistence mechanisms.
-4. Keep FLWM available as a recovery path until a replacement passes repeated VM boots.
-5. Do not make optional applications boot-critical.
-6. Avoid a display manager, session manager, compositor, desktop portal or background service unless a verified dependency requires it.
-7. Apply the LawreayOS charcoal/orange identity through configuration, wallpaper, menus and icons. Do not fork upstream applications merely to change their appearance.
-8. Preserve upstream copyright notices and package licence information.
-9. Prefer one well-integrated file manager over bundling several alternatives.
+The first desktop experiment uses existing software only:
 
-## JWM startup-script inspection
+- JWM 2.3.7 for window management, task list, bottom panel, workspace pager, clock and application menu.
+- PCManFM 1.3.2 for graphical file management.
+- Tiny Core's existing aterm terminal and LawreayOS About utility.
+- LawreayOS charcoal/orange configuration (#171717, #F47721, #F7F4ED).
 
-A Tiny Core forum report raised a question about ownership handling in JWM's `jwm_initmenu`. A separate discussion notes that the dot separator in `chown "$USER".staff` is accepted legacy syntax. This is not a confirmed defect. CI now downloads the exact JWM package from the Tiny Core 16.x x86_64 repository and inspects the packaged script. Review the resulting artifact before making any patch. Do not modify upstream code without reproducing a real failure.
+Files:
 
-## Controlled implementation sequence
+- branding/lawreayos-jwmrc: standalone JWM configuration.
+- scripts/lawreayos-desktop-prototype: session-only extension loader and launcher.
+- tests/test_desktop_prototype.py: XML and rollback-behaviour checks.
 
-### 1. Candidate metadata audit
+Run lawreayos-desktop-prototype --apply from a terminal inside the graphical VM session. The script uses tce-load -wil, so the extensions are downloaded and loaded for the current session without being added to OnBoot. It backs up an existing ~/.jwmrc, validates the new config with jwm -p, opens PCManFM, then replaces FLWM with JWM.
 
-- Audit PCManFM, Xfe, ROX-Filer, emelFM2, emelFM3 and Nautilus.
-- Compare dependency closures and package file lists.
-- Verify candidate executable paths, file associations, MIME integration and any volume-management requirements.
-- Exclude candidates with missing dependencies or unsupported package assumptions.
-- Select one candidate for a reversible VM prototype.
+**Rollback:** reboot the VM. The default FLWM session remains configured because this prototype does not edit boot scripts, .xsession, bootlocal.sh, or onboot.lst. The previous JWM configuration is retained at ~/.jwmrc.lawreayos-prototype-backup.
 
-### 2. File manager runtime test
+This prototype is not included in the default ISO and is not yet validated in the owner's VM.
+
+## Runtime test plan
 
 On the same VM and ISO baseline, test:
 
 - Home, root and mounted-volume navigation.
-- Directory tree/sidebar and list/icon views.
+- Sidebar, list/icon views, sorting and file properties.
 - Copy, move, rename, delete and multi-select.
 - Hidden files, permissions and file properties.
 - Open-with and launching installed applications.
 - USB/removable-media detection, mount, unmount and safe removal.
 - Persistence after reboot and backup/restore.
-
-Do not claim removable-media support based only on the file manager opening local folders. Mounting is a system integration responsibility and must be tested.
-
-### 3. JWM session experiment
-
-- Inspect the exact packaged startup script.
-- Add JWM only to an isolated experimental build configuration.
-- Configure a LawreayOS bottom tray with menu button, task list, clock and pager.
-- Verify X startup, keyboard/mouse input, window decorations, focus, move/resize, maximize, close and shutdown.
-- Keep FLWM selectable as rollback.
-
-### 4. Measure and compare
+- JWM task list, menu, clock, workspace pager, focus, move/resize, maximize and close.
+- Five consecutive cold boots after a later integrated build.
 
 Compare baseline and candidate under the same VM configuration:
 
@@ -116,23 +102,26 @@ Compare baseline and candidate under the same VM configuration:
 - Extension storage footprint.
 - File-manager launch time.
 - Stability during 30 minutes of basic use.
-- Configuration persistence and recovery.
 
-Require five consecutive cold boots without a blank screen or manual repair before considering a default switch. Do not invent a RAM threshold before measuring the baseline.
+Do not claim removable-media support based only on opening local folders. Mounting is a system integration responsibility and must be tested.
 
-## Rollback
+## Integration rules
 
-- Keep FLWM startup configuration and its extension set intact.
-- Put experimental extensions and session configuration in a separate manifest/build option.
-- A failed candidate must be removable by disabling that manifest and rebuilding the ISO.
-- No default ISO change until owner VM testing and explicit approval.
+1. Keep Tiny Core 16.2 x86_64 as the package ecosystem. Use only matching .tcz extensions and repository-declared dependencies.
+2. Do not use Debian, Ubuntu, Arch, Fedora or dCore packages as substitutes.
+3. Preserve Tiny Core boot, extension, home backup and persistence mechanisms.
+4. Keep FLWM available as a recovery path until a replacement passes repeated VM boots.
+5. Do not make optional applications boot-critical.
+6. Avoid a display manager, session manager, compositor, desktop portal or background service unless a verified dependency requires it.
+7. Apply the LawreayOS identity through configuration, wallpaper, menus and icons. Do not fork upstream applications merely to change their appearance.
+8. Preserve upstream copyright notices and package licence information.
+9. Prefer one well-integrated file manager over bundling several alternatives.
 
 ## Sources and limits
 
 - Tiny Core 16.x x86_64 stable extension index: https://distro.ibiblio.org/tinycorelinux/16.x/x86_64/tcz/
 - Tiny Core extension installation and dependency guidance: https://wiki.tinycorelinux.net/doku.php?id=wiki:install_apps
 - Tiny Core app selection describes PCManFM as a file manager/explorer: https://wiki.tinycorelinux.net/doku.php?id=wiki:a_selection_of_useful_apps
-- Xfe project description and upstream source should be checked before any adoption.
 - JWM configuration guide: https://joewing.net/projects/jwm/guide.html
 
-The current metadata audit is read-only. It does not download or install candidate packages into the VM or the default ISO. Repository metadata is a screening step, not proof of runtime compatibility.
+Repository metadata and CI tests do not prove runtime compatibility. The owner must test the prototype in the VM before any default desktop change.
