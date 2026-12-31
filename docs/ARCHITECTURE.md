@@ -41,7 +41,7 @@ Networking is a core usability requirement. Validate Ethernet first, then Wi-Fi 
 Understand Tiny Core's persistence/backup model before storing important data. Test reboot persistence and restoration. Keep ordinary applications unprivileged, remote services disabled unless required, and extension sources/integrity reviewed. A small ISO is not automatically secure.
 
 ## Resource validation
-Measure ISO size, extension dependency closure, persistent storage, idle RAM, normal-workload RAM, boot time and background processes. Earlier 4 GB minimum and 8 GB recommended targets remain unvalidated hypotheses.
+Measure ISO size, extension dependency closure, persistent storage, idle RAM, normal-workload RAM, boot time and background processes. There is no enforced minimum RAM requirement. Keep the system usable on lower-memory hardware where practical, and derive any recommended memory figure from repeatable measurements rather than setting an arbitrary floor.
 
 ## Historical architecture
 The former Ubuntu 26.04 LTS + XFCE + APT + Ubuntu installer + GitHub Pages APT repository design is historical and not the active build architecture. Do not use its package names, installer assumptions, release lifecycle or build scripts for Tiny Core work.
