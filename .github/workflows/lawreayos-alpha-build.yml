@@ -25,7 +25,7 @@ jobs:
       - name: Install remaster and SVG tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes p7zip-full cpio xorriso librsvg2-bin
+          sudo apt-get install --yes p7zip-full cpio xorriso librsvg2-bin squashfs-tools
 
       - name: Check script syntax
         run: |
@@ -44,6 +44,21 @@ jobs:
         run: |
           mkdir -p dist
           python3 scripts/audit-tinycore-desktop-extensions.py --extensions jwm.tcz fluff.tcz emelfm.tcz pcmanfm.tcz htop.tcz openbox.tcz --output dist/desktop-extension-audit.json
+
+      - name: Inspect exact JWM startup script from Tiny Core 16.x
+        run: |
+          set -eu
+          mkdir -p .build/jwm-package dist
+          curl --fail --location --retry 3 --silent --show-error \\
+            https://distro.ibiblio.org/tinycorelinux/16.x/x86_64/tcz/jwm.tcz \\
+            --output .build/jwm.tcz
+          unsquashfs -no-progress -d .build/jwm-package .build/jwm.tcz
+          test -s .build/jwm-package/usr/local/bin/jwm_initmenu
+          cp .build/jwm-package/usr/local/bin/jwm_initmenu dist/jwm_initmenu-tinycore-16x.txt
+          echo "JWM package format:"
+          unsquashfs -s .build/jwm.tcz | head -n 12
+          echo "JWM init script ownership and menu setup lines:"
+          grep -nE 'chown|chmod|TCEMENU|SYSMENU|USER=' dist/jwm_initmenu-tinycore-16x.txt || true
 
       - name: Fetch and verify pinned Tiny Core base
         run: sh scripts/fetch-tinycore-base.sh
@@ -108,6 +123,7 @@ jobs:
             dist/LawreayOS-0.1.0-dev-x86_64.iso
             dist/BUILD-MANIFEST.txt
             dist/desktop-extension-audit.json
+            dist/jwm_initmenu-tinycore-16x.txt
             .build/lawreayos-overlay/lawreay-overlay.gz
           if-no-files-found: error
           retention-days: 30
