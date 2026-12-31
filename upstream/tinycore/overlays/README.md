@@ -1,9 +1,15 @@
 # LawreayOS overlay
 
-The overlay is an additive gzip-compressed newc CPIO initramfs. It is loaded
-after Tiny Core's original `corepure64.gz` using the Syslinux/ISOLINUX
-comma-separated initrd list supported by Tiny Core's dynamic-root-filesystem
-remaster method.
+The overlay is an additive gzip-compressed newc CPIO initramfs. During ISO
+creation, the build script decompresses both the Tiny Core `corepure64.gz`
+archive and this overlay, concatenates their CPIO payloads, and recompresses
+them as one gzip stream. The merged archive replaces `/boot/corepure64.gz`
+inside the output ISO. The upstream source ISO and source core archive remain
+unchanged.
+
+A single initramfs path is deliberate: it preserves Tiny Core's original GRUB
+and Syslinux boot configuration and avoids relying on bootloader-specific
+multi-initrd syntax.
 
 ## Contents
 
@@ -25,9 +31,10 @@ bootlocal script when retaining custom startup commands.
 bash scripts/build-lawreayos-overlay.sh .build/upstream/tinycore/16.2/iso-root/boot/corepure64.gz
 ```
 
-The ISO build script locates the actual core archive rather than assuming its
-path, updates Syslinux/ISOLINUX configuration entries that reference it, and
-uses xorriso's El Torito replay mode to preserve the original boot setup.
+The ISO build script locates the actual core archive, validates both CPIO
+archives, merges their payloads into a single gzip stream, and replaces only
+the core archive in the remastered ISO using xorriso's El Torito replay mode.
+The bootloader configuration remains unchanged.
 
-The upstream ISO and `corepure64.gz` are never modified. Generated archives
-and ISO images remain in ignored `.build/` and `dist/` directories.
+Generated archives and ISO images remain in ignored `.build/` and `dist/`
+directories.

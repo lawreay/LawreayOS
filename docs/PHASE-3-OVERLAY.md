@@ -1,13 +1,18 @@
 # Phase 3: LawreayOS overlay and first customized ISO
 
-**Status:** First branded image has booted in the owner's VirtualBox VM. Persistence, networking and applications have also been confirmed by the owner.
+**Status:** Bootability of the current remastered image is under investigation. Earlier branded builds were confirmed by the owner, but the latest build produced a GRUB/initramfs failure and must not be treated as validated.
 **Base:** TinyCorePure64 16.2 x86_64.
 
 ## Design
 
-LawreayOS customizations are delivered as a separate gzip-compressed CPIO newc
-initramfs. Tiny Core's original ISO, kernel and `corepure64.gz` remain
-unchanged. The bootloader loads the overlay after the upstream core archive.
+LawreayOS customizations are delivered as an additive gzip-compressed CPIO
+newc archive. The build process merges the decompressed CPIO payloads from the
+upstream `corepure64.gz` and the LawreayOS overlay into one gzip stream at the
+same `/boot/corepure64.gz` path.
+
+Keeping one initramfs path avoids changing GRUB or Syslinux initrd syntax and
+avoids a second optical-file lookup during boot. The upstream source ISO and
+source core archive remain unchanged.
 
 ## Implemented
 
@@ -15,8 +20,8 @@ unchanged. The bootloader loads the overlay after the upstream core archive.
 2. The overlay provides LawreayOS release identity files and a version command.
 3. The overlay installs the approved logo, mark, wallpaper source output and third-party notices.
 4. The overlay includes About and desktop setup utilities.
-5. `scripts/build-lawreayos-iso.sh` rebuilds the pinned image and updates both bootloader configurations.
-6. GitHub Actions builds the ISO and publishes a checksum manifest.
+5. `scripts/build-lawreayos-iso.sh` validates both archives, combines their CPIO payloads into one gzip stream, and replaces only `/boot/corepure64.gz` in the remastered ISO.
+6. GitHub Actions checks the merged archive, confirms the exact archive is present in the ISO, and verifies that boot configuration files do not reference a second LawreayOS initrd.
 
 ## Desktop identity
 
@@ -42,8 +47,7 @@ bash scripts/build-lawreayos-iso.sh
 
 ## Validation boundary
 
-CI verifies shell syntax, the generated PNG, LawreayOS identity files, upstream
-attribution, the overlay archive, the ISO and boot metadata. The owner has
-confirmed that an earlier branded ISO boots and that persistence, networking
-and applications work. The new desktop wallpaper and menu changes still require
-a fresh VM test before being called visually validated.
+CI checks archive integrity, the presence of the merged initramfs in the ISO,
+LawreayOS identity files, upstream attribution and El Torito metadata. These
+checks do not replace a real UEFI and Legacy BIOS VM boot. The latest reported
+VM boot failure remains unresolved until a newly generated artifact boots.

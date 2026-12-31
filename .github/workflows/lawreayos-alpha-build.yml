@@ -10,6 +10,7 @@ on:
       - feature/lawreayos-desktop-identity
       - experiment/jwm-desktop-audit
       - experiment/lawreayos-jwm-pcmanfm
+      - fix/boot-single-initramfs
   workflow_dispatch:
 
 permissions:
@@ -68,10 +69,12 @@ jobs:
       - name: Build LawreayOS overlay and ISO
         run: bash scripts/build-lawreayos-iso.sh
 
-      - name: Verify overlay archive, identity and boot metadata
+      - name: Verify merged initramfs and preserved boot configuration
         run: |
+          set -eu
           gzip -t .build/lawreayos-overlay/lawreay-overlay.gz
-          mkdir -p .build/overlay-root
+          gzip -t .build/lawreayos-overlay/corepure64-lawreayos.gz
+          mkdir -p .build/verify .build/overlay-root
           gzip -dc .build/lawreayos-overlay/lawreay-overlay.gz | (cd .build/overlay-root && cpio -id --quiet)
           test -s .build/overlay-root/opt/backgrounds/lawreayos-wallpaper.png
           grep -q '^NAME="LawreayOS"$' .build/overlay-root/etc/os-release
@@ -80,28 +83,27 @@ jobs:
           test -x .build/overlay-root/usr/local/bin/lawreayos-desktop-setup
           test -x .build/overlay-root/usr/local/bin/lawreayos-desktop-prototype
           test -s .build/overlay-root/usr/local/share/lawreayos/branding/lawreayos-jwmrc
+          xorriso -osirrox on -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -extract /boot/corepure64.gz .build/verify/corepure64.gz
+          cmp .build/lawreayos-overlay/corepure64-lawreayos.gz .build/verify/corepure64.gz
+          gzip -t .build/verify/corepure64.gz
           test -s dist/LawreayOS-0.1.0-dev-x86_64.iso
-          xorriso -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -ls /boot/lawreay.gz
           python3 - <<'PY'
           from pathlib import Path
-          import re
 
           root = Path(".build/upstream/tinycore/16.2/iso-root")
-          grub_configs = [
+          configs = [
               p for p in root.rglob("*")
-              if p.is_file() and (
-                  p.name.lower().startswith("grub")
-                  or any(part.lower() == "grub" for part in p.parts)
-              )
+              if p.is_file() and p.suffix.lower() in {".cfg", ".conf", ".menu"}
           ]
-          for config in grub_configs:
-              for line in config.read_text(errors="ignore").splitlines():
-                  if "corepure64.gz" in line and line.lstrip().lower().startswith("initrd "):
-                      assert re.search(
-                          r"initrd\s+/boot/corepure64\.gz\s+/boot/lawreay\.gz",
-                          line,
-                          re.IGNORECASE,
-                      ), f"Incorrect GRUB initrd syntax in {config}: {line}"
+          references = []
+          for config in configs:
+              try:
+                  content = config.read_text(errors="ignore")
+              except OSError:
+                  continue
+              if "lawreay.gz" in content:
+                  references.append(str(config))
+          assert not references, f"Boot configs must not reference a second initrd: {references}"
           PY
           xorriso -indev dist/LawreayOS-0.1.0-dev-x86_64.iso -report_el_torito plain
 
@@ -112,11 +114,12 @@ jobs:
             echo "System identity: LawreayOS"
             echo "Upstream foundation: TinyCorePure64 16.2 x86_64 (see third-party notices)"
             echo "Build commit: $GITHUB_SHA"
-            echo "Boot overlay path: /boot/lawreay.gz"
+            echo "Boot initramfs: /boot/corepure64.gz (Tiny Core base plus LawreayOS overlay)"
             echo "Desktop identity: charcoal and orange wallpaper, LawreayOS FLWM menu entries"
             sha256sum .build/lawreayos-overlay/lawreay-overlay.gz
+            sha256sum .build/lawreayos-overlay/corepure64-lawreayos.gz
             sha256sum dist/LawreayOS-0.1.0-dev-x86_64.iso
-            echo "Status: automated image checks passed; VM desktop appearance must still be verified."
+            echo "Status: automated archive and ISO checks passed; VM boot still requires owner validation."
           } > dist/BUILD-MANIFEST.txt
 
       - name: Upload Alpha ISO and overlay
