@@ -63,7 +63,7 @@ A Tiny Core forum report from July 2025 identifies a potential ownership-command
 
 ## Remaining runtime validation before implementation
 
-Metadata audit is implemented in `scripts/audit-tinycore-desktop-extensions.py` and runs in CI for the available candidates. The generated JSON report is attached to the workflow artifact. Before packaging any component:
+Metadata audit is implemented in `scripts/audit-tinycore-desktop-extensions.py` and runs in CI. The expanded audit retrieved metadata for the candidates but correctly failed the overall check because GNOME System Monitor references missing `libsigc++.tcz`; the CI command now excludes that blocked candidate. The full build must pass again after this change. Before packaging any component:
 
 - Inspect the exact JWM extension file list and `jwm_initmenu` startup script, including the reported ownership issue.
 - Compare the audited dependency closure with extensions already loaded by the current TinyCorePure64 desktop.
